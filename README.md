@@ -22,15 +22,15 @@ That's why it is a slice of my ISA next to a tracker rather than the whole thing
 
 ## This month's picks
 
-**Latest window:** 2026-11.
-**Last updated:** 2026-11-25 (UTC).
+**Latest window:** 2026-12.
+**Last updated:** 2026-12-02 (UTC).
 
 | Universe | Window | Top 3 |
 | :--- | :--- | :--- |
-| All World — UK-accessible | 2026-11 | **LITE**, **MU**, **CVNA** |
-| US S&P 500 | 2026-11 | **LITE**, **MU**, **CVNA** |
-| UK FTSE 100 | 2026-11 | **BGEO.L**, **PCT.L**, **SMT.L** |
-| All World — Full ACWI | 2026-11 | **LITE**, **2059.TW**, **MU** |
+| All World — UK-accessible | 2026-12 | **APP**, **ECHO**, **INSM** |
+| US S&P 500 | 2026-12 | **APP**, **ECHO**, **TPR** |
+| UK FTSE 100 | 2026-12 | **IAG.L**, **BAB.L**, **BBY.L** |
+| All World — Full ACWI | 2026-12 | **603268.SS**, **688256.SS**, **APP** |
 
 [Rankings and returns](docs/report.md#latest-pick-details)
 
@@ -48,18 +48,18 @@ The real portfolio, tracked forward from 25 Nov 2026: `$100` a month split equal
 
 | Universe | 2017–2026 | 2006–2026 | Worst drop |
 | :--- | ---: | ---: | ---: |
-| **All World — UK-accessible** (997 stocks) | $44,025 (29.8%/yr) | — | -47% |
-| **US S&P 500** (663 stocks, incl. delisted) | $45,536 (30.5%/yr) | $373,874 (21.9%/yr) | -66% |
-| All World — full ACWI (2140 stocks) | $38,941 (27.2%/yr) | — | -41% |
-| UK FTSE 100 (100 stocks, GBP) | £18,339 (11.7%/yr) | — | -38% |
-| *S&P 500 tracker* | $22,416 (15.6%/yr) | $121,970 (13.4%/yr) | — |
-| *ACWI ETF* | $19,959 (13.2%/yr) | — | — |
+| **All World — UK-accessible** (968 stocks) | $38,717 (26.6%/yr) | — | -47% |
+| **US S&P 500** (663 stocks, incl. delisted) | $38,420 (26.5%/yr) | $340,385 (21.1%/yr) | -66% |
+| All World — full ACWI (2079 stocks) | $38,630 (26.6%/yr) | — | -38% |
+| UK FTSE 100 (100 stocks, GBP) | £18,082 (11.1%/yr) | — | -38% |
+| *S&P 500 tracker* | $21,840 (14.7%/yr) | $118,406 (13.1%/yr) | — |
+| *ACWI ETF* | $19,482 (12.4%/yr) | — | — |
 
 ![$100/month: Top 3 vs S&P 500 and ACWI trackers](assets/hero_vs_sp500.png)
 
 ![Which shares the $100/month backtests ended up owning](assets/stock_contribution.png)
 
-Returns come from a few multi-baggers held through deep falls, so the five largest holdings end up at 71–77% of the portfolio.
+Returns come from a few multi-baggers held through deep falls, so the five largest holdings end up at 70–75% of the portfolio.
 
 ## Rules
 

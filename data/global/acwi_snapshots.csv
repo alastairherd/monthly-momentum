@@ -2182,3 +2182,2122 @@ snapshot_month,ticker,name,sector,location,exchange,market_currency,uk_accessibl
 2026-11,ZTS,ZOETIS INC CLASS A,Health Care,United States,NYSE,USD,true
 2026-11,ZURN.SW,ZURICH INSURANCE GROUP AG,Financials,Switzerland,SIX Swiss Exchange,CHF,true
 2026-11,ZYDUSLIFE.NS,ZYDUS LIFESCIENCES LTD,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,000001.SZ,PING AN BANK LTD A,Financials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,0001.HK,CK HUTCHISON HOLDINGS,Industrials,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,000100.KS,YUHAN,Health Care,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,000150.KS,DOOSAN CORP,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,000157.SZ,ZOOMLION HEAVY INDUSTRY SCIENCE AN,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000166.SZ,SHENWAN HONGYUAN GROUP LTD A,Financials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,0002.HK,CLP HOLDINGS,Utilities,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,000270.KS,KIA CORPORATION,Consumer Discretionary,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0003.HK,HONG KONG AND CHINA GAS LTD,Utilities,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,000333.SZ,MIDEA GROUP A,Consumer Discretionary,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000338.SZ,WEICHAI POWER LTD A,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000408.SZ,ZANGGE MINING LTD A,Materials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000425.SZ,XCMG CONSTRUCTION MACHINERY A,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000426.SZ,INNER MONGOLIA XINGYE SILVER&TIN M,Materials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000538.SZ,YUNNAN BAIYAO GROUP LTD A,Health Care,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000568.SZ,LUZHOU LAO JIAO LTD A,Consumer Staples,China,Shenzhen Stock Exchange,CNY,false
+2026-12,0006.HK,POWER ASSETS HOLDINGS,Utilities,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,000625.SZ,CHONGQING CHANGAN AUTOMOBILE LTD A,Consumer Discretionary,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000651.SZ,GREE ELECTRIC APPLIANCES INC OF ZH,Consumer Discretionary,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000657.SZ,CHINA TUNGSTEN AND HIGHTECH MATERI,Materials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000660.KS,SK HYNIX,Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,000720.KS,HYUNDAI ENGINEERING & CONSTRUCTION,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,000725.SZ,BOE TECHNOLOGY GROUP LTD A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000776.SZ,GF SECURITIES A,Financials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000792.SZ,QINGHAI SALT LAKE INDUSTRY LTD A,Materials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000810.KS,SAMSUNG FIRE & MARINE INSURANCE LT,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,000858.SZ,WULIANGYE YIBIN LTD A,Consumer Staples,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000876.SZ,NEW HOPE LIUHE LTD A,Consumer Staples,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000895.SZ,HENAN SHUANGHUI INVESTMENT & DEVEL,Consumer Staples,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000938.SZ,UNISPLENDOUR CORP LTD A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000977.SZ,INSPUR ELECTRONIC INFORMATION INDU,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,000988.SZ,HUAGONG TECH A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,0012.HK,HENDERSON LAND DEVELOPMENT LTD,Real Estate,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0016.HK,SUN HUNG KAI PROPERTIES LTD,Real Estate,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0019.HK,SWIRE PACIFIC LTD A,Industrials,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,001979.SZ,CHINA MERCHANTS SHEKOU INDUSTRIAL,Real Estate,China,Shenzhen Stock Exchange,CNY,false
+2026-12,0020.HK,SENSETIME GROUP CLASS B INC,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,002001.SZ,ZHEJIANG NHU A,Materials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002050.SZ,ZHEJIANG SANHUA INTELLIGENT CONTRO,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002080.SZ,SINOMA SCIENCE & TECHNOLOGY A,Materials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002142.SZ,BANK OF NINGBO A,Financials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002156.SZ,TONGFU MICROELECTRONICS LTD A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002230.SZ,IFLYTEK LTD A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002241.SZ,GOERTEK A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002281.SZ,ACCELINK TECHNOLOGIES LTD A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002304.SZ,JIANGSU YANGHE BREWERY JOINT-STOCK,Consumer Staples,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002311.SZ,GUANGDONG HAID GROUP LTD A,Consumer Staples,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002352.SZ,S.F. HOLDING LTD A,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002353.SZ,YANTAI JEREH OILFIELD SERVICES GRO,Energy,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002371.SZ,NAURA TECHNOLOGY GROUP LTD A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002384.SZ,SUZHOU DONGSHAN PRECISION MANUFACT,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002422.SZ,SICHUAN KELUN PHARMACEUTICAL LTD A,Health Care,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002460.SZ,GANFENG LITHIUM GROUP LTD A,Materials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002463.SZ,WUS PRINTED CIRCUIT (KUNSHAN) A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002475.SZ,LUXSHARE PRECISION INDUSTRY LTD A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002493.SZ,RONGSHENG PETRO CHEMICAL LTD A,Materials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002594.SZ,BYD A,Consumer Discretionary,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002600.SZ,LINGYI ITECH (GUANGDONG) A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002602.SZ,ZHEJIANG CENTURY HUATONG GROUP LTD,Communication,China,Shenzhen Stock Exchange,CNY,false
+2026-12,0027.HK,GALAXY ENTERTAINMENT GROUP,Consumer Discretionary,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,002709.SZ,GUANGZHOU TINCI MATERIALS TECHNOLO,Materials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002714.SZ,MUYUAN FOODS GROUP LTD A,Consumer Staples,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002837.SZ,SHENZHEN ENVICOOL TECHNOLOGY LTD A,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002916.SZ,SHENNAN CIRCUITS LTD A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,002938.SZ,AVARY HOLDING (SHENZHEN) LTD A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,003230.KS,SAM YANG FOODS INC,Consumer Staples,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,003490.KS,KOREAN AIR LINES,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,003550.KS,LG,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,003670.KS,POSCO FUTURE M LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,005380.KS,HYUNDAI MOTOR,Consumer Discretionary,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,005385.KS,HYUNDAI MOTOR S1 PREF,Consumer Discretionary,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,005387.KS,HYUNDAI MOTOR S2 PREF,Consumer Discretionary,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,005490.KS,POSCO,Materials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,005830.KS,DB INSURANCE LTD,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,005930.KS,SAMSUNG ELECTRONICS LTD,Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,005935.KS,SAMSUNG ELECTRONICS NON VOTING PRE,Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,005940.KS,NH INVESTMENT & SECURITIES,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,006400.KS,SAMSUNG SDI LTD,Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0066.HK,MTR CORPORATION,Industrials,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,006800.KS,MIRAE ASSET SECURITIES CO LTD,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0083.HK,SINO LAND LTD,Real Estate,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,009150.KS,SAMSUNG ELECTRO MECHANICS,Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,009540.KS,HD KOREA SHIPBUILDING & OFFSHORE E,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,010120.KS,LS ELECTRIC LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,010140.KS,SAMSUNG HEAVY INDUSTRIES LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,010950.KS,S-OIL,Energy,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,011070.KS,LG INNOTEK LTD,Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,011200.KS,HMM LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,012330.KS,HYUNDAI MOBIS LTD,Consumer Discretionary,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,012450.KS,HANWHA AEROSPACE LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0135.HK,KUNLUN ENERGY LTD,Utilities,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0144.HK,CHINA MERCHANTS PORT HOLDINGS LTD,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0148.HK,KINGBOARD HOLDINGS,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0151.HK,WANT WANT CHINA HOLDINGS,Consumer Staples,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,015760.KS,KOREA ELECTRIC POWER,Utilities,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0168.HK,TSINGTAO BREWERY COMPANY LTD H,Consumer Staples,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0175.HK,GEELY AUTOMOBILE HOLDINGS LTD,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,017670.KS,SK TELECOM,Communication,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,018260.KS,SAMSUNG SDS,Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0241.HK,ALIBABA HEALTH INFORMATION TECH,Consumer Staples,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,024110.KS,INDUSTRIAL BANK OF KOREA,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0267.HK,CITIC LTD,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0270.HK,GUANGDONG INVESTMENT LTD,Utilities,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,028260.KS,SAMSUNG C&T CORP,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0285.HK,BYD ELECTRONIC (INTERNATIONAL) LTD,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0288.HK,WH GROUP,Consumer Staples,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0291.HK,CHINA RESOURCES BEER HOLDINGS LTD,Consumer Staples,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0300.HK,MIDEA GROUP CLASS H,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0316.HK,ORIENT OVERSEAS (INTERNATIONAL) LT,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0322.HK,TINGYI (CAYMAN ISLANDS) HOLDINGS,Consumer Staples,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,032640.KS,LG UPLUS,Communication,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,032830.KS,SAMSUNG LIFE LTD,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,033780.KS,KT&G CORP,Consumer Staples,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,034020.KS,DOOSAN ENERBILITY LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,034730.KS,SK INC,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,035420.KS,NAVER,Communication,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,035720.KS,KAKAO,Communication,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0358.HK,JIANGXI COPPER LTD H,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0386.HK,CHINA PETROLEUM AND CHEMICAL H,Energy,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0388.HK,HONG KONG EXCHANGES AND CLEARING,Financials,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0390.HK,CHINA RAILWAY GROUP LTD H,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0392.HK,BEIJING ENTERPRISES HOLDINGS LTD,Utilities,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,042660.KS,HANWHA OCEAN LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,042700.KS,HANMI SEMICONDUCTOR,Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,047810.KS,KOREA AEROSPACE INDUSTRIES,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,051910.KS,LG CHEM LTD,Materials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,055550.KS,SHINHAN FINANCIAL GROUP,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,064350.KS,HYUNDAI-ROTEM,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,066570.KS,LG ELECTRONICS INC,Consumer Discretionary,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0669.HK,TECHTRONIC INDUSTRIES,Industrials,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,068270.KS,CELLTRION,Health Care,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0688.HK,CHINA OVERSEAS LAND INVESTMENT,Real Estate,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0700.HK,TENCENT HOLDINGS,Communication,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,071050.KS,KOREA INVESTMENT HOLDINGS LTD,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0763.HK,ZTE CORP H,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0788.HK,CHINA TOWER CORP LTD H,Communication,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,079550.KS,LIG DEFENSE&AEROSPACE LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0823.HK,LINK REAL ESTATE INVESTMENT TRUST,Real Estate,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0836.HK,CHINA RESOURCES POWER LTD,Utilities,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0857.HK,PETROCHINA H,Energy,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,086280.KS,HYUNDAI GLOVIS LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,086520.KQ,ECOPRO LTD,Industrials,Korea (South),Korea Exchange (Kosdaq),KRW,false
+2026-12,086790.KS,HANA FINANCIAL GROUP,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0902.HK,HUANENG POWER INTERNATIONAL INC H,Utilities,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,090430.KS,AMOREPACIFIC,Consumer Staples,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0914.HK,ANHUI CONCH CEMENT H,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0916.HK,CHINA LONGYUAN POWER GROUP H,Utilities,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0939.HK,CHINA CONSTRUCTION BANK CORP H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0966.HK,CHINA TAIPING INSURANCE HLDGS LTD,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,096770.KS,SK INNOVATION,Energy,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,0992.HK,LENOVO GROUP,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,0998.HK,CHINA CITIC BANK CORP LTD H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1010.SR,RIYAD BANK,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,1024.HK,KUAISHOU TECHNOLOGY,Communication,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1030.SR,SAUDI INVESTMENT BANK,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,1038.HK,CHEUNG KONG INFRASTRUCTURE HOLDING,Utilities,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1050.SR,BANQUE SAUDI FRANSI,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,105560.KS,KB FINANCIAL GROUP,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,1060.SR,SAUDI AWWAL BANK,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,1080.SR,ARAB NATIONAL BANK,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,1088.HK,CHINA SHENHUA ENERGY LTD H,Energy,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1093.HK,CSPC PHARMACEUTICAL GROUP,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1099.HK,SINOPHARM GROUP LTD H,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1109.HK,CHINA RESOURCES LAND,Real Estate,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1113.HK,CK ASSET HOLDINGS LTD,Real Estate,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1120.SR,AL RAJHI BANK,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,1138.HK,COSCO SHIPPING ENERGY TRANSPORTATI,Energy,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1140.SR,BANK ALBILAD,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,1150.SR,ALINMA BANK,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,1155.KL,MALAYAN BANKING,Financials,Malaysia,Bursa Malaysia,MYR,false
+2026-12,1171.HK,YANKUANG ENERGY GROUP COMPANY H,Energy,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1177.HK,SINO BIOPHARMACEUTICAL,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1180.SR,THE SAUDI NATIONAL BANK,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,1193.HK,CHINA RESOURCES GAS GROUP LTD,Utilities,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1208.HK,MMG LTD,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1209.HK,CHINA RESOURCES MIXC LIFESTYLE SER,Real Estate,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1211.HK,BYD H,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1211.SR,SAUDI ARABIAN MINING,Materials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,1216.TW,UNI-PRESIDENT ENTERPRISES,Consumer Staples,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,1258.HK,CHINA NONFERROUS MINING CORPORATIO,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1288.HK,AGRICULTURAL BANK OF CHINA H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1295.KL,PUBLIC BANK,Financials,Malaysia,Bursa Malaysia,MYR,false
+2026-12,1299.HK,AIA GROUP,Financials,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1301.TW,FORMOSA PLASTICS CORP,Materials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,1303.TW,NAN YA PLASTICS CORP,Materials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,1308.HK,SITC INTERNATIONAL HOLDINGS LTD,Industrials,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1326.TW,FORMOSA CHEMICALS & FIBRE CORP,Materials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,1336.HK,NEW CHINA LIFE INSURANCE COMPANY L,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1339.HK,THE PEOPLES INSURANCE CO (GROUP),Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1347.HK,HUA HONG GRACE SEMICONDUCTOR LTD,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1378.HK,CHINA HONGQIAO GROUP LTD,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,138040.KS,MERITZ FINANCIAL GROUP INC,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,1398.HK,INDUSTRIAL AND COMMERCIAL BANK OF,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1519.HK,J&T GLOBAL EXPRESS,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1519.TW,FORTUNE ELECTRIC,Industrials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,1530.HK,3SBIO INC,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1548.HK,GENSCRIPT BIOTECH CORP,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1590.TW,AIRTAC INTERNATIONAL GROUP,Industrials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,1605.T,INPEX,Energy,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,161390.KS,HANKOOK TIRE & TECHNOLOGY LTD,Consumer Discretionary,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,1658.HK,POSTAL SAVINGS BANK OF CHINA LTD H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1766.HK,CRRC H,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1776.HK,GF SECURITIES H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1787.HK,SHANDONG GOLD MINING LTD H,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1801.HK,INNOVENT BIOLOGICS,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1801.T,TAISEI,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,1802.T,OBAYASHI,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,1803.T,SHIMIZU,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,1810.HK,XIAOMI,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1812.T,KAJIMA,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,1816.HK,CGN POWER LTD H,Utilities,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1818.HK,ZHAOJIN MINING INDUSTRY LTD H,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1888.HK,KINGBOARD LAMINATES HOLDINGS LTD,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1898.HK,CHINA COAL ENERGY LTD H,Energy,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1919.HK,COSCO SHIPPING HOLDINGS LTD H,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1925.T,DAIWA HOUSE INDUSTRY,Real Estate,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,1928.T,SEKISUI HOUSE,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,1929.HK,CHOW TAI FOOK JEWELLERY GROUP LTD,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,196170.KQ,ALTEOGEN INC,Health Care,Korea (South),Korea Exchange (Kosdaq),KRW,false
+2026-12,1988.HK,CHINA MINSHENG BANKING H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,1997.HK,WHARF REAL ESTATE INVESTMENT COMPA,Real Estate,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2002.TW,CHINA STEEL CORP,Materials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2010.SR,SAUDI BASIC INDUSTRIES,Materials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,2015.HK,LI AUTO CLASS A,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2018.HK,AAC TECHNOLOGIES HOLDINGS,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2020.HK,ANTA SPORTS PRODUCTS,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2020.SR,SABIC AGRI-NUTRIENTS,Materials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,2057.HK,ZTO EXPRESS (CAYMAN) INC,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2059.TW,KING SLIDE WORKS,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,207940.KS,SAMSUNG BIOLOGICS,Health Care,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,2082.SR,ACWA POWER CO,Utilities,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,2099.HK,CHINA GOLD INTERNATIONAL RESOURCES,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2207.TW,HOTAI MOTOR LTD,Consumer Discretionary,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2222.SR,SAUDI ARABIAN OIL,Energy,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,2259.HK,ZIJIN GOLD INTERNATIONAL LTD,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2268.HK,WUXI XDC CAYMAN INC,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2269.HK,WUXI BIOLOGICS CAYMAN,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2280.SR,ALMARAI,Consumer Staples,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,2290.SR,YANBU NATIONAL PETROCHEMICALS,Materials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,2299955D.TO,CONSTELLATION SOFTWARE INC,Information Technology,Canada,Toronto Stock Exchange,CAD,true
+2026-12,2301.TW,LITE ON TECHNOLOGY,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2303.TW,UNITED MICRO ELECTRONICS CORP,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2308.TW,DELTA ELECTRONICS,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2313.HK,SHENZHOU INTERNATIONAL GROUP,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2317.TW,HON HAI PRECISION INDUSTRY LTD,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2318.HK,PING AN INSURANCE (GROUP) CO OF CH,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2319.HK,CHINA MENGNIU DAIRY LTD,Consumer Staples,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2327.TW,YAGEO,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2328.HK,PICC PROPERTY AND CASUALTY LTD H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2330.TW,TAIWAN SEMICONDUCTOR MANUFACTURING,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2331.HK,LI NING LTD,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2333.HK,GREAT WALL MOTOR COMPANY LTD H,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2338.HK,WEICHAI POWER LTD H,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2344.TW,WINBOND ELECTRONICS,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2345.TW,ACCTON TECHNOLOGY,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2356.TW,INVENTEC,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2357.TW,ASUSTEK COMPUTER INC,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2359.HK,WUXI APPTEC H,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2360.TW,CHROMA ATE,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2368.TW,GOLD CIRCUIT ELECTRONICS,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2376.TW,GIGABYTE TECHNOLOGY LTD,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2379.TW,REALTEK SEMICONDUCTOR,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2382.HK,SUNNY OPTICAL TECHNOLOGY LTD,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2382.TW,QUANTA COMPUTER,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2383.TW,ELITE MATERIAL,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2388.HK,BOC HONG KONG HOLDINGS LTD,Financials,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2395.TW,ADVANTECH,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2408.TW,NANYA TECHNOLOGY CORP,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2412.TW,CHUNGHWA TELECOM LTD,Communication,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2423.HK,KE HOLDINGS,Real Estate,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2449.TW,KING YUAN ELECTRONICS,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2454.TW,MEDIATEK,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,247540.KQ,ECOPRO BM,Industrials,Korea (South),Korea Exchange (Kosdaq),KRW,false
+2026-12,2502.T,ASAHI GROUP HOLDINGS,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,2503.T,KIRIN HOLDINGS,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,2513.HK,Z AI CO H,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2587.T,SUNTORY BEVERAGE & FOOD LTD,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,2588.HK,BOC AVIATION LTD,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,259960.KS,KRAFTON,Communication,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,2600.HK,ALUMINUM CORPORATION OF CHINA LTD,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2601.HK,CHINA PACIFIC INSURANCE (GROUP) H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2603.TW,EVERGREEN MARINE CORP (TAIWAN) LTD,Industrials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2611.HK,GUOTAI HAITONG SECURITIES CO LTD H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2615.TW,WAN HAI LINES,Industrials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2618.HK,JD LOGISTICS INC,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2618.TW,EVA AIRWAYS,Industrials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2628.HK,CHINA LIFE INSURANCE LTD H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,267250.KS,HD HYUNDAI LTD,Energy,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,267260.KS,HD HYUNDAI ELECTRIC,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,2688.HK,ENN ENERGY HOLDINGS LTD,Utilities,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,272210.KS,HANWHA SYSTEMS LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,278470.KS,APR LTD,Consumer Staples,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,2801.T,KIKKOMAN CORP,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,2801.TW,CHANG HWA COMMERCIAL BANK LTD,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2802.T,AJINOMOTO,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,285A.T,KIOXIA HOLDINGS,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,2880.TW,HUA NAN FINANCIAL HOLDINGS,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2881.TW,FUBON FINANCIAL HOLDING,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2882.TW,CATHAY FINANCIAL HOLDING,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2883.HK,CHINA OILFIELD SERVICES LTD H,Energy,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2883.TW,KGI FINANCIAL HOLDING,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2884.TW,E.SUN FINANCIAL HOLDING,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2885.TW,YUANTA FINANCIAL HOLDING,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2886.TW,MEGA FINANCIAL HOLDING LTD,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2887.TW,TS FINANCIAL HOLDING,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2890.TW,SINOPAC FINANCIAL HOLDINGS,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2891.TW,CTBC FINANCIAL HOLDING,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2892.TW,FIRST FINANCIAL HOLDING LTD,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2899.HK,ZIJIN MINING GROUP -500 LTD H,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,2912.TW,PRESIDENT CHAIN STORE CORP,Consumer Staples,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,2914.T,JAPAN TOBACCO,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,298040.KS,HYOSUNG HEAVY INDUSTRIES CORP,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,300014.SZ,EVE ENERGY A,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300015.SZ,AIER EYE HOSPITAL GROUP LTD A,Health Care,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300033.SZ,HITHINK ROYALFLUSH INFORMATION NET,Financials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300059.SZ,EAST MONEY INFORMATION LTD A,Financials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300124.SZ,SHENZHEN INOVANCE TECHNOLOGY A,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300136.SZ,SHENZHEN SUNWAY COMMUNICATION LTD,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300274.SZ,SUNGROW POWER SUPPLY LTD A,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,3003.T,HULIC,Real Estate,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,300308.SZ,ZHONGJI INNOLIGHT A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300394.SZ,SUZHOU TFC OPTICAL COMMUNICATIONIN,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300408.SZ,CHAOZHOU THREE-CIRCLE (GROUP) A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300433.SZ,LENS TECHNOLOGY A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300442.SZ,RANGE INTELLIGENT COMPUTING TECHNO,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300475.SZ,SHANNON SEMICONDUCTOR TECHNOLOGY L,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300476.SZ,VICTORY GIANT TECHNOLOGY HUIZHOU L,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300498.SZ,WENS FOODSTUFF GROUP,Consumer Staples,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300502.SZ,EOPTOLINK TECHNOLOGY INC A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300604.SZ,HANGZHOU CHANG CHUAN TECHNOLOGY LT,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300750.SZ,CONTEMPORARY AMPEREX TECHNOLOGY A,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300757.SZ,ROBOTECHNIK INTELLIGENT TECHNOLOGY,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,300760.SZ,SHENZHEN MINDRAY BIO-MEDICAL ELECT,Health Care,China,Shenzhen Stock Exchange,CNY,false
+2026-12,3008.TW,LARGAN PRECISION LTD,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,300857.SZ,SHARETRONIC DATA TECHNOLOGY LTD A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,301308.SZ,SHENZHEN LONGSYS ELECTRONICS A,Information Technology,China,Shenzhen Stock Exchange,CNY,false
+2026-12,301377.SZ,GUANGDONG DTECH TECHNOLOGY LTD A,Industrials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,301526.SZ,CHONGQING POLYCOMP INTERNATIONAL C,Materials,China,Shenzhen Stock Exchange,CNY,false
+2026-12,3017.TW,ASIA VITAL COMPONENTS,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,3034.TW,NOVATEK MICROELECTRONICS,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,3037.TW,UNIMICRON TECHNOLOGY,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,3045.TW,TAIWAN MOBILE,Communication,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,316140.KS,WOORI FINANCIAL GROUP INC,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,3231.TW,WISTRON,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,323410.KS,KAKAOBANK,Financials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,329180.KS,HD HYUNDAI HEAVY INDUSTRIES LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,3308.HK,ZHONGJI INNOLIGHT CLASS H,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3328.HK,BANK OF COMMUNICATIONS LTD H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3382.T,SEVEN & I HOLDINGS,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,3402.T,TORAY INDUSTRIES,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,3407.T,ASAHI KASEI,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,3443.TW,GLOBAL UNICHIP,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,3481.TW,INNOLUX CORP,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,352820.KS,HYBE,Communication,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,3606.HK,FUYAO GLASS INDUSTRY GROUP LTD H,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3618.HK,CHONGQING RURAL COMMERCIAL BANK LT,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3653.TW,JENTECH PRECISION INDUSTRIAL LTD,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,3659.T,NEXON,Communication,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,3661.TW,ALCHIP TECHNOLOGIES,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,3665.TW,BIZLINK HOLDING INC,Industrials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,3690.HK,MEITUAN,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3692.HK,HANSOH PHARMACEUTICAL GROUP,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3711.TW,ASE TECHNOLOGY HOLDING,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,373220.KS,LG ENERGY SOLUTION LTD,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,3750.HK,CONTEMPORARY AMPEREX TECHNOLOGY CL,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3808.HK,SINOTRUK (HONG KONG) LTD,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3888.HK,KINGSOFT,Communication,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3908.HK,CHINA INTERNATIONAL CAPITAL H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3968.HK,CHINA MERCHANTS BANK H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3988.HK,BANK OF CHINA LTD H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3993.HK,CMOC GROUP -500 H,Materials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,3998.HK,BOSIDENG INTERNATIONAL,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,4004.T,RESONAC HOLDINGS,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4013.SR,DR SULAIMAN AL HABIB MEDICAL GRP,Health Care,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,402340.KS,SK SQUARE,Industrials,Korea (South),Korea Exchange (Stock Market),KRW,false
+2026-12,4062.T,IBIDEN LTD,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4063.T,SHIN ETSU CHEMICAL,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4091.T,NIPPON SANSO HOLDINGS,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4151.T,KYOWA KIRIN LTD,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4188.T,MITSUBISHI CHEMICAL GROUP,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4250.SR,JABAL OMAR DEVELOPMENT,Consumer Discretionary,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,4300.SR,DAR AL ARKAN REAL ESTATE DEVELOPME,Real Estate,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,4307.T,NOMURA RESEARCH INSTITUTE,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4452.T,KAO,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4502.T,TAKEDA PHARMACEUTICAL,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4503.T,ASTELLAS PHARMA,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4507.T,SHIONOGI,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4519.T,CHUGAI PHARMACEUTICAL LTD,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4523.T,EISAI,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4543.T,TERUMO,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4568.T,DAIICHI SANKYO LTD,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4578.T,OTSUKA HOLDINGS,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4612.T,NIPPON PAINT HOLDINGS,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4661.T,ORIENTAL LAND,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4684.T,OBIC LTD,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4689.T,LY CORP,Communication,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4755.T,RAKUTEN GROUP,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4768.T,OTSUKA CORP,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4901.T,FUJIFILM HOLDINGS,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4904.TW,FAR EASTONE TELECOMMUNICATIONS LTD,Communication,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,4911.T,SHISEIDO,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,4938.TW,PEGATRON,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,4958.TW,ZHEN DING TECHNOLOGY HOLDING LTD,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,5016.T,JX ADVANCED METALS CORP,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5019.T,IDEMITSU KOSAN LTD,Energy,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5020.T,ENEOS HOLDINGS,Energy,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5108.T,BRIDGESTONE,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5110.SR,SAUDI ENERGY,Utilities,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,5201.T,AGC,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5274.TWO,ASPEED TECHNOLOGY,Information Technology,Taiwan,Gretai Securities Market,TWD,false
+2026-12,5347.TWO,VANGUARD INTERNATIONAL SEMICONDUCT,Information Technology,Taiwan,Gretai Securities Market,TWD,false
+2026-12,5401.T,NIPPON STEEL,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5706.T,MITSUI KINZOKU LIMITED LTD,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5713.T,SUMITOMO METAL MINING,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5801.T,FURUKAWA ELECTRIC LTD,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5802.T,SUMITOMO ELECTRIC INDUSTRIES,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5803.T,FUJIKURA,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,5876.TW,SHANGHAI COMMERCIAL,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,5880.TW,TAIWAN COOPERATIVE FINANCIAL HOLDI,Financials,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,600000.SS,SHANGHAI PUDONG DEVELOPMENT BANK A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600015.SS,HUA XIA BANK LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600016.SS,CHINA MINSHENG BANKING A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600019.SS,BAOSHAN IRON & STEEL LTD A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600028.SS,CHINA PETROLEUM & CHEMICAL A,Energy,China,Shanghai Stock Exchange,CNY,false
+2026-12,600030.SS,CITIC SECURITIES A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600031.SS,SANY HEAVY INDUSTRY LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600036.SS,CHINA MERCHANTS BANK A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600050.SS,CHINA UNITED NETWORK COMMUNICATION,Communication,China,Shanghai Stock Exchange,CNY,false
+2026-12,600085.SS,BEIJING TONGRENTANG LTD A,Health Care,China,Shanghai Stock Exchange,CNY,false
+2026-12,600089.SS,TBEA LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600104.SS,SAIC MOTOR CORP LTD A,Consumer Discretionary,China,Shanghai Stock Exchange,CNY,false
+2026-12,600111.SS,CHINA NORTHERN RARE EARTH (GROUP),Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600115.SS,CHINA EASTERN AIRLINES CORP LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600150.SS,CHINA CSSC HOLDINGS LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600160.SS,ZHEJIANG JU HUA LTD A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600176.SS,CHINA JUSHI LTD A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600183.SS,SHENGYI TECHNOLOGY LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,600188.SS,YANKUANG ENERGY GROUP A,Energy,China,Shanghai Stock Exchange,CNY,false
+2026-12,600196.SS,SHANGHAI FOSUN PHARMACEUTICAL (GRO,Health Care,China,Shanghai Stock Exchange,CNY,false
+2026-12,600276.SS,JIANGSU HENGRUI MEDICINE LTD A,Health Care,China,Shanghai Stock Exchange,CNY,false
+2026-12,600309.SS,WANHUA CHEMICAL GROUP LTD A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600346.SS,HENGLI PETROCHEMICAL LTD A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600406.SS,NARI TECHNOLOGY A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600418.SS,ANHUI JIANGHUAI AUTOMOBILE CORP LT,Consumer Discretionary,China,Shanghai Stock Exchange,CNY,false
+2026-12,600436.SS,ZHANGZHOU PIENTZEHUANG PHARMACEUTI,Health Care,China,Shanghai Stock Exchange,CNY,false
+2026-12,600438.SS,TONGWEI LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,600487.SS,HENGTONG OPTIC ELECTRIC LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,600489.SS,ZHONGJIN GOLD CORP LTD A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600519.SS,KWEICHOW MOUTAI A,Consumer Staples,China,Shanghai Stock Exchange,CNY,false
+2026-12,600522.SS,JIANGSU ZHONGTIAN TECHNOLOGY LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600547.SS,SHANDONG GOLD-MINING LTD A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600584.SS,JCET GROUP LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,600585.SS,ANHUI CONCH CEMENT A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600673.SS,GUANGDONG HEC TECHNOLOGY HOLDING L,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600674.SS,SICHUAN CHUANTOU ENERGY LTD A,Utilities,China,Shanghai Stock Exchange,CNY,false
+2026-12,600690.SS,HAIER SMART HOME LTD A,Consumer Discretionary,China,Shanghai Stock Exchange,CNY,false
+2026-12,600703.SS,SANAN OPTOELECTRONICS LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,600795.SS,GD POWER DEVELOPMENT LTD A,Utilities,China,Shanghai Stock Exchange,CNY,false
+2026-12,600809.SS,SHANXI XINGHUACUN FEN WINE FACTORY,Consumer Staples,China,Shanghai Stock Exchange,CNY,false
+2026-12,600875.SS,DONGFANG ELECTRIC CORP LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600886.SS,SDIC POWER HOLDINGS LTD A,Utilities,China,Shanghai Stock Exchange,CNY,false
+2026-12,600887.SS,INNER MONGOLIA YILI INDUSTRIAL GRO,Consumer Staples,China,Shanghai Stock Exchange,CNY,false
+2026-12,600893.SS,AECC AVIATION POWER LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600900.SS,CHINA YANGTZE POWER LTD A,Utilities,China,Shanghai Stock Exchange,CNY,false
+2026-12,600905.SS,CHINA THREE GORGES RENEWABLES(GROU,Utilities,China,Shanghai Stock Exchange,CNY,false
+2026-12,600919.SS,BANK OF JIANGSU CORPORATION A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600926.SS,BANK OF HANGZHOU A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600930.SS,HUADIAN NEW ENERGY GROUP CORP LTD,Utilities,China,Shanghai Stock Exchange,CNY,false
+2026-12,600958.SS,ORIENT SECURITIES A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600989.SS,NINGXIA BAOFENG ENERGY GROUP LTD A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,600999.SS,CHINA MERCHANTS SECURITIES A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601006.SS,DAQIN RAILWAY LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601009.SS,BANK OF NANJING LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601012.SS,LONGI GREEN ENERGY TECHNOLOGY A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,601066.SS,CHINA SECURITIES LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601088.SS,CHINA SHENHUA ENERGY LTD A,Energy,China,Shanghai Stock Exchange,CNY,false
+2026-12,601100.SS,JIANGSU HENGLI HYDRAULIC A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601127.SS,SERES GROUP A,Consumer Discretionary,China,Shanghai Stock Exchange,CNY,false
+2026-12,601138.SS,FOXCONN INDUSTRIAL INTERNET LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,601166.SS,INDUSTRIAL BANK A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601169.SS,BANK OF BEIJING LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601211.SS,GUOTAI HAITONG SECURITIES LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601225.SS,SHAANXI COAL INDUSTRY LTD A,Energy,China,Shanghai Stock Exchange,CNY,false
+2026-12,601229.SS,BANK OF SHANGHAI LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601233.SS,TONGKUN GROUP A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601288.SS,AGRICULTURAL BANK OF CHINA A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601318.SS,PING AN INSURANCE (GROUP) OF CHINA,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601328.SS,BANK OF COMMUNICATIONS LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601336.SS,NEW CHINA LIFE INSURANCE LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601398.SS,INDUSTRIAL AND COMMERCIAL BANK OF,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601456.SS,GUOLIAN MINSHENG SECURITIES LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601601.SS,CHINA PACIFIC INSURANCE (GROUP) A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601628.SS,CHINA LIFE INSURANCE LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601658.SS,POSTAL SAVINGS BANK OF CHINA LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601668.SS,CHINA STATE CONSTRUCTION ENGINEERI,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601689.SS,NINGBO TUOPU GROUP CLS LTD A,Consumer Discretionary,China,Shanghai Stock Exchange,CNY,false
+2026-12,601727.SS,SHANGHAI ELECTRIC GROUP LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601766.SS,CRRC CORP A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601816.SS,BEIJING-SHANGHAI HIGH SPEED RAILWA,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601818.SS,CHINA EVERBRIGHT BANK LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601825.SS,SHANGHAI RURAL COMMERCIAL BANK LTD,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601857.SS,PETROCHINA A,Energy,China,Shanghai Stock Exchange,CNY,false
+2026-12,601868.SS,CHINA ENERGY ENGINEERING CORP LTD,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601872.SS,CHINA MERCHANTS ENERGY SHIPPING LT,Energy,China,Shanghai Stock Exchange,CNY,false
+2026-12,601881.SS,CHINA GALAXY SECURITIES LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601888.SS,CHINA TOURISM GROUP DUTY FREE CORP,Consumer Discretionary,China,Shanghai Stock Exchange,CNY,false
+2026-12,601899.SS,ZIJIN MINING GROUP LTD A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601901.SS,FOUNDER SECURITIES LTD A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601919.SS,COSCO SHIPPING HOLDINGS LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601939.SS,CHINA CONSTRUCTION BANK CORP A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,601985.SS,CHINA NATIONAL NUCLEAR POWER LTD A,Utilities,China,Shanghai Stock Exchange,CNY,false
+2026-12,601995.SS,CHINA INTERNATIONAL CAPITAL A,Financials,China,Shanghai Stock Exchange,CNY,false
+2026-12,6030.HK,CITIC SECURITIES COMPANY H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,603228.SS,SHENZHEN KINWONG ELECTRONIC A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,603259.SS,WUXI APPTEC A,Health Care,China,Shanghai Stock Exchange,CNY,false
+2026-12,603268.SS,GUANGDONG SONGFA CERAMICS A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,603288.SS,FOSHAN HAI TIAN FLAVOURING & FOOD,Consumer Staples,China,Shanghai Stock Exchange,CNY,false
+2026-12,603501.SS,OMNIVISION INTEGRATED CIRCUITS GRO,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,603799.SS,ZHEJIANG HUAYOU COBALT LTD A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,603893.SS,ROCKCHIP ELECTRONICS LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,603986.SS,GIGADEVICE SEMICONDUCTOR A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,603993.SS,CHINA MOLYBDENUM A,Materials,China,Shanghai Stock Exchange,CNY,false
+2026-12,605117.SS,NINGBO DEYE TECHNOLOGY CORP A,Industrials,China,Shanghai Stock Exchange,CNY,false
+2026-12,605499.SS,EASTROC BEVERAGE (GROUP) LTD A,Consumer Staples,China,Shanghai Stock Exchange,CNY,false
+2026-12,6098.T,RECRUIT HOLDINGS,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6146.T,DISCO CORP,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6160.HK,BEONE MEDICINES AG,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,6178.T,JAPAN POST HOLDINGS LTD,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6181.HK,LAOPU GOLD H,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,6223.TWO,MPI CORP,Information Technology,Taiwan,Gretai Securities Market,TWD,false
+2026-12,6273.T,SMC (JAPAN) CORP,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6274.TWO,TAIWAN UNION TECHNOLOGY,Information Technology,Taiwan,Gretai Securities Market,TWD,false
+2026-12,6301.T,KOMATSU,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6326.T,KUBOTA,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6361.T,EBARA,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6367.T,DAIKIN INDUSTRIES LTD,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6383.T,DAIFUKU,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6446.TW,PHARMAESSENTIA,Health Care,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,6479.T,MINEBEA MITSUMI INC,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6488.TWO,GLOBALWAFERS LTD,Information Technology,Taiwan,Gretai Securities Market,TWD,false
+2026-12,6501.T,HITACHI,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6503.T,MITSUBISHI ELECTRIC,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6504.T,FUJI ELECTRIC,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6525.T,KOKUSAI ELECTRIC,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6586.T,MAKITA,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6594.T,NIDEC,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6618.HK,JD HEALTH INTERNATIONAL INC,Consumer Staples,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,6669.TW,WIWYNN CORPORATION,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,6690.HK,HAIER SMART HOME CLASS H LTD H,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,6701.T,NEC,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6702.T,FUJITSU,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6723.T,RENESAS ELECTRONICS CORP,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6752.T,PANASONIC HOLDINGS,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6758.T,SONY GROUP,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6762.T,TDK,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6823.HK,HKT TRUST AND HKT UNITS,Communication,Hong Kong,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,6841.T,YOKOGAWA ELECTRIC,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6857.T,ADVANTEST,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6861.T,KEYENCE,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6862.HK,HAIDILAO INTERNATIONAL HOLDING LTD,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,6869.HK,YANGTZE OPTICAL FIBRE AND CABLE JO,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,688008.SS,MONTAGE TECHNOLOGY A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688012.SS,ADVANCED MICRO-FABRICATION EQUIPME,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688041.SS,HYGON INFORMATION TECHNOLOGY LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688072.SS,PIOTECH INC A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688082.SS,ACM RESEARCH (SHANGHAI) INC A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,6881.HK,CHINA GALAXY SECURITIES LTD H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,688111.SS,BEIJING KINGSOFT OFFICE SOFTWARE A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688120.SS,HWATSING TECHNOLOGY LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688172.SS,BEIJING YANDONG MICRO ELECTRONIC L,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688256.SS,CAMBRICON TECHNOLOGIES CORPORATION,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688271.SS,SHANGHAI UNITED IMAGING HEALTHCARE,Health Care,China,Shanghai Stock Exchange,CNY,false
+2026-12,688347.SS,HUA HONG GRACE SEMICONDUCTOR LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688361.SS,SKYVERSE TECHNOLOGY LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688396.SS,CHINA RESOURCES MICROELECTRONICS L,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688498.SS,YUANJIE SEMICONDUCTOR TECHNOLOGY L,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688506.SS,SICHUAN BIOKIN PHARMACEUTICAL A,Health Care,China,Shanghai Stock Exchange,CNY,false
+2026-12,688521.SS,VERISILICON MICROELECTRONICS (SHAN,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688525.SS,BIWIN STORAGE TECHNOLOGY LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,688578.SS,SHANGHAI ALLIST PHARMACEUTICALS LT,Health Care,China,Shanghai Stock Exchange,CNY,false
+2026-12,6886.HK,HUATAI SECURITIES H,Financials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,688617.SS,APT MEDICAL INC A,Health Care,China,Shanghai Stock Exchange,CNY,false
+2026-12,688702.SS,SUZHOU CENTEC COMMUNICATIONS LTD A,Information Technology,China,Shanghai Stock Exchange,CNY,false
+2026-12,6902.T,DENSO,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6920.T,LASERTEC,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6954.T,FANUC CORP,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6969.HK,SMOORE INTERNATIONAL HOLDINGS,Consumer Staples,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,6971.T,KYOCERA,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6981.T,MURATA MANUFACTURING,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6988.T,NITTO DENKO,Materials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,6990.HK,SICHUAN KELUN-BIOTECH BIOPHARM LTD,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,7010.SR,SAUDI TELECOM,Communication,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,7011.T,MITSUBISHI HEAVY INDUSTRIES,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7012.T,KAWASAKI HEAVY INDUSTRIES,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7013.T,IHI,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7020.SR,ETIHAD ETISALAT,Communication,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,7181.T,JAPAN POST INSURANCE LTD,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7182.T,JAPAN POST BANK LTD,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7186.T,YOKOHAMA FINANCIAL GROUP,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7202.T,ISUZU MOTORS,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7203.SR,AL-ELM INFORMATION SECURITY COMPAN,Information Technology,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,7203.T,TOYOTA MOTOR,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7259.T,AISIN,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7267.T,HONDA MOTOR,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7269.T,SUZUKI MOTOR,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7270.T,SUBARU,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7272.T,YAMAHA MOTOR,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7309.T,SHIMANO INC,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7453.T,RYOHIN KEIKAKU,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7532.T,PAN PACIFIC INTERNATIONAL HOLDINGS,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7550.T,ZENSHO HOLDINGS,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7733.T,OLYMPUS,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7735.T,SCREEN HOLDINGS LTD,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7741.T,HOYA,Health Care,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7751.T,CANON,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7769.TW,HONPRECISION INC,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,7832.T,BANDAI NAMCO HOLDINGS INC,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7911.T,TOPPAN HOLDINGS,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7912.T,DAI NIPPON PRINTING,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7936.T,ASICS,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,7974.T,NINTENDO,Communication,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8001.T,ITOCHU,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8002.T,MARUBENI,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8010.SR,THE COOPERATIVE INSURANCE,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,8015.T,TOYOTA TSUSHO,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8031.T,MITSUI LTD,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8035.T,TOKYO ELECTRON,Information Technology,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8046.TW,NAN YA PRINTED CIRCUIT BOARD CORP,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,false
+2026-12,8053.T,SUMITOMO,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8058.T,MITSUBISHI,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8113.T,UNICHARM,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8136.T,SANRIO,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8210.SR,BUPA ARABIA,Financials,Saudi Arabia,Saudi Stock Exchange,SAR,false
+2026-12,8267.T,AEON,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8299.TWO,PHISON ELECTRONICS CORP,Information Technology,Taiwan,Gretai Securities Market,TWD,false
+2026-12,8306.T,MITSUBISHI UFJ FINANCIAL GROUP,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8308.T,RESONA HOLDINGS,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8309.T,SUMITOMO MITSUI TRUST GROUP,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8316.T,SUMITOMO MITSUI FINANCIAL GROUP,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8331.T,CHIBA BANK,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8411.T,MIZUHO FINANCIAL GROUP,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8473.T,SBI HOLDINGS INC,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8591.T,ORIX,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8593.T,MITSUBISHI HC CAPITAL INC,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8601.T,DAIWA SECURITIES GROUP,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8604.T,NOMURA HOLDINGS,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8630.T,SOMPO HOLDINGS,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8697.T,JAPAN EXCHANGE GROUP,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8725.T,MS&AD INSURANCE GROUP HOLDINGS,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8750.T,DAIICHI LIFE GROUP,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8766.T,TOKIO MARINE HOLDINGS,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8795.T,T&D HOLDINGS,Financials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8801.T,MITSUI FUDOSAN,Real Estate,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8802.T,MITSUBISHI ESTATE CO LTD,Real Estate,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,8830.T,SUMITOMO REALTY & DEVELOPMENT,Real Estate,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,900948.SS,INNER MONGOLIA YITAI COAL LTD B,Energy,China,Shanghai Stock Exchange,USD,false
+2026-12,9020.T,EAST JAPAN RAILWAY,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9021.T,WEST JAPAN RAILWAY,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9022.T,CENTRAL JAPAN RAILWAY,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9101.T,NIPPON YUSEN,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9104.T,MITSUI OSK LINES LTD,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9107.T,KAWASAKI KISEN LTD,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9432.T,NTT,Communication,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9433.T,KDDI,Communication,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9434.T,SOFTBANK,Communication,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9435.T,HIKARI TSUSHIN INC,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9502.T,CHUBU ELECTRIC POWER INC,Utilities,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9503.T,KANSAI ELECTRIC POWER,Utilities,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9531.T,TOKYO GAS LTD,Utilities,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9532.T,OSAKA GAS,Utilities,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9602.T,TOHO (TOKYO),Communication,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9618.HK,JD.COM CLASS A,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9626.HK,BILIBILI INC,Communication,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9633.HK,NONGFU SPRING LTD H,Consumer Staples,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9660.HK,HORIZON ROBOTICS,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9697.T,CAPCOM LTD,Communication,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9698.HK,GDS HOLDINGS CLASS A,Information Technology,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9735.T,SECOM,Industrials,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9766.T,KONAMI GROUP,Communication,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9843.T,NITORI HOLDINGS,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9863.HK,ZHEJIANG LEAPMOTOR TECHNOLOGY LTD,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9866.HK,NIO CLASS A,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9868.HK,XPENG CLASS A INC,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9880.HK,UBTECH ROBOTICS CORP LTD H,Industrials,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9888.HK,BAIDU,Communication,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9901.HK,NEW ORIENTAL EDUCATION & TECHNOLOG,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9926.HK,AKESO INC,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9961.HK,TRIP.COM GROUP,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9983.T,FAST RETAILING,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9984.T,SOFTBANK GROUP CORP,Communication,Japan,Tokyo Stock Exchange,JPY,false
+2026-12,9987.HK,YUM CHINA HOLDINGS INC,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9988.HK,ALIBABA GROUP HOLDING,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9992.HK,POP MART INTERNATIONAL GROUP,Consumer Discretionary,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9995.HK,REMEGEN H,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9999.HK,NETEASE,Communication,China,Hong Kong Exchanges And Clearing Ltd,HKD,false
+2026-12,9CI.SI,CAPITALAND INVESTMENT LTD,Real Estate,Singapore,Singapore Exchange,SGD,false
+2026-12,A,AGILENT TECHNOLOGIES,Health Care,United States,NYSE,USD,true
+2026-12,A5G.IR,AIB GROUP PLC,Financials,Ireland,Irish Stock Exchange - All Market,EUR,true
+2026-12,AAL.L,ANGLO AMERICAN PLC,Materials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,AAPL,APPLE,Information Technology,United States,NASDAQ,USD,true
+2026-12,ABB.NS,ABB INDIA,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,ABBN.SW,ABB LTD,Industrials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,ABBV,ABBVIE,Health Care,United States,NYSE,USD,true
+2026-12,ABCAPITAL.NS,ADITYA BIRLA CAPITAL,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,ABEV3.SA,AMBEV SA,Consumer Staples,Brazil,XBSP,BRL,false
+2026-12,ABF.L,ASSOCIATED BRITISH FOODS PLC,Consumer Staples,United Kingdom,London Stock Exchange,GBP,true
+2026-12,ABG.JO,ABSA GROUP,Financials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,ABI.BR,ANHEUSER-BUSCH INBEV SA,Consumer Staples,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,ABN.AS,ABN AMRO BANK NV,Financials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,ABNB,AIRBNB CLASS A,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,ABT,ABBOTT LABORATORIES,Health Care,United States,NYSE,USD,true
+2026-12,ABVX.PA,ABIVAX SA,Health Care,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,ABX.TO,BARRICK MINING,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,AC.MX,ARCA CONTINENTAL,Consumer Staples,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,AC.PA,ACCOR SA,Consumer Discretionary,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,AC.PS,AYALA CORP,Industrials,Philippines,Philippine Stock Exchange Inc.,PHP,false
+2026-12,ACA.PA,CREDIT AGRICOLE SA,Financials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,ACGL,ARCH CAPITAL GROUP,Financials,United States,NASDAQ,USD,true
+2026-12,ACN,ACCENTURE PLC CLASS A,Information Technology,United States,NYSE,USD,true
+2026-12,ACP.WA,ASSECO POLAND SA,Information Technology,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,ACS.MC,ACS ACTIVIDADES DE CONSTRUCCION Y,Industrials,Spain,Bolsa De Madrid,EUR,true
+2026-12,AD.AS,KONINKLIJKE AHOLD DELHAIZE,Consumer Staples,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,ADANIENSOL.NS,ADANI ENERGY SOLUTIONS LTD,Utilities,India,National Stock Exchange Of India,INR,false
+2026-12,ADANIENT.NS,ADANI ENTERPRISES,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,ADANIGREEN.NS,ADANI GREEN ENERGY LTD,Utilities,India,National Stock Exchange Of India,INR,false
+2026-12,ADANIPORTS.NS,ADANI PORTS AND SPECIAL ECONOMIC Z,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,ADANIPOWER.NS,ADANI POWER LTD,Utilities,India,National Stock Exchange Of India,INR,false
+2026-12,ADBE,ADOBE INC,Information Technology,United States,NASDAQ,USD,true
+2026-12,ADCB.AE,ABU DHABI COMMERCIAL BANK,Financials,United Arab Emirates,Abu Dhabi Securities Exchange,AED,false
+2026-12,ADDT-B.ST,ADDTECH CLASS B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,ADI,ANALOG DEVICES,Information Technology,United States,NASDAQ,USD,true
+2026-12,ADIB.AE,ABU DHABI ISLAMIC BANK,Financials,United Arab Emirates,Abu Dhabi Securities Exchange,AED,false
+2026-12,ADM,ARCHER DANIELS MIDLAND,Consumer Staples,United States,NYSE,USD,true
+2026-12,ADM.L,ADMIRAL GROUP PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,ADNOCDIST.AE,ABU DHABI NATIONAL OIL COMPANY FOR,Consumer Discretionary,United Arab Emirates,Abu Dhabi Securities Exchange,AED,false
+2026-12,ADNOCDRILL.AE,ADNOC DRILLING COMPANY,Energy,United Arab Emirates,Abu Dhabi Securities Exchange,AED,false
+2026-12,ADNOCGAS.AE,ADNOC GAS PLC,Energy,United Arab Emirates,Abu Dhabi Securities Exchange,AED,false
+2026-12,ADNOCLS.AE,ADNOC LOGISTICS & SERVICES PLC,Energy,United Arab Emirates,Abu Dhabi Securities Exchange,AED,false
+2026-12,ADP,AUTOMATIC DATA PROCESSING,Industrials,United States,NASDAQ,USD,true
+2026-12,ADP.PA,AEROPORTS DE PARIS SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,ADS.DE,ADIDAS N AG,Consumer Discretionary,Germany,Xetra,EUR,true
+2026-12,ADSK,AUTODESK,Information Technology,United States,NASDAQ,USD,true
+2026-12,ADVANC.BK,ADVANCED INFO SERVICE NON-VOTING D,Communication,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,ADYEN.AS,ADYEN,Financials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,AEE,AMEREN,Utilities,United States,NYSE,USD,true
+2026-12,AEM.TO,AGNICO EAGLE MINES,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,AENA.MC,AENA SME SA,Industrials,Spain,Bolsa De Madrid,EUR,true
+2026-12,AEP,AMERICAN ELECTRIC POWER INC,Utilities,United States,NASDAQ,USD,true
+2026-12,AER,AERCAP HOLDINGS,Industrials,Netherlands,NYSE,USD,true
+2026-12,AFL,AFLAC,Financials,United States,NYSE,USD,true
+2026-12,AFRM,AFFIRM HOLDINGS CLASS A,Financials,United States,NASDAQ,USD,true
+2026-12,AGI.TO,ALAMOS GOLD CLASS A,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,AGN.AS,AEGON,Financials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,AGS.BR,AGEAS,Financials,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,AI.PA,LAIR LIQUIDE SOCIETE ANONYME POUR,Materials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,AIA.NZ,AUCKLAND INTERNATIONAL AIRPORT,Industrials,New Zealand,New Zealand Exchange Ltd,NZD,false
+2026-12,AIG,AMERICAN INTERNATIONAL GROUP,Financials,United States,NYSE,USD,true
+2026-12,AIR.PA,AIRBUS GROUP,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,AIRARABIA.AE,AIR ARABIA,Industrials,United Arab Emirates,Dubai Financial Market,AED,false
+2026-12,AJG,ARTHUR J GALLAGHER,Financials,United States,NYSE,USD,true
+2026-12,AKBNK.IS,AKBANK A,Financials,Turkey,Istanbul Stock Exchange,TRY,false
+2026-12,AKRBP.OL,AKER BP,Energy,Norway,Oslo Bors Asa,NOK,true
+2026-12,AKZA.AS,AKZO NOBEL NV,Materials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,ALA.TO,ALTAGAS,Utilities,Canada,Toronto Stock Exchange,CAD,true
+2026-12,ALAB,ASTERA LABS,Information Technology,United States,NASDAQ,USD,true
+2026-12,ALC.SW,ALCON AG,Health Care,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,ALDAR.AE,ALDAR PROPERTIES,Real Estate,United Arab Emirates,Abu Dhabi Securities Exchange,AED,false
+2026-12,ALE.WA,ALLEGRO SA,Consumer Discretionary,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,ALFA.ST,ALFA LAVAL,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,ALKEM.NS,ALKEM LABORATORIES LTD,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,ALL,ALLSTATE CORP,Financials,United States,NYSE,USD,true
+2026-12,ALL.AX,ARISTOCRAT LEISURE,Consumer Discretionary,Australia,Asx - All Markets,AUD,false
+2026-12,ALNY,ALNYLAM PHARMACEUTICALS,Health Care,United States,NASDAQ,USD,true
+2026-12,ALO.PA,ALSTOM SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,ALPHA.AT,ALPHA BANK SA,Financials,Greece,Athens Exchange S.A. Cash Market,EUR,false
+2026-12,ALV.DE,ALLIANZ,Financials,Germany,Xetra,EUR,true
+2026-12,ALWN.AT,ALLWYN AG,Consumer Discretionary,Greece,Athens Exchange S.A. Cash Market,EUR,false
+2026-12,AM.PA,DASSAULT AVIATION SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,AMAT,APPLIED MATERIAL,Information Technology,United States,NASDAQ,USD,true
+2026-12,AMBANK.KL,AMMB HOLDINGS,Financials,Malaysia,Bursa Malaysia,MYR,false
+2026-12,AMBUJACEM.NS,AMBUJA CEMENTS LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,AMCR,AMCOR PLC,Materials,United States,NYSE,USD,true
+2026-12,AMD,ADVANCED MICRO DEVICES,Information Technology,United States,NASDAQ,USD,true
+2026-12,AME,AMETEK,Industrials,United States,NYSE,USD,true
+2026-12,AMGN,AMGEN INC,Health Care,United States,NASDAQ,USD,true
+2026-12,AMP,AMERIPRISE FINANCE INC,Financials,United States,NYSE,USD,true
+2026-12,AMRZ,AMRIZE AG,Materials,United States,NYSE,USD,true
+2026-12,AMS.MC,AMADEUS IT GROUP,Consumer Discretionary,Spain,Bolsa De Madrid,EUR,true
+2026-12,AMT,AMERICAN TOWER REIT,Real Estate,United States,NYSE,USD,true
+2026-12,AMUN.PA,AMUNDI SA,Financials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,AMXB.MX,AMERICA MOVIL B,Communication,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,AMZN,AMAZON.COM INC,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,ANA.MC,ACCIONA,Utilities,Spain,Bolsa De Madrid,EUR,true
+2026-12,ANET,ARISTA NETWORKS,Information Technology,United States,NYSE,USD,true
+2026-12,ANG.JO,ANGLOGOLD ASHANTI PLC,Materials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,ANT,ANTHROPIC CLASS A,Information Technology,United States,NASDAQ,USD,true
+2026-12,ANTO.L,ANTOFAGASTA PLC,Materials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,ANZ.AX,ANZ GROUP HOLDINGS,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,AON,AON PLC CLASS A,Financials,United States,NYSE,USD,true
+2026-12,AOT.BK,AIRPORTS OF THAILAND NON-VOTING DR,Industrials,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,APA.AX,APA GROUP UNITS,Utilities,Australia,Asx - All Markets,AUD,false
+2026-12,APD,AIR PRODUCTS AND CHEMICALS,Materials,United States,NYSE,USD,true
+2026-12,APH,AMPHENOL CORP CLASS A,Information Technology,United States,NYSE,USD,true
+2026-12,APLAPOLLO.NS,APL APOLLO TUBES LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,APO,APOLLO GLOBAL MANAGEMENT,Financials,United States,NYSE,USD,true
+2026-12,APOLLOHOSP.NS,APOLLO HOSPITALS ENTERPRISE,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,APP,APPLOVIN CLASS A,Communication,United States,NASDAQ,USD,true
+2026-12,ARES,ARES MANAGEMENT CLASS A,Financials,United States,NYSE,USD,true
+2026-12,ARGX.BR,ARGENX,Health Care,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,ASELS.IS,ASELSAN ELEKTRONIK SANAYI VE TICAR,Industrials,Turkey,Istanbul Stock Exchange,TRY,false
+2026-12,ASHOKLEY.NS,ASHOK LEYLAND,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,ASIANPAINT.NS,ASIAN PAINTS,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,ASII.JK,ASTRA INTERNATIONAL,Industrials,Indonesia,Indonesia Stock Exchange,IDR,false
+2026-12,ASM.AS,ASM INTERNATIONAL NV,Information Technology,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,ASML.AS,ASML HOLDING,Information Technology,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,ASRNL.AS,ASR NEDERLAND,Financials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,ASSA-B.ST,ASSA ABLOY B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,ASURB.MX,GRUPO AEROPORTUARIO DEL SURESTE B,Industrials,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,ASX.AX,ASX LTD,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,ATCO-A.ST,ATLAS COPCO CLASS A,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,ATCO-B.ST,ATLAS COPCO CLASS B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,ATD.TO,ALIMENTATION COUCHE TARD INC,Consumer Staples,Canada,Toronto Stock Exchange,CAD,true
+2026-12,ATI,ATI,Industrials,United States,NYSE,USD,true
+2026-12,ATO,ATMOS ENERGY,Utilities,United States,NYSE,USD,true
+2026-12,ATRL.TO,ATKINSREALIS GROUP INC,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,ATZ.TO,ARITZIA SUBORDINATE VOTING,Consumer Discretionary,Canada,Toronto Stock Exchange,CAD,true
+2026-12,AUBANK.NS,AU SMALL FINANCE BANK,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,AUGO,AURA MINERALS INC,Materials,Brazil,NASDAQ,USD,true
+2026-12,AUROPHARMA.NS,AUROBINDO PHARMA,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,AV.L,AVIVA PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,AVGO,BROADCOM INC,Information Technology,United States,NASDAQ,USD,true
+2026-12,AVOL.SW,AVOLTA AG,Consumer Discretionary,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,AWK,AMERICAN WATER WORKS,Utilities,United States,NYSE,USD,true
+2026-12,AXIA3.SA,AXIA ENERGIA SA,Utilities,Brazil,XBSP,BRL,false
+2026-12,AXIA7.SA,AXIA ENERGIA PRF SA,Utilities,Brazil,XBSP,BRL,false
+2026-12,AXISBANK.NS,AXIS BANK,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,AXON,AXON ENTERPRISE,Industrials,United States,NASDAQ,USD,true
+2026-12,AXP,AMERICAN EXPRESS,Financials,United States,NYSE,USD,true
+2026-12,AYV.PA,AYVENS SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,AZN.L,ASTRAZENECA PLC,Health Care,United Kingdom,London Stock Exchange,GBP,true
+2026-12,AZO,AUTOZONE,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,AZRG.TA,AZRIELI GROUP LTD,Real Estate,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,B3SA3.SA,B3 BRASIL BOLSA BALCAO SA,Financials,Brazil,XBSP,BRL,false
+2026-12,BA,BOEING,Industrials,United States,NYSE,USD,true
+2026-12,BA.L,BAE SYSTEMS PLC,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,BAC,BANK OF AMERICA,Financials,United States,NYSE,USD,true
+2026-12,BAER.SW,JULIUS BAER GRUPPE AG,Financials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,BAJAJ-AUTO.NS,BAJAJ AUTO,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,BAJAJFINSV.NS,BAJAJ FINSERV LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,BAJAJHLDNG.NS,BAJAJ HOLDINGS AND INVESTMENT LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,BAJFINANCE.NS,BAJAJ FINANCE,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,BALL,BALL CORP,Materials,United States,NYSE,USD,true
+2026-12,BAM.TO,BROOKFIELD ASSET MANAGEMENT VOTING,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,BAMI.MI,BANCO BPM,Financials,Italy,Borsa Italiana,EUR,true
+2026-12,BANKBARODA.NS,BANK OF BARODA,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,BAP,CREDICORP LTD,Financials,Peru,NYSE,USD,true
+2026-12,BARC.L,BARCLAYS PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,BARN.SW,BARRY CALLEBAUT AG,Consumer Staples,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,BAS.DE,BASF N,Materials,Germany,Xetra,EUR,true
+2026-12,BATS.L,BRITISH AMERICAN TOBACCO,Consumer Staples,United Kingdom,London Stock Exchange,GBP,true
+2026-12,BAYN.DE,BAYER AG,Health Care,Germany,Xetra,EUR,true
+2026-12,BBAS3.SA,BANCO DO BRASIL SA,Financials,Brazil,XBSP,BRL,false
+2026-12,BBCA.JK,BANK CENTRAL ASIA,Financials,Indonesia,Indonesia Stock Exchange,IDR,false
+2026-12,BBD-B.TO,BOMBARDIER CLASS B,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,BBDC3.SA,BANCO BRADESCO,Financials,Brazil,XBSP,BRL,false
+2026-12,BBDC4.SA,BANCO BRADESCO PREF,Financials,Brazil,XBSP,BRL,false
+2026-12,BBNI.JK,BANK NEGARA INDONESIA,Financials,Indonesia,Indonesia Stock Exchange,IDR,false
+2026-12,BBRI.JK,BANK RAKYAT INDONESIA (PERSERO),Financials,Indonesia,Indonesia Stock Exchange,IDR,false
+2026-12,BBSE3.SA,BB SEGURIDADE SA,Financials,Brazil,XBSP,BRL,false
+2026-12,BBVA.MC,BANCO BILBAO VIZCAYA ARGENTARIA,Financials,Spain,Bolsa De Madrid,EUR,true
+2026-12,BBY,BEST BUY,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,BCE.TO,BCE INC,Communication,Canada,Toronto Stock Exchange,CAD,true
+2026-12,BCI.SN,BANCO DE CREDITO E INVERSION,Financials,Chile,Santiago Stock Exchange,CLP,false
+2026-12,BCP.LS,BANCO COMERCIAL PORTUGUES SA,Financials,Portugal,Nyse Euronext - Euronext Lisbon,EUR,true
+2026-12,BCVN.SW,BC VAUD N,Financials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,BDMS.BK,BANGKOK DUSIT MEDICAL SERVICES NON,Health Care,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,BDO.PS,BDO UNIBANK,Financials,Philippines,Philippine Stock Exchange Inc.,PHP,false
+2026-12,BDX,BECTON DICKINSON,Health Care,United States,NYSE,USD,true
+2026-12,BDX.WA,BUDIMEX SA,Industrials,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,BE,BLOOM ENERGY CLASS A,Industrials,United States,NYSE,USD,true
+2026-12,BEAN.SW,BELIMO N AG,Industrials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,BEI.DE,BEIERSDORF AG,Consumer Staples,Germany,Xetra,EUR,true
+2026-12,BEIJ-B.ST,BEIJER REF CLASS B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,BEL.NS,BHARAT ELECTRONICS LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,BELA.AT,JUMBO,Consumer Discretionary,Greece,Athens Exchange S.A. Cash Market,EUR,false
+2026-12,BEPC.TO,BROOKFIELD RENEWABLE SUBORDINATE V,Utilities,Canada,Toronto Stock Exchange,CAD,true
+2026-12,BES.LS,BANCO ESPIRITO SANTO CLASS N SA,Financials,Portugal,Nyse Euronext - Euronext Lisbon,EUR,true
+2026-12,BESI.AS,BE SEMICONDUCTOR INDUSTRIES NV,Information Technology,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,BG,BUNGE GLOBAL SA,Consumer Staples,United States,NYSE,USD,true
+2026-12,BG.VI,BAWAG GROUP AG,Financials,Austria,Wiener Boerse Ag,EUR,true
+2026-12,BHARATFORG.NS,BHARAT FORGE,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,BHARTIARTL.NS,BHARTI AIRTEL LTD,Communication,India,National Stock Exchange Of India,INR,false
+2026-12,BHEL.NS,BHARAT HEAVY ELECTRICALS LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,BHP.AX,BHP GROUP LTD,Materials,Australia,Asx - All Markets,AUD,false
+2026-12,BID.JO,BID CORPORATION,Consumer Staples,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,BIIB,BIOGEN,Health Care,United States,NASDAQ,USD,true
+2026-12,BIM.PA,BIOMERIEUX SA,Health Care,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,BIMAS.IS,BIM BIRLESIK MAGAZALAR A,Consumer Staples,Turkey,Istanbul Stock Exchange,TRY,false
+2026-12,BIMBOA.MX,GRUPO BIMBO A,Consumer Staples,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,BIP.TO,BROOKFIELD INFRASTRUCTURE PARTNERS,Utilities,Canada,Toronto Stock Exchange,CAD,true
+2026-12,BIRG.IR,BANK OF IRELAND GROUP PLC,Financials,Ireland,Irish Stock Exchange - All Market,EUR,true
+2026-12,BKNG,BOOKING HOLDINGS,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,BKR,BAKER HUGHES CLASS A,Energy,United States,NASDAQ,USD,true
+2026-12,BKT.MC,BANKINTER,Financials,Spain,Bolsa De Madrid,EUR,true
+2026-12,BLK,BLACKROCK,Financials,United States,NYSE,USD,true
+2026-12,BMED.MI,BANCA MEDIOLANUM,Financials,Italy,Borsa Italiana,EUR,true
+2026-12,BMO.TO,BANK OF MONTREAL,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,BMPS.MI,BANCA MONTE DEI PASCHI DI SIENA SP,Financials,Italy,Borsa Italiana,EUR,true
+2026-12,BMRI.JK,BANK MANDIRI (PERSERO),Financials,Indonesia,Indonesia Stock Exchange,IDR,false
+2026-12,BMW.DE,BMW,Consumer Discretionary,Germany,Xetra,EUR,true
+2026-12,BMY,BRISTOL MYERS SQUIBB,Health Care,United States,NYSE,USD,true
+2026-12,BN.PA,DANONE SA,Consumer Staples,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,BN.TO,BROOKFIELD CLASS A,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,BN4.SI,KEPPEL,Industrials,Singapore,Singapore Exchange,SGD,false
+2026-12,BNP.PA,BNP PARIBAS SA,Financials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,BNR.DE,BRENNTAG,Industrials,Germany,Xetra,EUR,true
+2026-12,BNS.TO,BANK OF NOVA SCOTIA,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,BNY,BANK OF NEW YORK MELLON CORP,Financials,United States,NYSE,USD,true
+2026-12,BNZL.L,BUNZL,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,BOL.ST,BOLIDEN,Materials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,BOSCHLTD.NS,BOSCH LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,BOUBYAN.KW,BOUBYAN BANK,Financials,Kuwait,Kuwait Stock Exchange,KWD,false
+2026-12,BP.L,BP PLC,Energy,United Kingdom,London Stock Exchange,GBP,true
+2026-12,BPAC11.SA,BCO BTG PACTUAL UNT SA,Financials,Brazil,XBSP,BRL,false
+2026-12,BPCL.NS,BHARAT PETROLEUM,Energy,India,National Stock Exchange Of India,INR,false
+2026-12,BPE.MI,BPER BANCA,Financials,Italy,Borsa Italiana,EUR,true
+2026-12,BPI.PS,BANK OF THE PHILIPPINE ISLANDS,Financials,Philippines,Philippine Stock Exchange Inc.,PHP,false
+2026-12,BR,BROADRIDGE FINANCIAL SOLUTIONS INC,Industrials,United States,NYSE,USD,true
+2026-12,BRITANNIA.NS,BRITANNIA INDUSTRIES LTD,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,BRK.B,BERKSHIRE HATHAWAY INC CLASS B,Financials,United States,NYSE,USD,true
+2026-12,BRO,BROWN & BROWN INC,Financials,United States,NYSE,USD,true
+2026-12,BS6.SI,YANGZIJIANG SHIPBUILDING (HOLDINGS,Industrials,Singapore,Singapore Exchange,SGD,false
+2026-12,BSANTANDER.SN,BANCO SANTANDER CHILE,Financials,Chile,Santiago Stock Exchange,CLP,false
+2026-12,BSE.NS,BSE LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,BSX,BOSTON SCIENTIFIC,Health Care,United States,NYSE,USD,true
+2026-12,BT-A.L,BT GROUP PLC,Communication,United Kingdom,London Stock Exchange,GBP,true
+2026-12,BURL,BURLINGTON STORES,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,BVI.PA,BUREAU VERITAS SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,BVN,BUENAVENTURA ADR REPRESENTING,Materials,Peru,NYSE,USD,true
+2026-12,BVT.JO,BIDVEST GROUP,Industrials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,BX,BLACKSTONE,Financials,United States,NYSE,USD,true
+2026-12,BXB.AX,BRAMBLES,Industrials,Australia,Asx - All Markets,AUD,false
+2026-12,BZ,KANZHUN AMERICAN DEPOSITORY SHARES,Industrials,China,NASDAQ,USD,true
+2026-12,BZU.MI,BUZZI,Materials,Italy,Borsa Italiana,EUR,true
+2026-12,C,CITIGROUP,Financials,United States,NYSE,USD,true
+2026-12,C6L.SI,SINGAPORE AIRLINES LTD,Industrials,Singapore,Singapore Exchange,SGD,false
+2026-12,CA.PA,CARREFOUR SA,Consumer Staples,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,CABK.MC,CAIXABANK SA,Financials,Spain,Bolsa De Madrid,EUR,true
+2026-12,CAE.TO,CAE,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CAH,CARDINAL HEALTH,Health Care,United States,NYSE,USD,true
+2026-12,CANBK.NS,CANARA BANK LTD,Financials,India,Bse Ltd,INR,false
+2026-12,CAP.PA,CAPGEMINI,Information Technology,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,CARL-B.CO,CARLSBERG AS CL B,Consumer Staples,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,CARR,CARRIER GLOBAL,Industrials,United States,NYSE,USD,true
+2026-12,CASY,CASEYS GENERAL STORES,Consumer Staples,United States,NASDAQ,USD,true
+2026-12,CAT,CATERPILLAR INC,Industrials,United States,NYSE,USD,true
+2026-12,CB,CHUBB,Financials,United States,NYSE,USD,true
+2026-12,CBA.AX,COMMONWEALTH BANK OF AUSTRALIA,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,CBK.DE,COMMERZBANK AG,Financials,Germany,Xetra,EUR,true
+2026-12,CBOE,CBOE GLOBAL MARKETS,Financials,United States,Cboe BZX,USD,true
+2026-12,CBQK.QA,COMMERCIAL BANK OF QATAR,Financials,Qatar,Qatar Exchange,QAR,false
+2026-12,CBRE,CBRE GROUP CLASS A,Real Estate,United States,NYSE,USD,true
+2026-12,CCEP,COCA COLA EUROPACIFIC PARTNERS PLC,Consumer Staples,Netherlands,NASDAQ,USD,true
+2026-12,CCH.L,COCA COLA HBC AG,Consumer Staples,United Kingdom,London Stock Exchange,GBP,true
+2026-12,CCI,CROWN CASTLE,Real Estate,United States,NYSE,USD,true
+2026-12,CCL,CARNIVAL CORP LTD,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,CCL-B.TO,CCL INDUSTRIES CLASS B,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CCO.TO,CAMECO,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CDB.KL,CELCOMDIGI,Communication,Malaysia,Bursa Malaysia,MYR,false
+2026-12,CDE,COEUR MINING,Materials,United States,NYSE,USD,true
+2026-12,CDNS,CADENCE DESIGN SYSTEMS,Information Technology,United States,NASDAQ,USD,true
+2026-12,CDR.WA,CD PROJEKT RED,Communication,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,CDW,CDW,Information Technology,United States,NASDAQ,USD,true
+2026-12,CEG,CONSTELLATION ENERGY CORP,Utilities,United States,NASDAQ,USD,true
+2026-12,CEMEXCPO.MX,CEMEX CPO,Materials,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,CEN.NZ,CONTACT ENERGY LTD,Utilities,New Zealand,New Zealand Exchange Ltd,NZD,false
+2026-12,CENCOSUD.SN,CENCOSUD,Consumer Staples,Chile,Santiago Stock Exchange,CLP,false
+2026-12,CEZ.PR,CEZ,Utilities,Czech Republic,Prague Stock Exchange,CZK,false
+2026-12,CF,CF INDUSTRIES HOLDINGS INC,Materials,United States,NYSE,USD,true
+2026-12,CFG,CITIZENS FINANCIAL GROUP INC,Financials,United States,NYSE,USD,true
+2026-12,CFR.SW,COMPAGNIE FINANCIERE RICHEMONT SA,Consumer Discretionary,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,CGPOWER.NS,CG POWER AND INDUSTRIAL SOLUTIONS,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,CHD,CHURCH AND DWIGHT INC,Consumer Staples,United States,NYSE,USD,true
+2026-12,CHILE.SN,BANCO DE CHILE,Financials,Chile,Santiago Stock Exchange,CLP,false
+2026-12,CHKP,CHECK POINT SOFTWARE TECHNOLOGIES,Information Technology,Israel,NASDAQ,USD,true
+2026-12,CHOLAFIN.NS,CHOLAMANDALAM INVESTMENT AND FINAN,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,CHRW,CH ROBINSON WORLDWIDE,Industrials,United States,NASDAQ,USD,true
+2026-12,CI,CIGNA,Health Care,United States,NYSE,USD,true
+2026-12,CICT.SI,CAPITALAND INTEGRATED COMMERCIAL T,Real Estate,Singapore,Singapore Exchange,SGD,false
+2026-12,CIEN,CIENA,Information Technology,United States,NYSE,USD,true
+2026-12,CIMB.KL,CIMB GROUP HOLDINGS,Financials,Malaysia,Bursa Malaysia,MYR,false
+2026-12,CINF,CINCINNATI FINANCIAL,Financials,United States,NASDAQ,USD,true
+2026-12,CIPLA.NS,CIPLA LTD,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,CL,COLGATE-PALMOLIVE,Consumer Staples,United States,NYSE,USD,true
+2026-12,CLNX.MC,CELLNEX TELECOM,Communication,Spain,Bolsa De Madrid,EUR,true
+2026-12,CLS.TO,CELESTICA,Information Technology,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CM.TO,CANADIAN IMPERIAL BANK OF COMMERCE,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CMCSA,COMCAST CLASS A,Communication,United States,NASDAQ,USD,true
+2026-12,CME,CME GROUP CLASS A,Financials,United States,NASDAQ,USD,true
+2026-12,CMG,CHIPOTLE MEXICAN GRILL,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,CMI,CUMMINS INC,Industrials,United States,NYSE,USD,true
+2026-12,CMIG4.SA,CIA ENERGETICA DE MINAS GERAIS PRE,Utilities,Brazil,XBSP,BRL,false
+2026-12,CMS,CMS ENERGY,Utilities,United States,NYSE,USD,true
+2026-12,CNA.L,CENTRICA PLC,Utilities,United Kingdom,London Stock Exchange,GBP,true
+2026-12,CNC,CENTENE CORP,Health Care,United States,NYSE,USD,true
+2026-12,CNP,CENTERPOINT ENERGY,Utilities,United States,NYSE,USD,true
+2026-12,CNQ.TO,CANADIAN NATURAL RESOURCES LTD,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CNR.TO,CANADIAN NATIONAL RAILWAY,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,COALINDIA.NS,COAL INDIA,Energy,India,National Stock Exchange Of India,INR,false
+2026-12,COF,CAPITAL ONE FINANCIAL CORP,Financials,United States,NYSE,USD,true
+2026-12,COFORGE.NS,COFORGE,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,COHR,COHERENT,Information Technology,United States,NYSE,USD,true
+2026-12,COIN,COINBASE GLOBAL CLASS A,Financials,United States,NASDAQ,USD,true
+2026-12,COL.AX,COLES GROUP LTD,Consumer Staples,Australia,Asx - All Markets,AUD,false
+2026-12,COLO-B.CO,COLOPLAST B,Health Care,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,COLPAL.NS,COLGATE PALMOLIVE INDIA LTD,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,COMI.CA,COMMERCIAL INTERNATIONAL BANK EGYP,Financials,Egypt,Egyptian Exchange,EGP,false
+2026-12,CON.DE,CONTINENTAL AG,Consumer Discretionary,Germany,Xetra,EUR,true
+2026-12,COP,CONOCOPHILLIPS,Energy,United States,NYSE,USD,true
+2026-12,COPEC.SN,EMPRESAS COPEC SA,Consumer Discretionary,Chile,Santiago Stock Exchange,CLP,false
+2026-12,COR,CENCORA,Health Care,United States,NYSE,USD,true
+2026-12,COROMANDEL.NS,COROMANDEL INTERNATIONAL LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,COST,COSTCO WHOLESALE CORP,Consumer Staples,United States,NASDAQ,USD,true
+2026-12,COV.PA,COVIVIO SA,Real Estate,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,CP.TO,CANADIAN PACIFIC KANSAS CITY,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CPALL.BK,CP ALL NON-VOTING DR,Consumer Staples,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,CPAY,CORPAY,Financials,United States,NYSE,USD,true
+2026-12,CPF.BK,CHAROEN POKPHAND FOODS NON-VOTING,Consumer Staples,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,CPFE3.SA,CPFL ENERGIA,Utilities,Brazil,XBSP,BRL,false
+2026-12,CPG.L,COMPASS GROUP PLC,Consumer Discretionary,United Kingdom,London Stock Exchange,USD,true
+2026-12,CPI.JO,CAPITEC SHS,Financials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,CPLE3.SA,CIA PARANAENSE DE ENERGIA COPEL,Utilities,Brazil,XBSP,BRL,false
+2026-12,CPN.BK,CENTRAL PATTANA NON-VOTING DR PCL,Real Estate,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,CPR.MI,DAVIDE CAMPARI MILANO NV,Consumer Staples,Italy,Borsa Italiana,EUR,true
+2026-12,CPRT,COPART,Industrials,United States,NASDAQ,USD,true
+2026-12,CPU.AX,COMPUTERSHARE LTD,Industrials,Australia,Asx - All Markets,AUD,false
+2026-12,CRBG,COREBRIDGE FINANCIAL INC,Financials,United States,NYSE,USD,true
+2026-12,CRCL,CIRCLE INTERNET GROUP INC CLASS A,Financials,United States,NYSE,USD,true
+2026-12,CRDO,CREDO TECHNOLOGY GROUP HOLDING LTD,Information Technology,United States,NASDAQ,USD,true
+2026-12,CRH,CRH PUBLIC LIMITED PLC,Materials,United States,NYSE,USD,true
+2026-12,CRM,SALESFORCE,Information Technology,United States,NYSE,USD,true
+2026-12,CRS,CARPENTER TECHNOLOGY,Industrials,United States,NYSE,USD,true
+2026-12,CRWD,CROWDSTRIKE HOLDINGS CLASS A,Information Technology,United States,NASDAQ,USD,true
+2026-12,CRWV,COREWEAVE CLASS A,Information Technology,United States,NASDAQ,USD,true
+2026-12,CS.PA,AXA SA,Financials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,CSCO,CISCO SYSTEMS INC,Information Technology,United States,NASDAQ,USD,true
+2026-12,CSL.AX,CSL,Health Care,Australia,Asx - All Markets,AUD,false
+2026-12,CSU.TO,CONSTELLATION SOFTWARE,Information Technology,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CSX,CSX,Industrials,United States,NASDAQ,USD,true
+2026-12,CTAS,CINTAS,Industrials,United States,NASDAQ,USD,true
+2026-12,CTC-A.TO,CANADIAN TIRE LTD CLASS A,Consumer Discretionary,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CTSH,COGNIZANT TECHNOLOGY SOLUTIONS CLA,Information Technology,United States,NASDAQ,USD,true
+2026-12,CU.TO,CANADIAN UTILITIES LTD CLASS A,Utilities,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CUMMINSIND.NS,CUMMINS INDIA LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,CVC.AS,CVC CAPITAL PARTNERS PLC,Financials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,CVE.TO,CENOVUS ENERGY,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,CVNA,CARVANA CLASS A,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,CVS,CVS HEALTH,Health Care,United States,NYSE,USD,true
+2026-12,CVX,CHEVRON,Energy,United States,NYSE,USD,true
+2026-12,CW,CURTISS WRIGHT,Industrials,United States,NYSE,USD,true
+2026-12,CXSE3.SA,CAIXA SEGURIDADE PARTICIPACOES SA,Financials,Brazil,XBSP,BRL,false
+2026-12,D,DOMINION ENERGY,Utilities,United States,NYSE,USD,true
+2026-12,D05.SI,DBS GROUP HOLDINGS LTD,Financials,Singapore,Singapore Exchange,SGD,false
+2026-12,DABUR.NS,DABUR INDIA,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,DAL,DELTA AIR LINES,Industrials,United States,NYSE,USD,true
+2026-12,DANSKE.CO,DANSKE BANK,Financials,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,DASH,DOORDASH CLASS A,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,DB1.DE,DEUTSCHE BOERSE AG,Financials,Germany,Xetra,EUR,true
+2026-12,DBK.DE,DEUTSCHE BANK AG,Financials,Germany,Xetra,EUR,true
+2026-12,DD,DUPONT DE NEMOURS,Industrials,United States,NYSE,USD,true
+2026-12,DDOG,DATADOG INC CLASS A,Information Technology,United States,NASDAQ,USD,true
+2026-12,DE,DEERE,Industrials,United States,NYSE,USD,true
+2026-12,DELL,DELL TECHNOLOGIES INC CLASS C,Information Technology,United States,NYSE,USD,true
+2026-12,DELTA.BK,DELTA ELECTRONICS (THAILAND) NON-V,Information Technology,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,DEMANT.CO,DEMANT,Health Care,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,DEWA.AE,DUBAI ELECTRICITY AND WATER AUTHOR,Utilities,United Arab Emirates,Dubai Financial Market,AED,false
+2026-12,DG,DOLLAR GENERAL CORP,Consumer Staples,United States,NYSE,USD,true
+2026-12,DG.PA,VINCI SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,DGE.L,DIAGEO PLC,Consumer Staples,United Kingdom,London Stock Exchange,GBP,true
+2026-12,DGX,QUEST DIAGNOSTICS INC,Health Care,United States,NYSE,USD,true
+2026-12,DHE1.DE,DELIVERY HERO V,Consumer Discretionary,Germany,Xetra,EUR,true
+2026-12,DHI,D R HORTON,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,DHL.DE,DHL AG,Industrials,Germany,Xetra,EUR,true
+2026-12,DHR,DANAHER,Health Care,United States,NYSE,USD,true
+2026-12,DIB.AE,DB ISLAMIC BANK,Financials,United Arab Emirates,Dubai Financial Market,AED,false
+2026-12,DIE.BR,DIETEREN (D) SA,Consumer Discretionary,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,DIM.PA,SARTORIUS STEDIM BIOTECH SA,Health Care,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,DIS,WALT DISNEY,Communication,United States,NYSE,USD,true
+2026-12,DIVISLAB.NS,DIVIS LABORATORIES LTD,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,DIXON.NS,DIXON TECHNOLOGIES (INDIA) LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,DLF.NS,DLF LTD,Real Estate,India,National Stock Exchange Of India,INR,false
+2026-12,DLR,DIGITAL REALTY TRUST REIT,Real Estate,United States,NYSE,USD,true
+2026-12,DLTR,DOLLAR TREE INC,Consumer Staples,United States,NASDAQ,USD,true
+2026-12,DMART.NS,AVENUE SUPERMARTS,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,DNB.OL,DNB BANK,Financials,Norway,Oslo Bors Asa,NOK,true
+2026-12,DNP.WA,DINO POLSKA,Consumer Staples,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,DOL.TO,DOLLARAMA,Consumer Discretionary,Canada,Toronto Stock Exchange,CAD,true
+2026-12,DOV,DOVER,Industrials,United States,NYSE,USD,true
+2026-12,DOW,DOW,Materials,United States,NYSE,USD,true
+2026-12,DPLM.L,DIPLOMA PLC,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,DRI,DARDEN RESTAURANTS,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,DRREDDY.NS,DR REDDYS LABORATORIES,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,DSCT.TA,ISRAEL DISCOUNT BANK LTD,Financials,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,DSFIR.AS,DSM FIRMENICH AG,Materials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,DSV.CO,DSV,Industrials,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,DSY.JO,DISCOVERY,Financials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,DSY.PA,DASSAULT SYSTEMES,Information Technology,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,DTE,DTE ENERGY,Utilities,United States,NYSE,USD,true
+2026-12,DTE.DE,DEUTSCHE TELEKOM N AG,Communication,Germany,Xetra,EUR,true
+2026-12,DTG.DE,DAIMLER TRUCK HOLDING E AG,Industrials,Germany,Xetra,EUR,true
+2026-12,DU.AE,EMIRATES INTEGRATED TELECOMMUNICAT,Communication,United Arab Emirates,Dubai Financial Market,AED,false
+2026-12,DUBK.QA,DUKHAN BANK,Financials,Qatar,Qatar Exchange,QAR,false
+2026-12,DUK,DUKE ENERGY CORP,Utilities,United States,NYSE,USD,true
+2026-12,DVN,DEVON ENERGY,Energy,United States,NYSE,USD,true
+2026-12,DXCM,DEXCOM INC,Health Care,United States,NASDAQ,USD,true
+2026-12,EAND.AE,EMIRATES TELECOMMUNICATIONS GROUP,Communication,United Arab Emirates,Abu Dhabi Securities Exchange,AED,false
+2026-12,EBAY,EBAY,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,EBP.WA,ERSTE BANK POLSKA SA,Financials,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,EBS.VI,ERSTE GROUP BANK AG,Financials,Austria,Wiener Boerse Ag,EUR,true
+2026-12,ECHO,ECHOSTAR CLASS A,Communication,United States,NASDAQ,USD,true
+2026-12,ECL,ECOLAB,Materials,United States,NYSE,USD,true
+2026-12,ED,CONSOLIDATED EDISON,Utilities,United States,NYSE,USD,true
+2026-12,EDP.LS,EDP ENERGIAS DE PORTUGAL,Utilities,Portugal,Nyse Euronext - Euronext Lisbon,EUR,true
+2026-12,EDPR.LS,EDP RENEWABLES SA,Utilities,Portugal,Nyse Euronext - Euronext Lisbon,EUR,true
+2026-12,EDV.L,ENDEAVOUR MINING,Materials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,EFX,EQUIFAX,Industrials,United States,NYSE,USD,true
+2026-12,EG,EVEREST GROUP,Financials,United States,NYSE,USD,true
+2026-12,EGIE3.SA,ENGIE BRASIL ENERGIA SA,Utilities,Brazil,XBSP,BRL,false
+2026-12,EICHERMOT.NS,EICHER MOTORS LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,EIX,EDISON INTERNATIONAL,Utilities,United States,NYSE,USD,true
+2026-12,EL,ESTEE LAUDER INC CLASS A,Consumer Staples,United States,NYSE,USD,true
+2026-12,EL.PA,ESSILORLUXOTTICA SA,Health Care,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,ELE.MC,ENDESA SA,Utilities,Spain,Bolsa De Madrid,EUR,true
+2026-12,ELI.BR,ELIA GROUP SA,Utilities,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,ELV,ELEVANCE HEALTH,Health Care,United States,NYSE,USD,true
+2026-12,EMA.TO,EMERA INC,Utilities,Canada,Toronto Stock Exchange,CAD,true
+2026-12,EMAAR.AE,EMAAR PROPERTIES,Real Estate,United Arab Emirates,Dubai Financial Market,AED,false
+2026-12,EMAARDEV.AE,EMAAR DEVELOPMENT,Real Estate,United Arab Emirates,Dubai Financial Market,AED,false
+2026-12,EMBJ3.SA,EMBRAER,Industrials,Brazil,XBSP,BRL,false
+2026-12,EME,EMCOR GROUP,Industrials,United States,NYSE,USD,true
+2026-12,EMIRATESNBD.AE,EMIRATES NBD,Financials,United Arab Emirates,Dubai Financial Market,AED,false
+2026-12,EMP-A.TO,EMPIRE CLASS A,Consumer Staples,Canada,Toronto Stock Exchange,CAD,true
+2026-12,EMR,EMERSON ELECTRIC,Industrials,United States,NYSE,USD,true
+2026-12,EMSN.SW,EMS-CHEMIE HOLDING AG,Materials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,EN.PA,BOUYGUES SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,ENB.TO,ENBRIDGE,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,ENEL.MI,ENEL,Utilities,Italy,Borsa Italiana,EUR,true
+2026-12,ENELCHILE.SN,ENEL CHILE SA,Utilities,Chile,Santiago Stock Exchange,CLP,false
+2026-12,ENEV3.SA,ENEVA,Utilities,Brazil,XBSP,BRL,false
+2026-12,ENGI.PA,ENGIE SA,Utilities,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,ENGI11.SA,ENERGISA UNITS,Utilities,Brazil,XBSP,BRL,false
+2026-12,ENI.MI,ENI,Energy,Italy,Borsa Italiana,EUR,true
+2026-12,ENLT.TA,ENLIGHT RENEWABLE ENERGY,Utilities,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,ENR.DE,SIEMENS ENERGY N AG,Industrials,Germany,Xetra,EUR,true
+2026-12,ENRIN.NS,SIEMENS ENERGY INDIA LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,ENTG,ENTEGRIS INC,Information Technology,United States,NASDAQ,USD,true
+2026-12,ENX.PA,EURONEXT NV,Financials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,EOAN.DE,E.ON N,Utilities,Germany,Xetra,EUR,true
+2026-12,EOG,EOG RESOURCES,Energy,United States,NYSE,USD,true
+2026-12,EPI-A.ST,EPIROC CLASS A,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,EPI-B.ST,EPIROC CLASS B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,EQIX,EQUINIX REIT,Real Estate,United States,NASDAQ,USD,true
+2026-12,EQNR.OL,EQUINOR,Energy,Norway,Oslo Bors Asa,NOK,true
+2026-12,EQT,EQT,Energy,United States,NYSE,USD,true
+2026-12,EQT.ST,EQT,Financials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,EQTL3.SA,EQUATORIAL SA,Utilities,Brazil,XBSP,BRL,false
+2026-12,EQX.TO,EQUINOX GOLD,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,EREGL.IS,EREGLI DEMIR VE CELIK FABRIKALARI,Materials,Turkey,Istanbul Stock Exchange,TRY,false
+2026-12,ERF.PA,EUROFINS SCIENTIFIC,Health Care,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,ERIC-B.ST,ERICSSON B,Information Technology,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,ES,EVERSOURCE ENERGY,Utilities,United States,NYSE,USD,true
+2026-12,ESLT.TA,ELBIT SYSTEMS,Industrials,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,ESS,ESSEX PROPERTY TRUST REIT,Real Estate,United States,NYSE,USD,true
+2026-12,ESSITY-B.ST,ESSITY CLASS B,Consumer Staples,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,ETE.AT,NATIONAL BANK OF GREECE,Financials,Greece,Athens Exchange S.A. Cash Market,EUR,false
+2026-12,ETERNAL.NS,ETERNAL,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,ETN,EATON PLC,Industrials,United States,NYSE,USD,true
+2026-12,ETR,ENTERGY CORP,Utilities,United States,NYSE,USD,true
+2026-12,EUROB.AT,EUROBANK SA,Financials,Greece,Athens Exchange S.A. Cash Market,EUR,false
+2026-12,EVK.DE,EVONIK INDUSTRIES AG,Materials,Germany,Xetra,EUR,true
+2026-12,EVN.AX,EVOLUTION MINING,Materials,Australia,Asx - All Markets,AUD,false
+2026-12,EVO.ST,EVOLUTION,Consumer Discretionary,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,EVRG,EVERGY,Utilities,United States,NASDAQ,USD,true
+2026-12,EW,EDWARDS LIFESCIENCES,Health Care,United States,NYSE,USD,true
+2026-12,EXC,EXELON CORP,Utilities,United States,NASDAQ,USD,true
+2026-12,EXE,EXPAND ENERGY,Energy,United States,NASDAQ,USD,true
+2026-12,EXO.AS,EXOR NV,Financials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,EXPD,EXPEDITORS INTERNATIONAL OF WASHIN,Industrials,United States,NYSE,USD,true
+2026-12,EXPE,EXPEDIA GROUP,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,EXPN.L,EXPERIAN PLC,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,EXR,EXTRA SPACE STORAGE REIT,Real Estate,United States,NYSE,USD,true
+2026-12,F,FORD MOTOR CO,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,F34.SI,WILMAR INTERNATIONAL,Consumer Staples,Singapore,Singapore Exchange,SGD,false
+2026-12,FAB.AE,FIRST ABU DHABI BANK,Financials,United Arab Emirates,Abu Dhabi Securities Exchange,AED,false
+2026-12,FALABELLA.SN,FALABELLA SACI,Consumer Discretionary,Chile,Santiago Stock Exchange,CLP,false
+2026-12,FANG,DIAMONDBACK ENERGY,Energy,United States,NASDAQ,USD,true
+2026-12,FAST,FASTENAL,Industrials,United States,NASDAQ,USD,true
+2026-12,FBK.MI,FINECOBANK BANCA FINECO,Financials,Italy,Borsa Italiana,EUR,true
+2026-12,FCNCA,FIRST CITIZENS BANCSHARES CLASS A,Financials,United States,NASDAQ,USD,true
+2026-12,FCX,FREEPORT MCMORAN INC,Materials,United States,NYSE,USD,true
+2026-12,FDX,FEDEX CORP,Industrials,United States,NYSE,USD,true
+2026-12,FDXF,FEDEX FREIGHT HOLDING COMPANY INC,Industrials,United States,NYSE,USD,true
+2026-12,FE,FIRSTENERGY CORP,Utilities,United States,NYSE,USD,true
+2026-12,FEDERALBNK.NS,FEDERAL BANK LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,FEMSAUBD.MX,FOMENTO ECONOMICO MEXICANO,Consumer Staples,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,FER.MC,FERROVIAL NV,Industrials,Spain,Bolsa De Madrid,EUR,true
+2026-12,FERG,FERGUSON ENTERPRISES,Industrials,United States,NYSE,USD,true
+2026-12,FFH.TO,FAIRFAX FINANCIAL HOLDINGS SUB VOT,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,FFIV,F5,Information Technology,United States,NASDAQ,USD,true
+2026-12,FGR.PA,EIFFAGE SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,FIBRAPL14.MX,PROLOGIS PROPERTY MEXICO REIT,Real Estate,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,FICO,FAIR ISAAC,Information Technology,United States,NYSE,USD,true
+2026-12,FIS,FIDELITY NATIONAL INFORMATION SERV,Financials,United States,NYSE,USD,true
+2026-12,FISV,FISERV,Financials,United States,NASDAQ,USD,true
+2026-12,FITB,FIFTH THIRD BANCORP,Financials,United States,NYSE,USD,true
+2026-12,FIX,COMFORT SYSTEMS USA,Industrials,United States,NYSE,USD,true
+2026-12,FLEX,FLEX LTD,Information Technology,United States,NASDAQ,USD,true
+2026-12,FM.TO,FIRST QUANTUM MINERALS,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,FME.DE,FRESENIUS MEDICAL CARE AG,Health Care,Germany,Xetra,EUR,true
+2026-12,FMG.AX,FORTESCUE LTD,Materials,Australia,Asx - All Markets,AUD,false
+2026-12,FNV.TO,FRANCO NEVADA,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,FORTIS.NS,FORTIS HEALTHCARE LTD,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,FORTUM.HE,FORTUM,Utilities,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,FOX,FOX CLASS B,Communication,United States,NASDAQ,USD,true
+2026-12,FOXA,FOX CLASS A,Communication,United States,NASDAQ,USD,true
+2026-12,FPH.NZ,FISHER AND PAYKEL HEALTHCARE CORPO,Health Care,New Zealand,New Zealand Exchange Ltd,NZD,false
+2026-12,FRE.DE,FRESENIUS N,Health Care,Germany,Xetra,EUR,true
+2026-12,FRES.L,FRESNILLO PLC,Materials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,FSLR,FIRST SOLAR,Information Technology,United States,NASDAQ,USD,true
+2026-12,FSR.JO,FIRSTRAND LTD,Financials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,FTAI,FTAI AVIATION,Industrials,United States,NASDAQ,USD,true
+2026-12,FTI,TECHNIPFMC PLC,Energy,United States,NYSE,USD,true
+2026-12,FTNT,FORTINET,Information Technology,United States,NASDAQ,USD,true
+2026-12,FTS.TO,FORTIS,Utilities,Canada,Toronto Stock Exchange,CAD,true
+2026-12,FTV,FORTIVE,Industrials,United States,NYSE,USD,true
+2026-12,FUNO11.MX,FIBRA UNO ADMINISTRACION REIT,Real Estate,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,FUTU,FUTU HOLDINGS ADR,Financials,Hong Kong,NASDAQ,USD,true
+2026-12,FWONK,LIBERTY MEDIA SERIES C,Communication,United States,NASDAQ,USD,true
+2026-12,G.MI,ASSICURAZIONI GENERALI,Financials,Italy,Borsa Italiana,EUR,true
+2026-12,G1A.DE,GEA GROUP AG,Industrials,Germany,Xetra,EUR,true
+2026-12,GAIL.NS,GAIL INDIA LTD,Utilities,India,National Stock Exchange Of India,INR,false
+2026-12,GALD.SW,GALDERMA GROUP N AG,Health Care,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,GALP.LS,GALP ENERGIA SGPS SA CLASS B,Energy,Portugal,Nyse Euronext - Euronext Lisbon,EUR,true
+2026-12,GAMUDA.KL,GAMUDA,Industrials,Malaysia,Bursa Malaysia,MYR,false
+2026-12,GAPB.MX,GRUPO AEROPORTUARIO DEL PACIFICO,Industrials,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,GBLB.BR,GROUPE BRUXELLES LAMBERT NV,Financials,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,GCARSOA1.MX,GRUPO CARSO SERIES A1,Industrials,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,GD,GENERAL DYNAMICS CORP,Industrials,United States,NYSE,USD,true
+2026-12,GE,GE AEROSPACE,Industrials,United States,NYSE,USD,true
+2026-12,GEBN.SW,GEBERIT AG,Industrials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,GEHC,GE HEALTHCARE TECHNOLOGIES,Health Care,United States,NASDAQ,USD,true
+2026-12,GEKTERNA.AT,GEK TERNA,Industrials,Greece,Athens Exchange S.A. Cash Market,EUR,false
+2026-12,GET.PA,GETLINK,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,GEV,GE VERNOVA,Industrials,United States,NYSE,USD,true
+2026-12,GFI.JO,GOLD FIELDS,Materials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,GFINBURO.MX,GRUPO FINANCIERO INBURSA SRIES O,Financials,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,GFL.TO,GFL ENVIRONMENTAL SUBORDINATE VOTI,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,GFNORTEO.MX,GPO FINANCE BANORTE,Financials,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,GGBR4.SA,GERDAU PREF SA,Materials,Brazil,XBSP,BRL,false
+2026-12,GIB-A.TO,CGI INC CLASS A,Information Technology,Canada,Toronto Stock Exchange,CAD,true
+2026-12,GIL.TO,GILDAN ACTIVEWEAR,Consumer Discretionary,Canada,Toronto Stock Exchange,CAD,true
+2026-12,GILD,GILEAD SCIENCES,Health Care,United States,NASDAQ,USD,true
+2026-12,GIS,GENERAL MILLS INC,Consumer Staples,United States,NYSE,USD,true
+2026-12,GIVN.SW,GIVAUDAN SA,Materials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,GJF.OL,GJENSIDIGE FORSIKRING,Financials,Norway,Oslo Bors Asa,NOK,true
+2026-12,GLE.PA,SOCIETE GENERALE SA,Financials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,GLEN.L,GLENCORE PLC,Materials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,GLW,CORNING,Information Technology,United States,NYSE,USD,true
+2026-12,GM,GENERAL MOTORS,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,GMAB.CO,GENMAB,Health Care,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,GMD.AX,GENESIS MINERALS,Materials,Australia,Asx - All Markets,AUD,false
+2026-12,GMEXICOB.MX,GRUPO MEXICO B,Materials,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,GMG.AX,GOODMAN GROUP UNITS,Real Estate,Australia,Asx - All Markets,AUD,false
+2026-12,GMRAIRPORT.NS,GMR AIRPORTS LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,GODREJCP.NS,GODREJ CONSUMER PRODUCTS LTD,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,GODREJPROP.NS,GODREJ PROPERTIES LTD,Real Estate,India,National Stock Exchange Of India,INR,false
+2026-12,GOOG,ALPHABET CLASS C,Communication,United States,NASDAQ,USD,true
+2026-12,GOOGL,ALPHABET CLASS A,Communication,United States,NASDAQ,USD,true
+2026-12,GPC,GENUINE PARTS,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,GPN,GLOBAL PAYMENTS INC,Financials,United States,NYSE,USD,true
+2026-12,GRAB,GRAB HOLDINGS CLASS A,Industrials,Singapore,NASDAQ,USD,true
+2026-12,GRASIM.NS,GRASIM INDUSTRIES,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,GRMN,GARMIN,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,GROWW.NS,BILLIONBRAINS GARAGE VENTURES LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,GRUMAB.MX,GRUMA,Consumer Staples,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,GS,GOLDMAN SACHS GROUP,Financials,United States,NYSE,USD,true
+2026-12,GSK.L,GLAXOSMITHKLINE,Health Care,United Kingdom,London Stock Exchange,GBP,true
+2026-12,GULF.BK,GULF DEVELOPMENT NON-VOTING DR PCL,Utilities,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,GVT&D.NS,GE VERNOVA T&D INDIA LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,GWO.TO,GREAT WEST LIFECO INC,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,GWW,WW GRAINGER INC,Industrials,United States,NYSE,USD,true
+2026-12,H,HYATT HOTELS CORP CLASS A,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,H.TO,HYDRO ONE,Utilities,Canada,Toronto Stock Exchange,CAD,true
+2026-12,H78.SI,HONGKONG LAND HOLDINGS LTD,Real Estate,Hong Kong,Singapore Exchange,USD,false
+2026-12,HAG.DE,HENSOLDT AG,Industrials,Germany,Xetra,EUR,true
+2026-12,HAL,HALLIBURTON,Energy,United States,NYSE,USD,true
+2026-12,HAL.NS,HINDUSTAN AERONAUTICS LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,HAR.JO,HARMONY GOLD MINING COMPANY LIMITE,Materials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,HARL.TA,HAREL INSURANCE INVESTMENTS & FINA,Financials,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,HAVELLS.NS,HAVELLS INDIA LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,HBAN,HUNTINGTON BANCSHARES INC,Financials,United States,NASDAQ,USD,true
+2026-12,HBAN.SW,HELVETIA BALOISE HOLDING N AG,Financials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,HCA,HCA HEALTHCARE,Health Care,United States,NYSE,USD,true
+2026-12,HCLTECH.NS,HCL TECHNOLOGIES LTD,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,HD,HOME DEPOT,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,HDFCAMC.NS,HDFC ASSET MANAGEMENT COMPANY LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,HDFCBANK.NS,HDFC BANK,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,HDFCLIFE.NS,HDFC LIFE INSURANCE COMPANY LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,HEI,HEICO,Industrials,United States,NYSE,USD,true
+2026-12,HEI.A,HEICO CLASS A,Industrials,United States,NYSE,USD,true
+2026-12,HEI.DE,HEIDELBERG MATERIALS AG,Materials,Germany,Xetra,EUR,true
+2026-12,HEIA.AS,HEINEKEN NV,Consumer Staples,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,HEIO.AS,HEINEKEN HOLDING NV,Consumer Staples,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,HEN.DE,HENKEL AG,Consumer Staples,Germany,Xetra,EUR,true
+2026-12,HEN3.DE,HENKEL & KGAA PREF AG,Consumer Staples,Germany,Xetra,EUR,true
+2026-12,HEROMOTOCO.NS,HERO MOTOCORP LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,HEXA-B.ST,HEXAGON CLASS B,Information Technology,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,HIG,HARTFORD INSURANCE GROUP,Financials,United States,NYSE,USD,true
+2026-12,HINDALCO.NS,HINDALCO INDUSTRIES LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,HINDPETRO.NS,HINDUSTAN PETROLEUM CORP LTD,Energy,India,National Stock Exchange Of India,INR,false
+2026-12,HINDUNILVR.NS,HINDUSTAN UNILEVER LTD,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,HLBANK.KL,HONG LEONG BANK,Financials,Malaysia,Bursa Malaysia,MYR,false
+2026-12,HLMA.L,HALMA PLC,Information Technology,United Kingdom,London Stock Exchange,GBP,true
+2026-12,HLN.L,HALEON PLC,Health Care,United Kingdom,London Stock Exchange,GBP,true
+2026-12,HLT,HILTON WORLDWIDE HOLDINGS,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,HM-B.ST,HENNES & MAURITZ,Consumer Discretionary,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,HNR1.DE,HANNOVER RUECK,Financials,Germany,Xetra,EUR,true
+2026-12,HO.PA,THALES SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,HOLN.SW,HOLCIM LTD AG,Materials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,HON,HONEYWELL INTERNATIONAL INC,Industrials,United States,NASDAQ,USD,true
+2026-12,HONA,HONEYWELL AEROSPACE INC,Industrials,United States,NASDAQ,USD,true
+2026-12,HOOD,ROBINHOOD MARKETS CLASS A,Financials,United States,NASDAQ,USD,true
+2026-12,HOT.DE,HOCHTIEF AG,Industrials,Germany,Xetra,EUR,true
+2026-12,HPE,HEWLETT PACKARD ENTERPRISE,Information Technology,United States,NYSE,USD,true
+2026-12,HPQ,HP INC,Information Technology,United States,NYSE,USD,true
+2026-12,HSBA.L,HSBC HOLDINGS PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,HSY,HERSHEY FOODS,Consumer Staples,United States,NYSE,USD,true
+2026-12,HTHT,H WORLD GROUP ADR,Consumer Discretionary,China,NASDAQ,USD,true
+2026-12,HTO.AT,HELLENIC TELECOMMUNICATIONS ORGANI,Communication,Greece,Athens Exchange S.A. Cash Market,EUR,false
+2026-12,HUBB,HUBBELL INC,Industrials,United States,NYSE,USD,true
+2026-12,HUM,HUMANA,Health Care,United States,NYSE,USD,true
+2026-12,HWM,HOWMET AEROSPACE,Industrials,United States,NYSE,USD,true
+2026-12,IAG.AX,INSURANCE AUSTRALIA GROUP,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,IAG.MC,INTERNATIONAL AIRLINES GROUP,Industrials,Spain,Bolsa De Madrid,EUR,true
+2026-12,IAG.TO,IA FINANCIAL INC,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,IBE.MC,IBERDROLA,Utilities,Spain,Bolsa De Madrid,EUR,true
+2026-12,IBKR,INTERACTIVE BROKERS GROUP INC CLAS,Financials,United States,NASDAQ,USD,true
+2026-12,IBM,INTERNATIONAL BUSINESS MACHINES CO,Information Technology,United States,NYSE,USD,true
+2026-12,ICE,INTERCONTINENTAL EXCHANGE INC,Financials,United States,NYSE,USD,true
+2026-12,ICICIBANK.NS,ICICI BANK,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,ICICIGI.NS,ICICI LOMBARD GENERAL INSURANCE CO,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,ICICILIFE.NS,ICICI LIFE INSURANCE LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,ICL.TA,ICL GROUP,Materials,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,ICT.PS,INTERNATIONAL CONTAINER TERMINAL S,Industrials,Philippines,Philippine Stock Exchange Inc.,PHP,false
+2026-12,IDEA.NS,VODAFONE IDEA LTD,Communication,India,National Stock Exchange Of India,INR,false
+2026-12,IDFCFIRSTB.NS,IDFC FIRST BANK LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,IDR.MC,INDRA SISTEMAS SA,Information Technology,Spain,Bolsa De Madrid,EUR,true
+2026-12,IDXX,IDEXX LABORATORIES,Health Care,United States,NASDAQ,USD,true
+2026-12,IEX,IDEX,Industrials,United States,NYSE,USD,true
+2026-12,IFC.TO,INTACT FINANCIAL CORP,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,IFF,INTERNATIONAL FLAVORS & FRAGRANCES,Materials,United States,NYSE,USD,true
+2026-12,IFT.NZ,INFRATIL LTD,Financials,New Zealand,New Zealand Exchange Ltd,NZD,false
+2026-12,IFX.DE,INFINEON TECHNOLOGIES AG,Information Technology,Germany,Xetra,EUR,true
+2026-12,IG.MI,ITALGAS,Utilities,Italy,Borsa Italiana,EUR,true
+2026-12,IGM.TO,IGM FINANCIAL INC,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,IHG.L,INTERCONTINENTAL HOTELS GROUP PLC,Consumer Discretionary,United Kingdom,London Stock Exchange,USD,true
+2026-12,IHH.KL,IHH HEALTHCARE,Health Care,Malaysia,Bursa Malaysia,MYR,false
+2026-12,III.L,3I GROUP FUND PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,ILMN,ILLUMINA,Health Care,United States,NASDAQ,USD,true
+2026-12,IMB.L,IMPERIAL BRANDS PLC,Consumer Staples,United Kingdom,London Stock Exchange,GBP,true
+2026-12,IMO.TO,IMPERIAL OIL LTD,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,IMP.JO,IMPALA PLATINUM,Materials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,INCY,INCYTE CORP,Health Care,United States,NASDAQ,USD,true
+2026-12,INDHOTEL.NS,INDIAN HOTELS,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,INDIANB.NS,INDIAN BANK,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,INDIGO.NS,INTERGLOBE AVIATION LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,INDT.ST,INDUTRADE,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,INDU-A.ST,INDUSTRIVARDEN A,Financials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,INDU-C.ST,INDUSTRIVARDEN SERIES,Financials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,INDUSINDBK.NS,INDUSIND BANK,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,INDUSTOWER.NS,INDUS TOWERS LTD,Communication,India,National Stock Exchange Of India,INR,false
+2026-12,INF.L,INFORMA PLC,Communication,United Kingdom,London Stock Exchange,GBP,true
+2026-12,INFY.NS,INFOSYS,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,INGA.AS,ING GROEP,Financials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,INSM,INSMED,Health Care,United States,NASDAQ,USD,true
+2026-12,INTC,INTEL CORPORATION,Information Technology,United States,NASDAQ,USD,true
+2026-12,INTU,INTUIT,Information Technology,United States,NASDAQ,USD,true
+2026-12,INVE-B.ST,INVESTOR CLASS B,Financials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,INVH,INVITATION HOMES,Real Estate,United States,NYSE,USD,true
+2026-12,IOC.NS,INDIAN OIL CORP,Energy,India,National Stock Exchange Of India,INR,false
+2026-12,IOT,SAMSARA CLASS A,Information Technology,United States,NYSE,USD,true
+2026-12,IP,INTERNATIONAL PAPER,Materials,United States,NYSE,USD,true
+2026-12,IPN.PA,IPSEN SA,Health Care,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,IQCD.QA,INDUSTRIES QATAR,Industrials,Qatar,Qatar Exchange,QAR,false
+2026-12,IQV,IQVIA HOLDINGS INC,Health Care,United States,NYSE,USD,true
+2026-12,IR,INGERSOLL RAND,Industrials,United States,NYSE,USD,true
+2026-12,IRM,IRON MOUNTAIN INC,Real Estate,United States,NYSE,USD,true
+2026-12,ISA.CL,INTERCONEXION ELECTRICA SA,Utilities,Colombia,Bolsa De Valores De Colombia,COP,false
+2026-12,ISCTR.IS,TURKIYE IS BANKASI C,Financials,Turkey,Istanbul Stock Exchange,TRY,false
+2026-12,ISP.MI,INTESA SANPAOLO,Financials,Italy,Borsa Italiana,EUR,true
+2026-12,ISRG,INTUITIVE SURGICAL,Health Care,United States,NASDAQ,USD,true
+2026-12,ITC.NS,ITC LTD,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,ITRK.L,INTERTEK GROUP PLC,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,ITSA4.SA,ITAUSA INVESTIMENTOS ITAU PREF SA,Financials,Brazil,XBSP,BRL,false
+2026-12,ITUB4.SA,ITAU UNIBANCO HOLDING PREF SA,Financials,Brazil,XBSP,BRL,false
+2026-12,ITW,ILLINOIS TOOL INC,Industrials,United States,NYSE,USD,true
+2026-12,ITX.MC,INDUSTRIA DE DISENO TEXTIL SA,Consumer Discretionary,Spain,Bolsa De Madrid,EUR,true
+2026-12,IVN.TO,IVANHOE MINES CLASS A,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,J,JACOBS SOLUTIONS INC,Industrials,United States,NYSE,USD,true
+2026-12,J36.SI,JARDINE MATHESON HOLDINGS,Industrials,Hong Kong,Singapore Exchange,USD,false
+2026-12,JBHT,JB HUNT TRANSPORT SERVICES,Industrials,United States,NASDAQ,USD,true
+2026-12,JBL,JABIL,Information Technology,United States,NYSE,USD,true
+2026-12,JCI,JOHNSON CONTROLS INTERNATIONAL PLC,Industrials,United States,NYSE,USD,true
+2026-12,JINDALSTEL.NS,JINDAL STEEL LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,JIOFIN.NS,JIO FINANCIAL SERVICES,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,JMT.LS,JERONIMO MARTINS SA,Consumer Staples,Portugal,Nyse Euronext - Euronext Lisbon,EUR,true
+2026-12,JNJ,JOHNSON & JOHNSON,Health Care,United States,NYSE,USD,true
+2026-12,JPM,JPMORGAN CHASE & CO,Financials,United States,NYSE,USD,true
+2026-12,JSL.NS,JINDAL STAINLESS LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,JSWENERGY.NS,JSW ENERGY LTD,Utilities,India,National Stock Exchange Of India,INR,false
+2026-12,JSWSTEEL.NS,JSW STEEL,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,K.TO,KINROSS GOLD,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,KBC.BR,KBC GROEP,Financials,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,KBX.DE,KNORR BREMSE AG,Industrials,Germany,Xetra,EUR,true
+2026-12,KCHOL.IS,KOC HOLDING A,Industrials,Turkey,Istanbul Stock Exchange,TRY,false
+2026-12,KDP,KEURIG DR PEPPER INC,Consumer Staples,United States,NASDAQ,USD,true
+2026-12,KER.PA,KERING SA,Consumer Discretionary,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,KESKOB.HE,KESKO CORP CLASS B,Consumer Staples,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,KESKOBN0126.HE,KESKO CORP,Consumer Staples,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,KEY,KEYCORP,Financials,United States,NYSE,USD,true
+2026-12,KEY.TO,KEYERA,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,KEYS,KEYSIGHT TECHNOLOGIES,Information Technology,United States,NYSE,USD,true
+2026-12,KFH.KW,KUWAIT FINANCE HOUSE,Financials,Kuwait,Kuwait Stock Exchange,KWD,false
+2026-12,KGF.L,KINGFISHER PLC,Consumer Discretionary,United Kingdom,London Stock Exchange,GBP,true
+2026-12,KGH.WA,KGHM POLSKA MIEDZ SA,Materials,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,KHC,KRAFT HEINZ,Consumer Staples,United States,NYSE,USD,true
+2026-12,KIM,KIMCO REALTY REIT CORP,Real Estate,United States,NYSE,USD,true
+2026-12,KIMBERA.MX,KIMBERLY-CLARK DE MEXICO CLASS A,Consumer Staples,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,KKR,KKR AND CO INC,Financials,United States,NYSE,USD,true
+2026-12,KLAC,KLA,Information Technology,United States,NASDAQ,USD,true
+2026-12,KLBN11.SA,KLABIN UNITS SA,Materials,Brazil,XBSP,BRL,false
+2026-12,KLK.KL,KUALA LUMPUR KEPONG,Consumer Staples,Malaysia,Bursa Malaysia,MYR,false
+2026-12,KMB,KIMBERLY CLARK,Consumer Staples,United States,NASDAQ,USD,true
+2026-12,KMI,KINDER MORGAN,Energy,United States,NYSE,USD,true
+2026-12,KNEBV.HE,KONE,Industrials,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,KNIN.SW,KUEHNE UND NAGEL INTERNATIONAL AG,Industrials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,KO,COCA-COLA,Consumer Staples,United States,NYSE,USD,true
+2026-12,KOFUBL.MX,COCA-COLA FEMSA CLASS UBL UNITS,Consumer Staples,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,KOG.OL,KONGSBERG GRUPPEN,Industrials,Norway,Oslo Bors Asa,NOK,true
+2026-12,KOMB.PR,KOMERCNI BANK,Financials,Czech Republic,Prague Stock Exchange,CZK,false
+2026-12,KOTAKBANK.NS,KOTAK MAHINDRA BANK LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,KPN.AS,KONINKLIJKE KPN NV,Communication,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,KR,KROGER,Consumer Staples,United States,NYSE,USD,true
+2026-12,KRX.IR,KINGSPAN GROUP PLC,Industrials,Ireland,Irish Stock Exchange - All Market,EUR,true
+2026-12,KRZ.IR,KERRY GROUP PLC,Consumer Staples,Ireland,Irish Stock Exchange - All Market,EUR,true
+2026-12,L,LOEWS,Financials,United States,NYSE,USD,true
+2026-12,L.TO,LOBLAW COMPANIES LTD,Consumer Staples,Canada,Toronto Stock Exchange,CAD,true
+2026-12,LAND.L,LAND SECURITIES GROUP REIT PLC,Real Estate,United Kingdom,London Stock Exchange,GBP,true
+2026-12,LAURUSLABS.NS,LAURUS LABS LTD,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,LDO.MI,LEONARDO FINMECCANICA SPA,Industrials,Italy,Borsa Italiana,EUR,true
+2026-12,LDOS,LEIDOS HOLDINGS,Industrials,United States,NYSE,USD,true
+2026-12,LEN,LENNAR A CLASS A,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,LENSKART.NS,LENSKART SOLUTIONS LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,LGEN.L,LEGAL AND GENERAL GROUP PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,LH,LABCORP HOLDINGS,Health Care,United States,NYSE,USD,true
+2026-12,LHA.DE,DEUTSCHE LUFTHANSA AG,Industrials,Germany,Xetra,EUR,true
+2026-12,LHX,L3HARRIS TECHNOLOGIES,Industrials,United States,NYSE,USD,true
+2026-12,LI.PA,KLEPIERRE REIT SA,Real Estate,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,LICI.NS,LIFE INSURANCE CORPORATION OF INDI,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,LIFCO-B.ST,LIFCO CLASS B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,LIN,LINDE PLC,Materials,United States,NASDAQ,USD,true
+2026-12,LISN.SW,CHOCOLADEFABRIKEN LINDT & SPRUENGL,Consumer Staples,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,LISP.SW,CHOCOLADEFABRIKEN LINDT & SPRUENGL,Consumer Staples,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,LITE,LUMENTUM HOLDINGS,Information Technology,United States,NASDAQ,USD,true
+2026-12,LLOY.L,LLOYDS BANKING GROUP PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,LLY,ELI LILLY,Health Care,United States,NYSE,USD,true
+2026-12,LMT,LOCKHEED MARTIN,Industrials,United States,NYSE,USD,true
+2026-12,LNG,CHENIERE ENERGY,Energy,United States,NYSE,USD,true
+2026-12,LNT,ALLIANT ENERGY CORP,Utilities,United States,NASDAQ,USD,true
+2026-12,LODHA.NS,LODHA DEVELOPERS LTD,Real Estate,India,National Stock Exchange Of India,INR,false
+2026-12,LOGN.SW,LOGITECH INTERNATIONAL,Information Technology,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,LONN.SW,LONZA GROUP AG,Health Care,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,LOTB.BR,LOTUS BAKERIES NV,Consumer Staples,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,LOW,LOWES COMPANIES INC,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,LPLA,LPL FINANCIAL HOLDINGS,Financials,United States,NASDAQ,USD,true
+2026-12,LPP.WA,LPP SA,Consumer Discretionary,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,LR.PA,LEGRAND SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,LRCX,LAM RESEARCH,Information Technology,United States,NASDAQ,USD,true
+2026-12,LSEG.L,LONDON STOCK EXCHANGE GROUP PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,LT.NS,LARSEN AND TOUBRO LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,LTF.NS,L&T FINANCE LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,LTM.NS,LTM,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,LTM.SN,LATAM AIRLINES GROUP,Industrials,Chile,Santiago Stock Exchange,CLP,false
+2026-12,LUG.TO,LUNDIN GOLD,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,LUMI.TA,BANK LEUMI LE ISRAEL,Financials,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,LUN.TO,LUNDIN MINING,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,LUND-B.ST,LUNDBERGFORETAGEN CLASS B,Financials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,LUPIN.NS,LUPIN,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,LVS,LAS VEGAS SANDS,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,LYB,LYONDELLBASELL INDUSTRIES CLASS A,Materials,United States,NYSE,USD,true
+2026-12,LYC.AX,LYNAS RARE EARTHS,Materials,Australia,Asx - All Markets,AUD,false
+2026-12,LYV,LIVE NATION ENTERTAINMENT,Communication,United States,NYSE,USD,true
+2026-12,M&M.NS,MAHINDRA AND MAHINDRA LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,MA,MASTERCARD CLASS A,Financials,United States,NYSE,USD,true
+2026-12,MABANEE.KW,MABANEE COMPANY,Real Estate,Kuwait,Kuwait Stock Exchange,KWD,false
+2026-12,MAERSK-A.CO,A P MOLLER MAERSK,Industrials,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,MAERSK-B.CO,A P MOLLER MAERSK B,Industrials,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,MANKIND.NS,MANKIND PHARMA LTD,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,MAP.MC,MAPFRE SA,Financials,Spain,Bolsa De Madrid,EUR,true
+2026-12,MAR,MARRIOTT INTERNATIONAL CLASS A,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,MARICO.NS,MARICO,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,MARK.QA,MASRAF AL RAYAN,Financials,Qatar,Qatar Exchange,QAR,false
+2026-12,MARUTI.NS,MARUTI SUZUKI INDIA LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,MAS,MASCO,Industrials,United States,NYSE,USD,true
+2026-12,MAXHEALTH.NS,MAX HEALTHCARE INSTITUTE,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,MAXIS.KL,MAXIS,Communication,Malaysia,Bursa Malaysia,MYR,false
+2026-12,MBG.DE,MERCEDES-BENZ GROUP N AG,Consumer Discretionary,Germany,Xetra,EUR,true
+2026-12,MBK.WA,MBANK SA,Financials,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,MBRF3.SA,MARFRIG GLOBAL FOODS SA,Consumer Staples,Brazil,XBSP,BRL,false
+2026-12,MBT.PS,METROPOLITAN BANK AND TRUST CO,Financials,Philippines,Philippine Stock Exchange Inc.,PHP,false
+2026-12,MC.PA,LVMH,Consumer Discretionary,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,MCD,MCDONALDS CORP,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,MCHP,MICROCHIP TECHNOLOGY INC,Information Technology,United States,NASDAQ,USD,true
+2026-12,MCK,MCKESSON CORP,Health Care,United States,NYSE,USD,true
+2026-12,MCO,MOODYS CORP,Financials,United States,NYSE,USD,true
+2026-12,MCX.NS,MULTI COMMODITY EXCHANGE OF INDIA,Financials,India,Bse Ltd,INR,false
+2026-12,MDB,MONGODB CLASS A,Information Technology,United States,NASDAQ,USD,true
+2026-12,MDLN,MEDLINE CLASS A,Health Care,United States,NASDAQ,USD,true
+2026-12,MDLZ,MONDELEZ INTERNATIONAL CLASS A,Consumer Staples,United States,NASDAQ,USD,true
+2026-12,MDT,MEDTRONIC PLC,Health Care,United States,NYSE,USD,true
+2026-12,MEESHO.NS,MEESHO,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,MEL.NZ,MERIDIAN ENERGY LTD,Utilities,New Zealand,New Zealand Exchange Ltd,NZD,false
+2026-12,MELI,MERCADOLIBRE,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,MET,METLIFE,Financials,United States,NYSE,USD,true
+2026-12,META,META PLATFORMS CLASS A,Communication,United States,NASDAQ,USD,true
+2026-12,METSO.HE,METSO CORPORATION,Industrials,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,MFC.TO,MANULIFE FINANCIAL,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,MG.TO,MAGNA INTERNATIONAL,Consumer Discretionary,Canada,Toronto Stock Exchange,CAD,true
+2026-12,MICC.AS,MAGNUM ICE CREAM,Consumer Staples,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,MIL.WA,BANK MILLENNIUM SA,Financials,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,MISC.KL,MISC,Energy,Malaysia,Bursa Malaysia,MYR,false
+2026-12,MKL,MARKEL GROUP,Financials,United States,NYSE,USD,true
+2026-12,MKS.L,MARKS AND SPENCER GROUP PLC,Consumer Staples,United Kingdom,London Stock Exchange,GBP,true
+2026-12,ML.PA,MICHELIN,Consumer Discretionary,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,MLM,MARTIN MARIETTA MATERIALS,Materials,United States,NYSE,USD,true
+2026-12,MMM,3M,Industrials,United States,NYSE,USD,true
+2026-12,MNG.L,M&G PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,MNST,MONSTER BEVERAGE,Consumer Staples,United States,NASDAQ,USD,true
+2026-12,MO,ALTRIA GROUP,Consumer Staples,United States,NYSE,USD,true
+2026-12,MOH.AT,MOTOR OIL (HELLAS) CORINTH REFINER,Energy,Greece,Athens Exchange S.A. Cash Market,EUR,false
+2026-12,MOL.BD,MOL HUNGARIAN OIL AND GAS,Energy,Hungary,Budapest Stock Exchange,HUF,false
+2026-12,MONC.MI,MONCLER,Consumer Discretionary,Italy,Borsa Italiana,EUR,true
+2026-12,MOTHERSON.NS,SAMVARDHANA MOTHERSON INTERNATIONA,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,MOTV3.SA,MOTIVA INFRAESTRUTURA DE MOBILIDAD,Industrials,Brazil,XBSP,BRL,false
+2026-12,MOWI.OL,MOWI,Consumer Staples,Norway,Oslo Bors Asa,NOK,true
+2026-12,MPC,MARATHON PETROLEUM,Energy,United States,NYSE,USD,true
+2026-12,MPHASIS.NS,MPHASIS LTD,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,MPL.AX,MEDIBANK PRIVATE,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,MPWR,MONOLITHIC POWER SYSTEMS,Information Technology,United States,NASDAQ,USD,true
+2026-12,MQG.AX,MACQUARIE GROUP LTD DEF,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,MRF.NS,MRF LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,MRK,MERCK & CO,Health Care,United States,NYSE,USD,true
+2026-12,MRK.DE,MERCK,Health Care,Germany,Xetra,EUR,true
+2026-12,MRNA,MODERNA,Health Care,United States,NASDAQ,USD,true
+2026-12,MRO.L,MELROSE INDUSTRIES PLC,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,MRSH,MARSH,Financials,United States,NYSE,USD,true
+2026-12,MRU.TO,METRO,Consumer Staples,Canada,Toronto Stock Exchange,CAD,true
+2026-12,MRVL,MARVELL TECHNOLOGY,Information Technology,United States,NASDAQ,USD,true
+2026-12,MS,MORGAN STANLEY,Financials,United States,NYSE,USD,true
+2026-12,MSCI,MSCI,Financials,United States,NYSE,USD,true
+2026-12,MSFT,MICROSOFT,Information Technology,United States,NASDAQ,USD,true
+2026-12,MSI,MOTOROLA SOLUTIONS,Information Technology,United States,NYSE,USD,true
+2026-12,MT.AS,ARCELORMITTAL SA,Materials,France,Euronext Amsterdam,EUR,true
+2026-12,MTB,M&T BANK,Financials,United States,NYSE,USD,true
+2026-12,MTD,METTLER TOLEDO,Health Care,United States,NYSE,USD,true
+2026-12,MTN.JO,MTN GROUP,Communication,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,MTX.DE,MTU AERO ENGINES HOLDING AG,Industrials,Germany,Xetra,EUR,true
+2026-12,MTZ,MASTEC,Industrials,United States,NYSE,USD,true
+2026-12,MU,MICRON TECHNOLOGY,Information Technology,United States,NASDAQ,USD,true
+2026-12,MUTHOOTFIN.NS,MUTHOOT FINANCE LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,MUV2.DE,MUENCHENER RUECKVERSICHERUNGS-GESE,Financials,Germany,Xetra,EUR,true
+2026-12,MZTF.TA,MIZRAHI TEFAHOT BANK LTD,Financials,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,NA.TO,NATIONAL BANK OF CANADA,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,NAB.AX,NATIONAL AUSTRALIA BANK,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,NATIONALUM.NS,NATIONAL ALUMINIUM CO LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,NAUKRI.NS,INFO EDGE INDIA LTD,Communication,India,National Stock Exchange Of India,INR,false
+2026-12,NBIS,NEBIUS NV CLASS A,Information Technology,Netherlands,NASDAQ,USD,true
+2026-12,NBK.KW,NATIONAL BANK OF KUWAIT,Financials,Kuwait,Kuwait Stock Exchange,KWD,false
+2026-12,NDA-FI.HE,NORDEA BANK,Financials,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,NDAQ,NASDAQ INC,Financials,United States,NASDAQ,USD,true
+2026-12,NDSN,NORDSON,Industrials,United States,NASDAQ,USD,true
+2026-12,NED.JO,NEDBANK GROUP LTD,Financials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,NEE,NEXTERA ENERGY,Utilities,United States,NYSE,USD,true
+2026-12,NEM,NEWMONT,Materials,United States,NYSE,USD,true
+2026-12,NEM.DE,NEMETSCHEK,Information Technology,Germany,Xetra,EUR,true
+2026-12,NESN.SW,NESTLE SA,Consumer Staples,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,NESTE.HE,NESTE,Energy,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,NESTLEIND.NS,NESTLE INDIA LTD,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,NET,CLOUDFLARE CLASS A,Information Technology,United States,NYSE,USD,true
+2026-12,NFLX,NETFLIX,Communication,United States,NASDAQ,USD,true
+2026-12,NG.L,NATIONAL GRID PLC,Utilities,United Kingdom,London Stock Exchange,GBP,true
+2026-12,NHPC.NS,NHPC LTD,Utilities,India,National Stock Exchange Of India,INR,false
+2026-12,NHY.OL,NORSK HYDRO,Materials,Norway,Oslo Bors Asa,NOK,true
+2026-12,NI,NISOURCE,Utilities,United States,NYSE,USD,true
+2026-12,NIBE-B.ST,NIBE INDUSTRIER CLASS B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,NKE,NIKE CLASS B,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,NMC.L,NMC HEALTH PLC,Health Care,United Kingdom,London Stock Exchange,GBP,true
+2026-12,NMDC.NS,NMDC LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,NN.AS,NN GROUP,Financials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,NOC,NORTHROP GRUMMAN CORP,Industrials,United States,NYSE,USD,true
+2026-12,NOKIA.HE,NOKIA,Information Technology,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,NOVN.SW,NOVARTIS AG,Health Care,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,NOVO-B.CO,NOVO NORDISK CLASS B,Health Care,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,NOW,SERVICENOW,Information Technology,United States,NYSE,USD,true
+2026-12,NPH.JO,NORTHAM PLATINUM HLDGS LTD,Materials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,NPN.JO,NASPERS LIMITED CLASS N,Consumer Discretionary,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,NRG,NRG ENERGY INC,Utilities,United States,NYSE,USD,true
+2026-12,NRP.JO,NEPI ROCKCASTLE,Real Estate,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,NSC,NORFOLK SOUTHERN CORP,Industrials,United States,NYSE,USD,true
+2026-12,NSIS-B.CO,NOVOZYMES B,Materials,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,NST.AX,NORTHERN STAR RESOURCES LTD,Materials,Australia,Asx - All Markets,AUD,false
+2026-12,NTAP,NETAPP INC,Information Technology,United States,NASDAQ,USD,true
+2026-12,NTGY.MC,NATURGY ENERGY GROUP SA,Utilities,Spain,Bolsa De Madrid,EUR,true
+2026-12,NTPC.NS,NTPC LTD,Utilities,India,National Stock Exchange Of India,INR,false
+2026-12,NTR.TO,NUTRIEN LTD,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,NTRA,NATERA,Health Care,United States,NASDAQ,USD,true
+2026-12,NTRS,NORTHERN TRUST,Financials,United States,NASDAQ,USD,true
+2026-12,NU,NU HOLDINGS CLASS A,Financials,Brazil,NYSE,USD,true
+2026-12,NUE,NUCOR,Materials,United States,NYSE,USD,true
+2026-12,NVDA,NVIDIA,Information Technology,United States,NASDAQ,USD,true
+2026-12,NVMI.TA,NOVA,Information Technology,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,NVR,NVR,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,NVT,NVENT ELECTRIC PLC,Industrials,United States,NYSE,USD,true
+2026-12,NWG.L,NATWEST GROUP PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,NWSA,NEWS CLASS A,Communication,United States,NASDAQ,USD,true
+2026-12,NXPI,NXP SEMICONDUCTORS NV,Information Technology,United States,NASDAQ,USD,true
+2026-12,NXT.L,NEXT PLC,Consumer Discretionary,United Kingdom,London Stock Exchange,GBP,true
+2026-12,NYKAA.NS,FSN E-COMMERCE VENTURES,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,O,REALTY INCOME REIT,Real Estate,United States,NYSE,USD,true
+2026-12,O39.SI,OVERSEA-CHINESE BANKING,Financials,Singapore,Singapore Exchange,SGD,false
+2026-12,OBEROIRLTY.NS,OBEROI REALTY,Real Estate,India,National Stock Exchange Of India,INR,false
+2026-12,ODFL,OLD DOMINION FREIGHT LINE,Industrials,United States,NASDAQ,USD,true
+2026-12,OFSS.NS,ORACLE FINANCIAL SERVICES SOFTWARE,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,OIL.NS,OIL INDIA LTD,Energy,India,National Stock Exchange Of India,INR,false
+2026-12,OKE,ONEOK,Energy,United States,NYSE,USD,true
+2026-12,OKTA,OKTA CLASS A,Information Technology,United States,NASDAQ,USD,true
+2026-12,OMAB.MX,GRUPO AEROPORTUARIO DEL CENTRO NOR,Industrials,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,OMC,OMNICOM GROUP INC,Communication,United States,NYSE,USD,true
+2026-12,OMV.VI,OMV,Energy,Austria,Wiener Boerse Ag,EUR,true
+2026-12,ON,ON SEMICONDUCTOR CORP,Information Technology,United States,NASDAQ,USD,true
+2026-12,ONGC.NS,OIL AND NATURAL GAS LTD,Energy,India,National Stock Exchange Of India,INR,false
+2026-12,OPCE.TA,OPC ENERGY LTD,Utilities,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,OR.PA,LOREAL SA,Consumer Staples,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,ORA.PA,ORANGE SA,Communication,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,ORCL,ORACLE,Information Technology,United States,NYSE,USD,true
+2026-12,ORDS.QA,OOREDOO,Communication,Qatar,Qatar Exchange,QAR,false
+2026-12,ORG.AX,ORIGIN ENERGY,Utilities,Australia,Asx - All Markets,AUD,false
+2026-12,ORK.OL,ORKLA,Consumer Staples,Norway,Oslo Bors Asa,NOK,true
+2026-12,ORLY,OREILLY AUTOMOTIVE INC,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,ORNBV.HE,ORION CLASS B,Health Care,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,ORSTED.CO,ORSTED A/S,Utilities,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,OTIS,OTIS WORLDWIDE,Industrials,United States,NYSE,USD,true
+2026-12,OTP.BD,OTP BANK,Financials,Hungary,Budapest Stock Exchange,HUF,false
+2026-12,OUT.JO,OUTSURANCE GROUP,Financials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,OXY,OCCIDENTAL PETROLEUM CORP,Energy,United States,NYSE,USD,true
+2026-12,P,EVERPURE INC CLASS A,Information Technology,United States,NYSE,USD,true
+2026-12,P911.DE,DR ING HC F PORSCHE PRF AG,Consumer Discretionary,Germany,Xetra,EUR,true
+2026-12,PAAS.TO,PAN AMERICAN SILVER,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,PAGEIND.NS,PAGE INDUSTRIES,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,PAH3.DE,PORSCHE AUTOMOBIL HOLDING PREF,Consumer Discretionary,Germany,Xetra,EUR,true
+2026-12,PANW,PALO ALTO NETWORKS,Information Technology,United States,NASDAQ,USD,true
+2026-12,PAYTM.NS,ONE COMMUNICATIONS LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,PAYX,PAYCHEX,Industrials,United States,NASDAQ,USD,true
+2026-12,PCAR,PACCAR INC,Industrials,United States,NASDAQ,USD,true
+2026-12,PCG,PG&E CORP,Utilities,United States,NYSE,USD,true
+2026-12,PCHEM.KL,PETRONAS CHEMICALS GROUP,Materials,Malaysia,Bursa Malaysia,MYR,false
+2026-12,PDD,PDD HOLDINGS ADS,Consumer Discretionary,China,NASDAQ,USD,true
+2026-12,PE&OLES.MX,INDUST PENOLES,Materials,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,PEG,PUBLIC SERVICE ENTERPRISE GROUP,Utilities,United States,NYSE,USD,true
+2026-12,PEO.WA,BANK PEKAO SA,Financials,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,PEP,PEPSICO,Consumer Staples,United States,NASDAQ,USD,true
+2026-12,PERSISTENT.NS,PERSISTENT SYSTEMS LTD,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,PETGAS.KL,PETRONAS GAS,Utilities,Malaysia,Bursa Malaysia,MYR,false
+2026-12,PETR3.SA,PETROLEO BRASILEIRO SA PETROBRAS,Energy,Brazil,XBSP,BRL,false
+2026-12,PETR4.SA,PETROLEO BRASILEIRO PREF SA,Energy,Brazil,XBSP,BRL,false
+2026-12,PETRONET.NS,PETRONET LNG,Energy,India,National Stock Exchange Of India,INR,false
+2026-12,PFC.NS,POWER FINANCE CORPORATION LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,PFCIBEST.CL,GRUPO CIBEST PREF SA,Financials,Colombia,Bolsa De Valores De Colombia,COP,false
+2026-12,PFE,PFIZER,Health Care,United States,NYSE,USD,true
+2026-12,PFG,PRINCIPAL FINANCIAL GROUP INC,Financials,United States,NASDAQ,USD,true
+2026-12,PG,PROCTER & GAMBLE,Consumer Staples,United States,NYSE,USD,true
+2026-12,PGE.WA,PGE POLSKA GRUPA ENERGETYCZNA SA,Utilities,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,PGHN.SW,PARTNERS GROUP HOLDING AG,Financials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,PGR,PROGRESSIVE,Financials,United States,NYSE,USD,true
+2026-12,PH,PARKER-HANNIFIN,Industrials,United States,NYSE,USD,true
+2026-12,PHIA.AS,KONINKLIJKE PHILIPS,Health Care,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,PHM,PULTEGROUP,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,PHOE.TA,PHOENIX FINANCIAL LTD,Financials,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,PHOENIXLTD.NS,PHOENIX MILLS,Real Estate,India,National Stock Exchange Of India,INR,false
+2026-12,PHOR.L,PJSC PHOSAGRO GDR,Materials,Russian Federation,London Stock Exchange,USD,false
+2026-12,PIDILITIND.NS,PIDILITE INDUSTRIES LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,PKG,PACKAGING CORP OF AMERICA,Materials,United States,NYSE,USD,true
+2026-12,PKN.WA,ORLEN,Energy,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,PKO.WA,POWSZECHNA KASA OSZCZEDNOSCI BANK,Financials,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,PLD,PROLOGIS REIT,Real Estate,United States,NYSE,USD,true
+2026-12,PLTR,PALANTIR TECHNOLOGIES CLASS A,Information Technology,United States,NASDAQ,USD,true
+2026-12,PM,PHILIP MORRIS INTERNATIONAL,Consumer Staples,United States,NYSE,USD,true
+2026-12,PME.AX,PRO MEDICUS,Health Care,Australia,Asx - All Markets,AUD,false
+2026-12,PMETAL.KL,PRESS METAL ALUMINIUM HOLDINGS,Materials,Malaysia,Bursa Malaysia,MYR,false
+2026-12,PNB.NS,PUNJAB NATIONAL BANK,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,PNC,PNC FINANCIAL SERVICES GROUP,Financials,United States,NYSE,USD,true
+2026-12,PNDORA.CO,PANDORA,Consumer Discretionary,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,POLI.TA,BANK HAPOALIM BM,Financials,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,POLICYBZR.NS,PB FINTECH,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,POLYCAB.NS,POLYCAB INDIA,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,POW.TO,POWER CORPORATION OF CANADA,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,POWERGRID.NS,POWER GRID CORPORATION OF INDIA,Utilities,India,National Stock Exchange Of India,INR,false
+2026-12,POWERINDIA.NS,HITACHI ENERGY INDIA LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,PPC.AT,PUBLIC POWER CORPORATION SA,Utilities,Greece,Athens Exchange S.A. Cash Market,EUR,false
+2026-12,PPG,PPG INDUSTRIES,Materials,United States,NYSE,USD,true
+2026-12,PPL,PPL CORP,Utilities,United States,NYSE,USD,true
+2026-12,PPL.TO,PEMBINA PIPELINE,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,PRESTIGE.NS,PRESTIGE ESTATES PROJECTS,Real Estate,India,National Stock Exchange Of India,INR,false
+2026-12,PRIO3.SA,PETRO RIO,Energy,Brazil,XBSP,BRL,false
+2026-12,PRU,PRUDENTIAL FINANCIAL INC,Financials,United States,NYSE,USD,true
+2026-12,PRU.L,PRUDENTIAL PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,PRX.AS,PROSUS NV CLASS N,Consumer Discretionary,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,PRY.MI,PRYSMIAN,Industrials,Italy,Borsa Italiana,EUR,true
+2026-12,PSA,PUBLIC STORAGE REIT,Real Estate,United States,NYSE,USD,true
+2026-12,PSON.L,PEARSON PLC,Consumer Discretionary,United Kingdom,London Stock Exchange,GBP,true
+2026-12,PST.MI,POSTE ITALIANE,Financials,Italy,Borsa Italiana,EUR,true
+2026-12,PSX,PHILLIPS 66,Energy,United States,NYSE,USD,true
+2026-12,PTC,PTC,Information Technology,United States,NASDAQ,USD,true
+2026-12,PTT.BK,PTT NON-VOTING DR,Energy,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,PTTEP.BK,PTT EXPLORATION AND PRODUCTION NON,Energy,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,PUB.PA,PUBLICIS GROUPE,Communication,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,PWR,QUANTA SERVICES INC,Industrials,United States,NYSE,USD,true
+2026-12,PYPL,PAYPAL HOLDINGS,Financials,United States,NASDAQ,USD,true
+2026-12,PZU.WA,PZU SA,Financials,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,Q,QNITY ELECTRONICS,Information Technology,United States,NYSE,USD,true
+2026-12,QAN.AX,QANTAS AIRWAYS,Industrials,Australia,Asx - All Markets,AUD,false
+2026-12,QBE.AX,QBE INSURANCE GROUP,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,QCOM,QUALCOMM,Information Technology,United States,NASDAQ,USD,true
+2026-12,QGTS.QA,QATAR GAS TRANSPORT COMPANY LTD,Energy,Qatar,Qatar Exchange,QAR,false
+2026-12,QIA.DE,QIAGEN,Health Care,Germany,Deutsche Boerse Xetra,EUR,true
+2026-12,QIBK.QA,QATAR ISLAMIC BANK,Financials,Qatar,Qatar Exchange,QAR,false
+2026-12,QNBK.QA,QATAR NATIONAL BANK,Financials,Qatar,Qatar Exchange,QAR,false
+2026-12,QSR.TO,RESTAURANTS BRANDS INTERNATIONAL,Consumer Discretionary,Canada,Toronto Stock Exchange,CAD,true
+2026-12,RAA.DE,RATIONAL AG,Industrials,Germany,Xetra,EUR,true
+2026-12,RACE.MI,FERRARI,Consumer Discretionary,Italy,Borsa Italiana,EUR,true
+2026-12,RADL3.SA,RAIA DROGASIL,Consumer Staples,Brazil,XBSP,BRL,false
+2026-12,RAIL3.SA,RUMO SA,Industrials,Brazil,XBSP,BRL,false
+2026-12,RBA.TO,RB GLOBAL,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,RBI.VI,RAIFFEISEN BANK INTERNATIONAL AG,Financials,Austria,Wiener Boerse Ag,EUR,true
+2026-12,RBLX,ROBLOX CLASS A,Communication,United States,NYSE,USD,true
+2026-12,RCI-B.TO,ROGERS COMMUNICATIONS NON-VOTING I,Communication,Canada,Toronto Stock Exchange,CAD,true
+2026-12,RCL,ROYAL CARIBBEAN GROUP,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,RDDT,REDDIT CLASS A,Communication,United States,NYSE,USD,true
+2026-12,RDOR3.SA,REDE DOR SAO LUIZ SA,Health Care,Brazil,XBSP,BRL,false
+2026-12,REA.AX,REA GROUP LTD,Communication,Australia,Asx - All Markets,AUD,false
+2026-12,RECLTD.NS,REC,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,RED.MC,REDEIA CORPORACION SA,Utilities,Spain,Bolsa De Madrid,EUR,true
+2026-12,REGN,REGENERON PHARMACEUTICALS,Health Care,United States,NASDAQ,USD,true
+2026-12,REL.L,RELX PLC,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,RELIANCE.NS,RELIANCE INDUSTRIES LTD,Energy,India,National Stock Exchange Of India,INR,false
+2026-12,REM.JO,REMGRO,Financials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,RENT3.SA,LOCALIZA RENT A CAR,Industrials,Brazil,XBSP,BRL,false
+2026-12,REP.MC,REPSOL,Energy,Spain,Bolsa De Madrid,EUR,true
+2026-12,RF,REGIONS FINANCIAL,Financials,United States,NYSE,USD,true
+2026-12,RHBBANK.KL,RHB BANK,Financials,Malaysia,Bursa Malaysia,MYR,false
+2026-12,RHM.DE,RHEINMETALL AG,Industrials,Germany,Xetra,EUR,true
+2026-12,RI.PA,PERNOD RICARD SA,Consumer Staples,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,RICHTER.BD,GEDEON RICHTER,Health Care,Hungary,Budapest Stock Exchange,HUF,false
+2026-12,RIO.AX,RIO TINTO,Materials,Australia,Asx - All Markets,AUD,false
+2026-12,RIO.L,RIO TINTO,Materials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,RIVN,RIVIAN AUTOMOTIVE CLASS A,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,RJF,RAYMOND JAMES,Financials,United States,NYSE,USD,true
+2026-12,RKLB,ROCKET LAB CORP,Industrials,United States,NASDAQ,USD,true
+2026-12,RKT,ROCKET COMPANIES INC CLASS A,Financials,United States,NYSE,USD,true
+2026-12,RKT.L,RECKITT BENCKISER GROUP PLC,Consumer Staples,United Kingdom,London Stock Exchange,GBP,true
+2026-12,RMD,RESMED,Health Care,United States,NYSE,USD,true
+2026-12,RMS.PA,HERMES INTERNATIONAL,Consumer Discretionary,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,RNI.JO,REINET INVESTMENTS S.C.A.,Financials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,RNO.PA,RENAULT SA,Consumer Discretionary,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,RO.SW,ROCHE HOLDING AG,Health Care,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,ROIV,ROIVANT SCIENCES LTD,Health Care,United States,NASDAQ,USD,true
+2026-12,ROK,ROCKWELL AUTOMATION,Industrials,United States,NYSE,USD,true
+2026-12,ROL,ROLLINS INC,Industrials,United States,NYSE,USD,true
+2026-12,ROP,ROPER TECHNOLOGIES,Information Technology,United States,NASDAQ,USD,true
+2026-12,ROP.SW,ROCHE PS PAR AG,Health Care,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,ROST,ROSS STORES,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,RPRX,ROYALTY PHARMA PLC CLASS A,Health Care,United States,NASDAQ,USD,true
+2026-12,RR.L,ROLLS-ROYCE HOLDINGS PLC,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,RS,RELIANCE STEEL & ALUMINUM,Materials,United States,NYSE,USD,true
+2026-12,RSG,REPUBLIC SERVICES,Industrials,United States,NYSE,USD,true
+2026-12,RTO.L,RENTOKIL INITIAL PLC,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,RTX,RTX,Industrials,United States,NYSE,USD,true
+2026-12,RVMD,REVOLUTION MEDICINES,Health Care,United States,NASDAQ,USD,true
+2026-12,RWE.DE,RWE AG,Utilities,Germany,Xetra,EUR,true
+2026-12,RXL.PA,REXEL SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,RY.TO,ROYAL BANK OF CANADA,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,RYA.IR,RYANAIR HOLDINGS PLC,Industrials,Ireland,Irish Stock Exchange - All Market,EUR,true
+2026-12,S32.AX,SOUTH32,Materials,Australia,Asx - All Markets,AUD,false
+2026-12,S63.SI,SINGAPORE TECHNOLOGIES ENGINEERING,Industrials,Singapore,Singapore Exchange,SGD,false
+2026-12,S68.SI,SINGAPORE EXCHANGE,Financials,Singapore,Singapore Exchange,SGD,false
+2026-12,SAAB-B.ST,SAAB CLASS B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SAB.MC,BANCO DE SABADELL,Financials,Spain,Bolsa De Madrid,EUR,true
+2026-12,SAF.PA,SAFRAN SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,SALIK.AE,SALIK COMPANY P.J.S.C,Industrials,United Arab Emirates,Dubai Financial Market,AED,false
+2026-12,SALM.OL,SALMAR,Consumer Staples,Norway,Oslo Bors Asa,NOK,true
+2026-12,SAMPO.HE,SAMPO CLASS A,Financials,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,SAN.MC,BANCO SANTANDER,Financials,Spain,Bolsa De Madrid,EUR,true
+2026-12,SAN.PA,SANOFI SA,Health Care,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,SAND.ST,SANDVIK,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SAP.DE,SAP,Information Technology,Germany,Xetra,EUR,true
+2026-12,SAP.TO,SAPUTO,Consumer Staples,Canada,Toronto Stock Exchange,CAD,true
+2026-12,SBAC,SBA COMMUNICATIONS REIT CORP CLASS,Real Estate,United States,NASDAQ,USD,true
+2026-12,SBILIFE.NS,SBI LIFE INSURANCE COMPANY LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,SBIN.NS,STATE BANK OF INDIA,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,SBK.JO,STANDARD BANK GROUP,Financials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,SBRY.L,SAINSBURY(J) PLC,Consumer Staples,United Kingdom,London Stock Exchange,GBP,true
+2026-12,SBSP3.SA,COMPANHIA DE SANEAMENTO BASICO DE,Utilities,Brazil,XBSP,BRL,false
+2026-12,SBUX,STARBUCKS CORP,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,SCA-B.ST,SVENSKA CELLULOSA B,Materials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SCC.BK,SIAM CEMENT NON-VOTING DR PCL,Materials,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,SCCO,SOUTHERN COPPER CORP,Materials,Peru,NYSE,USD,true
+2026-12,SCG.AX,SCENTRE GROUP,Real Estate,Australia,Asx - All Markets,AUD,false
+2026-12,SCHN.SW,SCHINDLER HOLDING AG,Industrials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,SCHP.SW,SCHINDLER HOLDING PAR AG,Industrials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,SCHW,CHARLES SCHWAB,Financials,United States,NYSE,USD,true
+2026-12,SCMN.SW,SWISSCOM AG,Communication,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,SDG.KL,SD GUTHRIE,Consumer Staples,Malaysia,Bursa Malaysia,MYR,false
+2026-12,SDLF.L,STANDARD LIFE PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,SDZ.SW,SANDOZ GROUP AG,Health Care,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,SE,SEA ADS REPRESENTING LTD CLASS A,Consumer Discretionary,Singapore,NYSE,USD,true
+2026-12,SEB-A.ST,SKANDINAVISKA ENSKILDA BANKEN,Financials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SECU-B.ST,SECURITAS B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SGE.L,THE SAGE GROUP,Information Technology,United Kingdom,London Stock Exchange,GBP,true
+2026-12,SGH.AX,SGH,Industrials,Australia,Asx - All Markets,AUD,false
+2026-12,SGO.PA,COMPAGNIE DE SAINT GOBAIN SA,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,SGRO.L,SEGRO REIT PLC,Real Estate,United Kingdom,London Stock Exchange,GBP,true
+2026-12,SGSN.SW,SGS SA,Industrials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,SHB-A.ST,SVENSKA HANDELSBANKEN-A SHS,Financials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SHEL.L,SHELL,Energy,United Kingdom,London Stock Exchange,GBP,true
+2026-12,SHL.DE,SIEMENS HEALTHINEERS AG,Health Care,Germany,Xetra,EUR,true
+2026-12,SHOP.TO,SHOPIFY SUBORDINATE VOTING CLASS A,Information Technology,Canada,Toronto Stock Exchange,CAD,true
+2026-12,SHP.JO,SHOPRITE HOLDINGS LTD,Consumer Staples,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,SHREECEM.NS,SHREE CEMENT LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,SHRIRAMFIN.NS,SHRIRAM FINANCE LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,SHW,SHERWIN WILLIAMS,Materials,United States,NYSE,USD,true
+2026-12,SIE.DE,SIEMENS N AG,Industrials,Germany,Xetra,EUR,true
+2026-12,SIEMENS.NS,SIEMENS LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,SIG.AX,SIGMA HEALTHCARE,Health Care,Australia,Asx - All Markets,AUD,false
+2026-12,SIGMAFA.MX,ALFA A,Consumer Staples,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,SIKA.SW,SIKA AG,Materials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,SKA-B.ST,SKANSKA B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SKF-B.ST,SKF B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SKFVER-B.ST,SKF VERTEVO CLASS B,Other,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SLB,SLB,Energy,United States,NYSE,USD,true
+2026-12,SLF.TO,SUN LIFE FINANCIAL INC,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,SLHN.SW,SWISS LIFE HOLDING AG,Financials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,SLM.JO,SANLAM LIMITED LTD,Financials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,SM.PS,SM INVESTMENTS,Industrials,Philippines,Philippine Stock Exchange Inc.,PHP,false
+2026-12,SMCI,SUPER MICRO COMPUTER INC,Information Technology,United States,NASDAQ,USD,true
+2026-12,SMIN.L,SMITHS GROUP PLC,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,SMPH.PS,SM PRIME HOLDINGS,Real Estate,Philippines,Philippine Stock Exchange Inc.,PHP,false
+2026-12,SN,SHARKNINJA,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,SN.L,SMITH AND NEPHEW PLC,Health Care,United Kingdom,London Stock Exchange,GBP,true
+2026-12,SNA,SNAP ON INC,Industrials,United States,NYSE,USD,true
+2026-12,SNDK,SANDISK,Information Technology,United States,NASDAQ,USD,true
+2026-12,SNOW,SNOWFLAKE,Information Technology,United States,NYSE,USD,true
+2026-12,SNPS,SYNOPSYS,Information Technology,United States,NASDAQ,USD,true
+2026-12,SO,SOUTHERN,Utilities,United States,NYSE,USD,true
+2026-12,SOBI.ST,SWEDISH ORPHAN BIOVITRUM,Health Care,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SOF.BR,SOFINA SA,Financials,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,SOFI,SOFI TECHNOLOGIES,Financials,United States,NASDAQ,USD,true
+2026-12,SOL.AX,WASHINGTON H SOUL PATTINSON & COMP,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,SOL.JO,SASOL,Materials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,SOLARINDS.NS,SOLAR INDUSTRIES INDIA,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,SOON.SW,SONOVA HOLDING AG,Health Care,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,SPCX,SPACE EXPLORATION TECHNOLOGIES COR,Communication,United States,NASDAQ,USD,true
+2026-12,SPG,SIMON PROPERTY GROUP REIT INC,Real Estate,United States,NYSE,USD,true
+2026-12,SPGI,S&P GLOBAL,Financials,United States,NYSE,USD,true
+2026-12,SPOT,SPOTIFY TECHNOLOGY,Communication,Sweden,NYSE,USD,true
+2026-12,SPSN.SW,SWISS PRIME SITE AG,Real Estate,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,SPX.L,SPIRAX GROUP PLC,Industrials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,SQM-B.SN,SOCIEDAD QUIMICA Y MINERA DE CHILE,Materials,Chile,Santiago Stock Exchange,CLP,false
+2026-12,SRE,SEMPRA,Utilities,United States,NYSE,USD,true
+2026-12,SREN.SW,SWISS RE AG,Financials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,SRF.NS,SRF LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,SRG.MI,SNAM,Utilities,Italy,Borsa Italiana,EUR,true
+2026-12,SRT3.DE,SARTORIUS PREF AG,Health Care,Germany,Xetra,EUR,true
+2026-12,SSE.L,SSE PLC,Utilities,United Kingdom,London Stock Exchange,GBP,true
+2026-12,SSNC,SS AND C TECHNOLOGIES HOLDINGS,Industrials,United States,NASDAQ,USD,true
+2026-12,SSW.JO,SIBANYE STILLWATER,Materials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,STAN.L,STANDARD CHARTERED PLC,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,STE,STERIS,Health Care,United States,NYSE,USD,true
+2026-12,STERV.HE,STORA ENSO CLASS R,Materials,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,STLAM.MI,STELLANTIS,Consumer Discretionary,Italy,Borsa Italiana,EUR,true
+2026-12,STLD,STEEL DYNAMICS INC,Materials,United States,NASDAQ,USD,true
+2026-12,STMN.SW,STRAUMANN HOLDING AG,Health Care,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,STMPA.PA,STMICROELECTRONICS,Information Technology,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,STN.TO,STANTEC,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,STO.AX,SANTOS,Energy,Australia,Asx - All Markets,AUD,false
+2026-12,STT,STATE STREET,Financials,United States,NYSE,USD,true
+2026-12,STX,SEAGATE TECHNOLOGY HOLDINGS PLC,Information Technology,United States,NASDAQ,USD,true
+2026-12,STZ,CONSTELLATION BRANDS CLASS A,Consumer Staples,United States,NYSE,USD,true
+2026-12,SU.PA,SCHNEIDER ELECTRIC,Industrials,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,SU.TO,SUNCOR ENERGY,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,SUN.AX,SUNCORP GROUP,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,SUNB,SUNBELT RENTALS HOLDINGS INC,Industrials,United States,NYSE,USD,true
+2026-12,SUNDARMFIN.NS,SUNDARAM FINANCE LTD,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,SUNPHARMA.NS,SUN PHARMACEUTICAL INDUSTRIES,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,SUPREMEIND.NS,SUPREME INDUSTRIES LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,SUZB3.SA,SUZANO SA,Materials,Brazil,XBSP,BRL,false
+2026-12,SUZLON.NS,SUZLON ENERGY,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,SVT.L,SEVERN TRENT PLC,Utilities,United Kingdom,London Stock Exchange,GBP,true
+2026-12,SW,SMURFIT WESTROCK PLC,Materials,United States,NYSE,USD,true
+2026-12,SW.PA,SODEXO SA,Consumer Discretionary,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,SWB.KL,SUNWAY BHD,Industrials,Malaysia,Bursa Malaysia,MYR,false
+2026-12,SWED-A.ST,SWEDBANK,Financials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,SWKS,SKYWORKS SOLUTIONS,Information Technology,United States,NASDAQ,USD,true
+2026-12,SY1.DE,SYMRISE AG,Materials,Germany,Xetra,EUR,true
+2026-12,SYENS.BR,SYENSQO NV,Materials,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,SYF,SYNCHRONY FINANCIAL,Financials,United States,NYSE,USD,true
+2026-12,SYK,STRYKER,Health Care,United States,NYSE,USD,true
+2026-12,SYY,SYSCO,Consumer Staples,United States,NYSE,USD,true
+2026-12,T,AT&T,Communication,United States,NYSE,USD,true
+2026-12,T.TO,TELUS,Communication,Canada,Toronto Stock Exchange,CAD,true
+2026-12,TAL,TAL EDUCATION GROUP ADR REPTG,Consumer Discretionary,China,NYSE,USD,true
+2026-12,TATACOMM.NS,TATA COMMUNICATIONS LTD,Communication,India,National Stock Exchange Of India,INR,false
+2026-12,TATACONSUM.NS,TATA CONSUMER PRODUCTS LTD,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,TATAPOWER.NS,TATA POWER LTD,Utilities,India,National Stock Exchange Of India,INR,false
+2026-12,TATASTEEL.NS,TATA STEEL LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,TCELL.IS,TURKCELL ILETISIM HIZMETLERI A,Communication,Turkey,Istanbul Stock Exchange,TRY,false
+2026-12,TCL.AX,TRANSURBAN GROUP STAPLED UNITS,Industrials,Australia,Asx - All Markets,AUD,false
+2026-12,TCS.NS,TATA CONSULTANCY SERVICES LTD,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,TD.TO,TORONTO DOMINION,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,TDG,TRANSDIGM GROUP,Industrials,United States,NYSE,USD,true
+2026-12,TDY,TELEDYNE TECHNOLOGIES,Information Technology,United States,NYSE,USD,true
+2026-12,TEAM,ATLASSIAN CORP CLASS A,Information Technology,United States,NASDAQ,USD,true
+2026-12,TECHM.NS,TECH MAHINDRA,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,TECK-B.TO,TECK RESOURCES SUBORDINATE VOTING,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,TEF.MC,TELEFONICA SA,Communication,Spain,Bolsa De Madrid,EUR,true
+2026-12,TEL,TE CONNECTIVITY PLC,Information Technology,United States,NYSE,USD,true
+2026-12,TEL.OL,TELENOR,Communication,Norway,Oslo Bors Asa,NOK,true
+2026-12,TEL2-B.ST,TELE2 B,Communication,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,TELIA.ST,TELIA COMPANY,Communication,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,TEN.MI,TENARIS SA,Energy,Italy,Borsa Italiana,EUR,true
+2026-12,TENAGA.KL,TENAGA NASIONAL,Utilities,Malaysia,Bursa Malaysia,MYR,false
+2026-12,TER,TERADYNE,Information Technology,United States,NASDAQ,USD,true
+2026-12,TEVA,TEVA PHARMACEUTICAL INDUSTRIES,Health Care,Israel,NYSE,USD,true
+2026-12,TFC,TRUIST FINANCIAL,Financials,United States,NYSE,USD,true
+2026-12,TFII.TO,TFI INTERNATIONAL,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,TGT,TARGET CORP,Consumer Staples,United States,NYSE,USD,true
+2026-12,THYAO.IS,TURK HAVA YOLLARI AO A,Industrials,Turkey,Istanbul Stock Exchange,TRY,false
+2026-12,TIH.TO,TOROMONT INDUSTRIES LTD,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,TIINDIA.NS,TUBE INVESTMENTS OF INDIA LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,TIMS3.SA,TIM,Communication,Brazil,XBSP,BRL,false
+2026-12,TITAN.NS,TITAN COMPANY LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,TJX,TJX,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,TLC.AX,THE LOTTERY CORPORATION LTD,Consumer Discretionary,Australia,Asx - All Markets,AUD,false
+2026-12,TLKM.JK,TELEKOMUNIKASI INDONESIA,Communication,Indonesia,Indonesia Stock Exchange,IDR,false
+2026-12,TLS.AX,TELSTRA GROUP,Communication,Australia,Asx - All Markets,AUD,false
+2026-12,TLX.DE,TALANX AG,Financials,Germany,Xetra,EUR,true
+2026-12,TM.KL,TELEKOM MALAYSIA,Communication,Malaysia,Bursa Malaysia,MYR,false
+2026-12,TMCV.NS,TATA MOTORS LTD,Industrials,India,National Stock Exchange Of India,INR,false
+2026-12,TME,TENCENT MUSIC ENTERTAINMENT GROUP,Communication,China,NYSE,USD,true
+2026-12,TMGH.CA,TALAAT MOUSTAFA GROUP,Real Estate,Egypt,Egyptian Exchange,EGP,false
+2026-12,TMO,THERMO FISHER SCIENTIFIC,Health Care,United States,NYSE,USD,true
+2026-12,TMPV.NS,TATA MOTORS PASSENGER VEHICLES LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,TMUS,T MOBILE US INC,Communication,United States,NASDAQ,USD,true
+2026-12,TORNTPHARM.NS,TORRENT PHARMACEUTICALS LTD,Health Care,India,National Stock Exchange Of India,INR,false
+2026-12,TORNTPOWER.NS,TORRENT POWER LTD,Utilities,India,National Stock Exchange Of India,INR,false
+2026-12,TOST,TOAST CLASS A,Financials,United States,NYSE,USD,true
+2026-12,TOU.TO,TOURMALINE OIL CORP,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,TPEIR.AT,PIRAEUS BANK,Financials,Greece,Athens Exchange S.A. Cash Market,EUR,false
+2026-12,TPL,TEXAS PACIFIC LAND,Energy,United States,NYSE,USD,true
+2026-12,TPR,TAPESTRY,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,TREL-B.ST,TRELLEBORG B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,TRENT.NS,TRENT LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,TRGP,TARGA RESOURCES,Energy,United States,NYSE,USD,true
+2026-12,TRI.TO,THOMSON REUTERS CORP,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,TRN.MI,TERNA RETE ELETTRICA NAZIONALE,Utilities,Italy,Borsa Italiana,EUR,true
+2026-12,TROW,T ROWE PRICE GROUP,Financials,United States,NASDAQ,USD,true
+2026-12,TRP.TO,TC ENERGY,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,TRU,TRANSUNION,Industrials,United States,NYSE,USD,true
+2026-12,TRUE.BK,TRUE CORPORATION NON-VOTING DR,Communication,Thailand,Stock Exchange Of Thailand,THB,false
+2026-12,TRV,TRAVELERS COMPANIES,Financials,United States,NYSE,USD,true
+2026-12,TRYG.CO,TRYG,Financials,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,TSCO,TRACTOR SUPPLY,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,TSCO.L,TESCO PLC,Consumer Staples,United Kingdom,London Stock Exchange,GBP,true
+2026-12,TSEM.TA,TOWER SEMICONDUCTOR,Information Technology,Israel,Tel Aviv Stock Exchange,ILS,false
+2026-12,TSLA,TESLA INC,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,TSN,TYSON FOODS INC CLASS A,Consumer Staples,United States,NYSE,USD,true
+2026-12,TT,TRANE TECHNOLOGIES PLC,Industrials,United States,NYSE,USD,true
+2026-12,TTE.PA,TOTALENERGIES,Energy,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,TTWO,TAKE TWO INTERACTIVE SOFTWARE,Communication,United States,NASDAQ,USD,true
+2026-12,TUB.BR,FINANCIERE DE TUBIZE SA,Health Care,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,TUPRS.IS,TURKIYE PETROL RAFINERILERI A,Energy,Turkey,Istanbul Stock Exchange,TRY,false
+2026-12,TVSMOTOR.NS,TVS MOTOR COMPANY,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,TW,TRADEWEB MARKETS INC CLASS A,Financials,United States,NASDAQ,USD,true
+2026-12,TWLO,TWILIO CLASS A,Information Technology,United States,NYSE,USD,true
+2026-12,TXN,TEXAS INSTRUMENT,Information Technology,United States,NASDAQ,USD,true
+2026-12,U11.SI,UNITED OVERSEAS BANK,Financials,Singapore,Singapore Exchange,SGD,false
+2026-12,UAL,UNITED AIRLINES HOLDINGS,Industrials,United States,NASDAQ,USD,true
+2026-12,UBER,UBER TECHNOLOGIES,Industrials,United States,NYSE,USD,true
+2026-12,UBSG.SW,UBS GROUP AG,Financials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,UCB.BR,UCB SA,Health Care,Belgium,Nyse Euronext - Euronext Brussels,EUR,true
+2026-12,UCG.MI,UNICREDIT,Financials,Italy,Borsa Italiana,EUR,true
+2026-12,UGPA3.SA,ULTRAPAR PARTICIPOES SA,Consumer Discretionary,Brazil,XBSP,BRL,false
+2026-12,UHR.SW,THE SWATCH GROUP AG,Consumer Discretionary,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,ULTA,ULTA BEAUTY INC,Consumer Discretionary,United States,NASDAQ,USD,true
+2026-12,ULTRACEMCO.NS,ULTRATECH CEMENT LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,ULVR.L,UNILEVER PLC,Consumer Staples,United Kingdom,London Stock Exchange,GBP,true
+2026-12,UMG.AS,UNIVERSAL MUSIC GROUP,Communication,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,UNH,UNITEDHEALTH GROUP,Health Care,United States,NYSE,USD,true
+2026-12,UNI.MI,UNIPOL ASSICURAZIONI SPA,Financials,Italy,Borsa Italiana,EUR,true
+2026-12,UNIONBANK.NS,UNION BANK OF INDIA,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,UNITDSPR.NS,UNITED SPIRITS,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,UNP,UNION PACIFIC,Industrials,United States,NYSE,USD,true
+2026-12,UPL.NS,UPL,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,UPM.HE,UPM-KYMMENE,Materials,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,UPS,UNITED PARCEL SERVICE INC CLASS B,Industrials,United States,NYSE,USD,true
+2026-12,URI,UNITED RENTALS,Industrials,United States,NYSE,USD,true
+2026-12,URW.PA,UNIBAIL RODAMCO WE STAPLED UNITS,Real Estate,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,USB,US BANCORP,Financials,United States,NYSE,USD,true
+2026-12,UTHR,UNITED THERAPEUTICS,Health Care,United States,NASDAQ,USD,true
+2026-12,UU.L,UNITED UTILITIES GROUP PLC,Utilities,United Kingdom,London Stock Exchange,GBP,true
+2026-12,V,VISA CLASS A,Financials,United States,NYSE,USD,true
+2026-12,VACN.SW,VAT GROUP AG,Industrials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,VAL.JO,VALTERRA PLATINUM LTD,Materials,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,VALE3.SA,CIA VALE DO RIO DOCE SH,Materials,Brazil,XBSP,BRL,false
+2026-12,VAML.NS,VEDANTA ALUMINIUM METAL LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,VAR.OL,VAR ENERGI,Energy,Norway,Oslo Bors Asa,NOK,true
+2026-12,VBBR3.SA,VIBRA ENERGIA SA,Consumer Discretionary,Brazil,XBSP,BRL,false
+2026-12,VBL.NS,VARUN BEVERAGES,Consumer Staples,India,National Stock Exchange Of India,INR,false
+2026-12,VEDL.NS,VEDANTA LTD,Materials,India,National Stock Exchange Of India,INR,false
+2026-12,VEEV,VEEVA SYSTEMS CLASS A,Health Care,United States,NYSE,USD,true
+2026-12,VER.VI,VERBUND AG,Utilities,Austria,Wiener Boerse Ag,EUR,true
+2026-12,VICI,VICI PPTYS INC,Real Estate,United States,NYSE,USD,true
+2026-12,VIE.PA,VEOLIA ENVIRON. SA,Utilities,France,Nyse Euronext - Euronext Paris,EUR,true
+2026-12,VIPS,VIPSHOP HOLDINGS SPONSORED ADS REP,Consumer Discretionary,China,NYSE,USD,true
+2026-12,VIVT3.SA,TELEFONICA BRASIL SA,Communication,Brazil,XBSP,BRL,false
+2026-12,VLO,VALERO ENERGY CORP,Energy,United States,NYSE,USD,true
+2026-12,VLTO,VERALTO,Industrials,United States,NYSE,USD,true
+2026-12,VMC,VULCAN MATERIALS,Materials,United States,NYSE,USD,true
+2026-12,VMM.NS,VISHAL MEGA MART,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,VMRK,VIVMARK RESIDENTIAL,Real Estate,United States,NYSE,USD,true
+2026-12,VNA.DE,VONOVIA SE,Real Estate,Germany,Xetra,EUR,true
+2026-12,VOD.JO,VODACOM GROUP LTD,Communication,South Africa,Johannesburg Stock Exchange,ZAR,false
+2026-12,VOD.L,VODAFONE GROUP PLC,Communication,United Kingdom,London Stock Exchange,GBP,true
+2026-12,VOLTAS.NS,VOLTAS LTD,Consumer Discretionary,India,National Stock Exchange Of India,INR,false
+2026-12,VOLV-B.ST,VOLVO CLASS B,Industrials,Sweden,Nasdaq Omx Nordic,SEK,true
+2026-12,VOW3.DE,VOLKSWAGEN NON-VOTING PREF AG,Consumer Discretionary,Germany,Xetra,EUR,true
+2026-12,VRSK,VERISK ANALYTICS,Industrials,United States,NASDAQ,USD,true
+2026-12,VRSN,VERISIGN,Information Technology,United States,NASDAQ,USD,true
+2026-12,VRT,VERTIV HOLDINGS CLASS A,Industrials,United States,NYSE,USD,true
+2026-12,VRTX,VERTEX PHARMACEUTICALS,Health Care,United States,NASDAQ,USD,true
+2026-12,VST,VISTRA,Utilities,United States,NYSE,USD,true
+2026-12,VTR,VENTAS REIT,Real Estate,United States,NYSE,USD,true
+2026-12,VWS.CO,VESTAS WIND SYSTEMS,Industrials,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,true
+2026-12,VYLR,VYLOR,Consumer Staples,United States,NYSE,USD,true
+2026-12,VZ,VERIZON COMMUNICATIONS INC,Communication,United States,NYSE,USD,true
+2026-12,WAAREEENER.NS,WAAREE ENERGIES LTD,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,WAB,WESTINGHOUSE AIR BRAKE TECHNOLOGIE,Industrials,United States,NYSE,USD,true
+2026-12,WALMEX.MX,WALMART DE MEXICO V,Consumer Staples,Mexico,Bolsa Mexicana De Valores,MXN,false
+2026-12,WAT,WATERS CORP,Health Care,United States,NYSE,USD,true
+2026-12,WBC.AX,WESTPAC BANKING CORPORATION,Financials,Australia,Asx - All Markets,AUD,false
+2026-12,WCN,WASTE CONNECTIONS,Industrials,United States,NYSE,USD,true
+2026-12,WCP.TO,WHITECAP RESOURCES INC,Energy,Canada,Toronto Stock Exchange,CAD,true
+2026-12,WDAY,WORKDAY CLASS A,Information Technology,United States,NASDAQ,USD,true
+2026-12,WDC,WESTERN DIGITAL CORP,Information Technology,United States,NASDAQ,USD,true
+2026-12,WDS.AX,WOODSIDE ENERGY GROUP LTD,Energy,Australia,Asx - All Markets,AUD,false
+2026-12,WEC,WEC ENERGY GROUP,Utilities,United States,NYSE,USD,true
+2026-12,WEGE3.SA,WEG,Industrials,Brazil,XBSP,BRL,false
+2026-12,WELL,WELLTOWER,Real Estate,United States,NYSE,USD,true
+2026-12,WES.AX,WESFARMERS,Consumer Discretionary,Australia,Asx - All Markets,AUD,false
+2026-12,WFC,WELLS FARGO,Financials,United States,NYSE,USD,true
+2026-12,WIPRO.NS,WIPRO,Information Technology,India,National Stock Exchange Of India,INR,false
+2026-12,WISE.L,WISE PLC CLASS A,Financials,United Kingdom,London Stock Exchange,GBP,true
+2026-12,WKL.AS,WOLTERS KLUWER,Industrials,Netherlands,Euronext Amsterdam,EUR,true
+2026-12,WM,WASTE MANAGEMENT INC,Industrials,United States,NYSE,USD,true
+2026-12,WMB,WILLIAMS,Energy,United States,NYSE,USD,true
+2026-12,WMT,WALMART,Consumer Staples,United States,NASDAQ,USD,true
+2026-12,WN.TO,GEORGE WESTON,Consumer Staples,Canada,Toronto Stock Exchange,CAD,true
+2026-12,WOW.AX,WOOLWORTHS GROUP,Consumer Staples,Australia,Asx - All Markets,AUD,false
+2026-12,WPC,W. P. CAREY REIT,Real Estate,United States,NYSE,USD,true
+2026-12,WPM.TO,WHEATON PRECIOUS METALS,Materials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,WRB,WR BERKLEY,Financials,United States,NYSE,USD,true
+2026-12,WRT1V.HE,WARTSILA,Industrials,Finland,Nasdaq Omx Helsinki Ltd.,EUR,true
+2026-12,WSM,WILLIAMS SONOMA,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,WSP.TO,WSP GLOBAL,Industrials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,WST,WEST PHARMACEUTICAL SERVICES,Health Care,United States,NYSE,USD,true
+2026-12,WTC.AX,WISETECH GLOBAL,Information Technology,Australia,Asx - All Markets,AUD,false
+2026-12,WTW,WILLIS TOWERS WATSON,Financials,United States,NASDAQ,USD,true
+2026-12,X.TO,TMX GROUP LTD,Financials,Canada,Toronto Stock Exchange,CAD,true
+2026-12,XEL,XCEL ENERGY INC,Utilities,United States,NASDAQ,USD,true
+2026-12,XOM,EXXONMOBIL HOLDINGS CORP,Energy,United States,NYSE,USD,true
+2026-12,XP,XP CLASS A INC,Financials,Brazil,NASDAQ,USD,true
+2026-12,XPO,XPO,Industrials,United States,NYSE,USD,true
+2026-12,XYL,XYLEM INC,Industrials,United States,NYSE,USD,true
+2026-12,XYZ,BLOCK CLASS A,Financials,United States,NYSE,USD,true
+2026-12,YAR.OL,YARA INTERNATIONAL,Materials,Norway,Oslo Bors Asa,NOK,true
+2026-12,YESBANK.NS,YES BANK,Financials,India,National Stock Exchange Of India,INR,false
+2026-12,YKBNK.IS,YAPI VE KREDI BANKASI A,Financials,Turkey,Istanbul Stock Exchange,TRY,false
+2026-12,YMM,FULL TRUCK ALLIANCE ADR CLASS A,Industrials,China,NYSE,USD,true
+2026-12,YTLPOWR.KL,YTL POWER INTERNATIONAL,Utilities,Malaysia,Bursa Malaysia,MYR,false
+2026-12,YUM,YUM BRANDS,Consumer Discretionary,United States,NYSE,USD,true
+2026-12,Z74.SI,SINGAPORE TELECOMMUNICATIONS LTD,Communication,Singapore,Singapore Exchange,SGD,false
+2026-12,ZAB.WA,ZABKA GROUP SOCIETE ANONYME SA,Consumer Staples,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,false
+2026-12,ZAIN.KW,MOBILE TEL,Communication,Kuwait,Kuwait Stock Exchange,KWD,false
+2026-12,ZAL.DE,ZALANDO,Consumer Discretionary,Germany,Xetra,EUR,true
+2026-12,ZBH,ZIMMER BIOMET HOLDINGS,Health Care,United States,NYSE,USD,true
+2026-12,ZM,ZOOM COMMUNICATIONS CLASS A,Information Technology,United States,NASDAQ,USD,true
+2026-12,ZS,ZSCALER,Information Technology,United States,NASDAQ,USD,true
+2026-12,ZTS,ZOETIS INC CLASS A,Health Care,United States,NYSE,USD,true
+2026-12,ZURN.SW,ZURICH INSURANCE GROUP AG,Financials,Switzerland,SIX Swiss Exchange,CHF,true
+2026-12,ZYDUSLIFE.NS,ZYDUS LIFESCIENCES LTD,Health Care,India,National Stock Exchange Of India,INR,false

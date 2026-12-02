@@ -1,11 +1,11 @@
 month,rank,ticker,name,index,return_3y_pct,return_3m_pct,return_type,source,selected_for_buy
-2026-11,1,BGEO.L,Lion Finance Group,FTSE 100,261.7241,3.6176,total_return,backtest,true
-2026-11,2,PCT.L,Polar Capital Technology Trust,FTSE 100,202.8485,3.6887,total_return,backtest,true
-2026-11,3,SMT.L,Scottish Mortgage Investment Trust,FTSE 100,147.8513,19.6159,total_return,backtest,true
-2026-11,4,NXT.L,Next plc,FTSE 100,123.2504,3.4355,total_return,backtest,false
-2026-11,5,IHG.L,IHG Hotels & Resorts,FTSE 100,120.9560,4.0759,total_return,backtest,false
-2026-11,6,EDV.L,Endeavour Mining,FTSE 100,120.0951,6.0761,total_return,backtest,false
-2026-11,7,SDLF.L,Standard Life,FTSE 100,104.4650,0.2709,total_return,backtest,false
-2026-11,8,BT-A.L,BT Group,FTSE 100,101.8917,12.9160,total_return,backtest,false
-2026-11,9,HSX.L,Hiscox,FTSE 100,100.4709,3.8695,total_return,backtest,false
-2026-11,10,TSCO.L,Tesco,FTSE 100,100.4332,10.3166,total_return,backtest,false
+2026-12,1,IAG.L,International Airlines Group,FTSE 100,190.8244,1.5518,total_return,backtest,true
+2026-12,2,BAB.L,Babcock International,FTSE 100,177.4213,3.6441,total_return,backtest,true
+2026-12,3,BBY.L,Balfour Beatty,FTSE 100,175.7168,1.3002,total_return,backtest,true
+2026-12,4,IHG.L,IHG Hotels & Resorts,FTSE 100,120.0039,7.7774,total_return,backtest,false
+2026-12,5,NXT.L,Next plc,FTSE 100,100.1766,1.8299,total_return,backtest,false
+2026-12,6,HSX.L,Hiscox,FTSE 100,93.3544,6.5689,total_return,backtest,false
+2026-12,7,IMB.L,Imperial Brands,FTSE 100,93.1014,40.8389,total_return,backtest,false
+2026-12,8,TSCO.L,Tesco,FTSE 100,87.3909,16.9910,total_return,backtest,false
+2026-12,9,BATS.L,British American Tobacco,FTSE 100,83.9658,11.6735,total_return,backtest,false
+2026-12,10,AV.L,Aviva,FTSE 100,79.2277,2.2453,total_return,backtest,false

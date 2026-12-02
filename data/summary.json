@@ -1,249 +1,249 @@
 {
-  "latest_window": "2026-11",
-  "latest_signal_month": "2026-10",
+  "latest_window": "2026-12",
+  "latest_signal_month": "2026-11",
   "backtest_start_window": "2006-01",
-  "windows_count": 251,
-  "months_invested": 250,
+  "windows_count": 252,
+  "months_invested": 251,
   "monthly_contribution_gbp": 500.0,
-  "total_contributed_gbp": 125000.0,
+  "total_contributed_gbp": 125500.0,
   "fee_pct": 0.15,
   "constituents_count": 503,
   "historical_constituent_intervals": 1269,
   "priced_tickers_count": 663,
-  "latest_eligible_count": 261,
+  "latest_eligible_count": 253,
   "top3_picks": [
     {
       "rank": 1,
-      "ticker": "LITE",
-      "name": "Lumentum",
-      "sector": "Information Technology",
-      "return_3y_pct": 2044.0959,
-      "return_3m_pct": 17.755
+      "ticker": "APP",
+      "name": "AppLovin",
+      "sector": "Communication Services",
+      "return_3y_pct": 990.9819,
+      "return_3m_pct": 31.0325
     },
     {
       "rank": 2,
-      "ticker": "MU",
-      "name": "Micron Technology",
-      "sector": "Information Technology",
-      "return_3y_pct": 1235.8417,
-      "return_3m_pct": 7.4979
+      "ticker": "ECHO",
+      "name": "EchoStar",
+      "sector": "Communication Services",
+      "return_3y_pct": 777.8415,
+      "return_3m_pct": 6.3281
     },
     {
       "rank": 3,
-      "ticker": "CVNA",
-      "name": "Carvana",
+      "ticker": "TPR",
+      "name": "Tapestry, Inc.",
       "sector": "Consumer Discretionary",
-      "return_3y_pct": 1164.6296,
-      "return_3m_pct": 9.5093
+      "return_3y_pct": 339.2073,
+      "return_3m_pct": 5.5596
     }
   ],
   "top10": [
     {
       "rank": 1,
-      "ticker": "LITE",
-      "name": "Lumentum",
-      "sector": "Information Technology",
-      "return_3y_pct": 2044.0959,
-      "return_3m_pct": 17.755
+      "ticker": "APP",
+      "name": "AppLovin",
+      "sector": "Communication Services",
+      "return_3y_pct": 990.9819,
+      "return_3m_pct": 31.0325
     },
     {
       "rank": 2,
-      "ticker": "MU",
-      "name": "Micron Technology",
-      "sector": "Information Technology",
-      "return_3y_pct": 1235.8417,
-      "return_3m_pct": 7.4979
-    },
-    {
-      "rank": 3,
-      "ticker": "CVNA",
-      "name": "Carvana",
-      "sector": "Consumer Discretionary",
-      "return_3y_pct": 1164.6296,
-      "return_3m_pct": 9.5093
-    },
-    {
-      "rank": 4,
-      "ticker": "PLTR",
-      "name": "Palantir Technologies",
-      "sector": "Information Technology",
-      "return_3y_pct": 1143.9865,
-      "return_3m_pct": 49.6099
-    },
-    {
-      "rank": 5,
       "ticker": "ECHO",
       "name": "EchoStar",
       "sector": "Communication Services",
-      "return_3y_pct": 599.4228,
-      "return_3m_pct": 15.2812
+      "return_3y_pct": 777.8415,
+      "return_3m_pct": 6.3281
     },
     {
-      "rank": 6,
-      "ticker": "DELL",
-      "name": "Dell Technologies",
-      "sector": "Information Technology",
-      "return_3y_pct": 562.5712,
-      "return_3m_pct": 4.6698
+      "rank": 3,
+      "ticker": "TPR",
+      "name": "Tapestry, Inc.",
+      "sector": "Consumer Discretionary",
+      "return_3y_pct": 339.2073,
+      "return_3m_pct": 5.5596
     },
     {
-      "rank": 7,
+      "rank": 4,
       "ticker": "CRWD",
       "name": "CrowdStrike",
       "sector": "Information Technology",
-      "return_3y_pct": 466.6799,
-      "return_3m_pct": 31.2114
+      "return_3y_pct": 297.0463,
+      "return_3m_pct": 1.8355
+    },
+    {
+      "rank": 5,
+      "ticker": "APH",
+      "name": "Amphenol",
+      "sector": "Information Technology",
+      "return_3y_pct": 256.7475,
+      "return_3m_pct": 0.0063
+    },
+    {
+      "rank": 6,
+      "ticker": "RL",
+      "name": "Ralph Lauren Corporation",
+      "sector": "Consumer Discretionary",
+      "return_3y_pct": 223.9121,
+      "return_3m_pct": 15.8028
+    },
+    {
+      "rank": 7,
+      "ticker": "OKTA",
+      "name": "Okta, Inc.",
+      "sector": "Information Technology",
+      "return_3y_pct": 222.4459,
+      "return_3m_pct": 24.9422
     },
     {
       "rank": 8,
-      "ticker": "AMD",
-      "name": "Advanced Micro Devices",
+      "ticker": "P",
+      "name": "Everpure",
       "sector": "Information Technology",
-      "return_3y_pct": 412.4873,
-      "return_3m_pct": 6.017
+      "return_3y_pct": 218.6731,
+      "return_3m_pct": 14.2012
     },
     {
       "rank": 9,
-      "ticker": "NVDA",
-      "name": "Nvidia",
-      "sector": "Information Technology",
-      "return_3y_pct": 403.313,
-      "return_3m_pct": 1.9377
+      "ticker": "MRNA",
+      "name": "Moderna",
+      "sector": "Health Care",
+      "return_3y_pct": 213.7709,
+      "return_3m_pct": 73.721
     },
     {
       "rank": 10,
-      "ticker": "MRVL",
-      "name": "Marvell Technology",
-      "sector": "Information Technology",
-      "return_3y_pct": 319.4197,
-      "return_3m_pct": 4.7132
+      "ticker": "RCL",
+      "name": "Royal Caribbean Group",
+      "sector": "Consumer Discretionary",
+      "return_3y_pct": 208.9267,
+      "return_3m_pct": 19.4203
     }
   ],
   "variants": {
     "Aggressive (Top 1)": {
-      "ending_value_gbp": 2230103.95,
-      "xirr_pct": 23.27,
-      "twr_cagr_pct": 20.47,
+      "ending_value_gbp": 1992713.85,
+      "xirr_pct": 22.29,
+      "twr_cagr_pct": 19.73,
       "max_drawdown_pct": -66.91,
-      "top_holding_ticker": "NVDA",
-      "top_holding_weight_pct": 40.11,
+      "top_holding_ticker": "AAPL",
+      "top_holding_weight_pct": 34.7,
       "max_single_holding_weight_pct": 100.0,
-      "rolling_5y_win_rate_pct": 98.95,
+      "rolling_5y_win_rate_pct": 98.96,
       "rule6_exits_count": 0,
       "delistings_liquidated_count": 11
     },
     "Standard (Top 3)": {
-      "ending_value_gbp": 1869371.71,
-      "xirr_pct": 21.94,
-      "twr_cagr_pct": 19.77,
+      "ending_value_gbp": 1701924.43,
+      "xirr_pct": 21.1,
+      "twr_cagr_pct": 19.14,
       "max_drawdown_pct": -65.99,
-      "top_holding_ticker": "NVDA",
-      "top_holding_weight_pct": 33.73,
+      "top_holding_ticker": "AAPL",
+      "top_holding_weight_pct": 30.48,
       "max_single_holding_weight_pct": 41.17,
       "rolling_5y_win_rate_pct": 100.0,
       "rule6_exits_count": 0,
       "delistings_liquidated_count": 27
     },
     "Standard (Top 3 + Rule 6)": {
-      "ending_value_gbp": 2036495.2,
-      "xirr_pct": 22.58,
-      "twr_cagr_pct": 20.22,
+      "ending_value_gbp": 1750221.71,
+      "xirr_pct": 21.31,
+      "twr_cagr_pct": 19.26,
       "max_drawdown_pct": -65.99,
       "top_holding_ticker": "NVDA",
-      "top_holding_weight_pct": 42.21,
+      "top_holding_weight_pct": 36.61,
       "max_single_holding_weight_pct": 47.68,
       "rolling_5y_win_rate_pct": 100.0,
-      "rule6_exits_count": 205,
+      "rule6_exits_count": 207,
       "delistings_liquidated_count": 21
     },
     "Balanced (Top 5)": {
-      "ending_value_gbp": 1553119.88,
-      "xirr_pct": 20.54,
-      "twr_cagr_pct": 17.13,
+      "ending_value_gbp": 1407916.15,
+      "xirr_pct": 19.68,
+      "twr_cagr_pct": 16.51,
       "max_drawdown_pct": -64.83,
       "top_holding_ticker": "NVDA",
-      "top_holding_weight_pct": 34.38,
+      "top_holding_weight_pct": 28.27,
       "max_single_holding_weight_pct": 38.0,
-      "rolling_5y_win_rate_pct": 94.24,
+      "rolling_5y_win_rate_pct": 94.27,
       "rule6_exits_count": 0,
       "delistings_liquidated_count": 41
     },
     "Balanced (Top 5 + Rule 6)": {
-      "ending_value_gbp": 1498362.32,
-      "xirr_pct": 20.27,
-      "twr_cagr_pct": 16.87,
+      "ending_value_gbp": 1305988.22,
+      "xirr_pct": 19.11,
+      "twr_cagr_pct": 16.03,
       "max_drawdown_pct": -64.83,
       "top_holding_ticker": "NVDA",
-      "top_holding_weight_pct": 37.87,
+      "top_holding_weight_pct": 32.39,
       "max_single_holding_weight_pct": 41.68,
-      "rolling_5y_win_rate_pct": 94.24,
-      "rule6_exits_count": 317,
+      "rolling_5y_win_rate_pct": 94.27,
+      "rule6_exits_count": 321,
       "delistings_liquidated_count": 27
     },
     "Cautious (Top 10)": {
-      "ending_value_gbp": 1236130.54,
-      "xirr_pct": 18.81,
-      "twr_cagr_pct": 15.76,
+      "ending_value_gbp": 1111617.89,
+      "xirr_pct": 17.89,
+      "twr_cagr_pct": 15.11,
       "max_drawdown_pct": -63.93,
       "top_holding_ticker": "NVDA",
-      "top_holding_weight_pct": 36.27,
+      "top_holding_weight_pct": 30.07,
       "max_single_holding_weight_pct": 39.75,
-      "rolling_5y_win_rate_pct": 86.39,
+      "rolling_5y_win_rate_pct": 86.46,
       "rule6_exits_count": 0,
       "delistings_liquidated_count": 67
     },
     "Cautious (Top 10 + Rule 6)": {
-      "ending_value_gbp": 1194711.41,
-      "xirr_pct": 18.55,
-      "twr_cagr_pct": 15.53,
+      "ending_value_gbp": 1055350.38,
+      "xirr_pct": 17.5,
+      "twr_cagr_pct": 14.78,
       "max_drawdown_pct": -63.93,
       "top_holding_ticker": "NVDA",
-      "top_holding_weight_pct": 35.05,
+      "top_holding_weight_pct": 29.63,
       "max_single_holding_weight_pct": 38.14,
-      "rolling_5y_win_rate_pct": 84.29,
-      "rule6_exits_count": 565,
+      "rolling_5y_win_rate_pct": 84.38,
+      "rule6_exits_count": 570,
       "delistings_liquidated_count": 42
     },
     "Standard (Top 3) \u2014 excl. NVDA": {
-      "ending_value_gbp": 1263287.84,
-      "xirr_pct": 18.97,
-      "twr_cagr_pct": 17.51,
+      "ending_value_gbp": 1255375.63,
+      "xirr_pct": 18.81,
+      "twr_cagr_pct": 17.4,
       "max_drawdown_pct": -65.34,
       "top_holding_ticker": "AAPL",
-      "top_holding_weight_pct": 39.94,
+      "top_holding_weight_pct": 41.32,
       "max_single_holding_weight_pct": 43.44,
-      "rolling_5y_win_rate_pct": 97.91,
+      "rolling_5y_win_rate_pct": 97.92,
       "rule6_exits_count": 0,
       "delistings_liquidated_count": 27
     },
     "Cautious (Top 10) \u2014 excl. NVDA": {
-      "ending_value_gbp": 806438.63,
-      "xirr_pct": 15.55,
-      "twr_cagr_pct": 13.31,
+      "ending_value_gbp": 795008.64,
+      "xirr_pct": 15.34,
+      "twr_cagr_pct": 13.17,
       "max_drawdown_pct": -62.59,
       "top_holding_ticker": "AAPL",
-      "top_holding_weight_pct": 24.13,
+      "top_holding_weight_pct": 25.16,
       "max_single_holding_weight_pct": 25.33,
-      "rolling_5y_win_rate_pct": 79.06,
+      "rolling_5y_win_rate_pct": 79.17,
       "rule6_exits_count": 0,
       "delistings_liquidated_count": 67
     },
     "Standard (Top 3) \u2014 excl. NVDA/AMD/AVGO": {
-      "ending_value_gbp": 1083921.66,
-      "xirr_pct": 17.81,
-      "twr_cagr_pct": 16.63,
+      "ending_value_gbp": 1093293.47,
+      "xirr_pct": 17.77,
+      "twr_cagr_pct": 16.6,
       "max_drawdown_pct": -65.34,
       "top_holding_ticker": "AAPL",
-      "top_holding_weight_pct": 46.55,
-      "max_single_holding_weight_pct": 46.55,
-      "rolling_5y_win_rate_pct": 94.24,
+      "top_holding_weight_pct": 47.45,
+      "max_single_holding_weight_pct": 47.45,
+      "rolling_5y_win_rate_pct": 94.27,
       "rule6_exits_count": 0,
       "delistings_liquidated_count": 29
     },
     "S&P 500 TR (^SP500TR)": {
-      "ending_value_gbp": 609851.62,
-      "xirr_pct": 13.39,
-      "twr_cagr_pct": 11.13,
+      "ending_value_gbp": 592031.13,
+      "xirr_pct": 13.07,
+      "twr_cagr_pct": 10.92,
       "max_drawdown_pct": -50.95
     }
   },
@@ -271,15 +271,15 @@
     {
       "label": "Recent Decade (2016\u2013Latest)",
       "start_month": "2016-01",
-      "end_month": "2026-11",
-      "top1_xirr_pct": 44.82,
-      "top3_xirr_pct": 37.76,
-      "top5_xirr_pct": 33.33,
-      "top10_xirr_pct": 28.24,
-      "benchmark_xirr_pct": 15.37
+      "end_month": "2026-12",
+      "top1_xirr_pct": 40.49,
+      "top3_xirr_pct": 34.02,
+      "top5_xirr_pct": 29.88,
+      "top10_xirr_pct": 25.24,
+      "benchmark_xirr_pct": 14.66
     }
   ],
   "survivorship_warning": false,
   "rule6_signals": [],
-  "picks_updated_on": "2026-11-25"
+  "picks_updated_on": "2026-12-02"
 }

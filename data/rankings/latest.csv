@@ -1,11 +1,11 @@
 month,rank,ticker,name,index,return_3y_pct,return_3m_pct,return_type,source,selected_for_buy
-2026-11,1,LITE,Lumentum,S&P 500,2044.0959,17.7550,total_return,backtest,true
-2026-11,2,MU,Micron Technology,S&P 500,1235.8417,7.4979,total_return,backtest,true
-2026-11,3,CVNA,Carvana,S&P 500,1164.6296,9.5093,total_return,backtest,true
-2026-11,4,PLTR,Palantir Technologies,S&P 500,1143.9865,49.6099,total_return,backtest,false
-2026-11,5,ECHO,EchoStar,S&P 500,599.4228,15.2812,total_return,backtest,false
-2026-11,6,DELL,Dell Technologies,S&P 500,562.5712,4.6698,total_return,backtest,false
-2026-11,7,CRWD,CrowdStrike,S&P 500,466.6799,31.2114,total_return,backtest,false
-2026-11,8,AMD,Advanced Micro Devices,S&P 500,412.4873,6.0170,total_return,backtest,false
-2026-11,9,NVDA,Nvidia,S&P 500,403.3130,1.9377,total_return,backtest,false
-2026-11,10,MRVL,Marvell Technology,S&P 500,319.4197,4.7132,total_return,backtest,false
+2026-12,1,APP,AppLovin,S&P 500,990.9819,31.0325,total_return,backtest,true
+2026-12,2,ECHO,EchoStar,S&P 500,777.8415,6.3281,total_return,backtest,true
+2026-12,3,TPR,"Tapestry, Inc.",S&P 500,339.2073,5.5596,total_return,backtest,true
+2026-12,4,CRWD,CrowdStrike,S&P 500,297.0463,1.8355,total_return,backtest,false
+2026-12,5,APH,Amphenol,S&P 500,256.7475,0.0063,total_return,backtest,false
+2026-12,6,RL,Ralph Lauren Corporation,S&P 500,223.9121,15.8028,total_return,backtest,false
+2026-12,7,OKTA,"Okta, Inc.",S&P 500,222.4459,24.9422,total_return,backtest,false
+2026-12,8,P,Everpure,S&P 500,218.6731,14.2012,total_return,backtest,false
+2026-12,9,MRNA,Moderna,S&P 500,213.7709,73.7210,total_return,backtest,false
+2026-12,10,RCL,Royal Caribbean Group,S&P 500,208.9267,19.4203,total_return,backtest,false
