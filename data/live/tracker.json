@@ -7,7 +7,10 @@
   "names": {
     "LITE": "LUMENTUM HOLDINGS",
     "MU": "MICRON TECHNOLOGY",
-    "CVNA": "CARVANA CLASS A"
+    "CVNA": "CARVANA CLASS A",
+    "APP": "APPLOVIN CLASS A",
+    "ECHO": "ECHOSTAR CLASS A",
+    "INSM": "INSMED"
   },
   "buys": [
     {
@@ -17,6 +20,16 @@
         "LITE": 33.333333,
         "MU": 33.333333,
         "CVNA": 33.333333
+      },
+      "benchmark_amount": 100.0
+    },
+    {
+      "window": "2026-12",
+      "date": "2026-12-01",
+      "amounts": {
+        "APP": 33.333333,
+        "ECHO": 33.333333,
+        "INSM": 33.333333
       },
       "benchmark_amount": 100.0
     }
