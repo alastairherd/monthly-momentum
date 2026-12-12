@@ -1,54 +1,54 @@
 {
   "inception": "2026-11-25",
-  "as_of": "2026-12-10",
-  "sessions": 11,
+  "as_of": "2026-12-11",
+  "sessions": 12,
   "cash_in": 200.0,
-  "portfolio_value": 215.44,
-  "benchmark_value": 194.72,
-  "portfolio_return_pct": 7.72,
-  "benchmark_return_pct": -2.64,
+  "portfolio_value": 222.13,
+  "benchmark_value": 195.03,
+  "portfolio_return_pct": 11.06,
+  "benchmark_return_pct": -2.48,
   "holdings": [
     {
       "ticker": "MU",
       "name": "MICRON TECHNOLOGY",
       "invested": 33.33,
-      "value": 39.35,
-      "return_pct": 18.05
+      "value": 41.95,
+      "return_pct": 25.86
     },
     {
       "ticker": "LITE",
       "name": "LUMENTUM HOLDINGS",
       "invested": 33.33,
-      "value": 38.65,
-      "return_pct": 15.95
+      "value": 40.2,
+      "return_pct": 20.61
     },
     {
       "ticker": "CVNA",
       "name": "CARVANA CLASS A",
       "invested": 33.33,
-      "value": 36.49,
-      "return_pct": 9.48
+      "value": 38.31,
+      "return_pct": 14.93
     },
     {
       "ticker": "APP",
       "name": "APPLOVIN CLASS A",
       "invested": 33.33,
-      "value": 34.16,
-      "return_pct": 2.47
+      "value": 34.95,
+      "return_pct": 4.84
     },
     {
       "ticker": "ECHO",
       "name": "ECHOSTAR CLASS A",
       "invested": 33.33,
-      "value": 33.55,
-      "return_pct": 0.66
+      "value": 33.54,
+      "return_pct": 0.61
     },
     {
       "ticker": "INSM",
       "name": "INSMED",
       "invested": 33.33,
-      "value": 33.24,
-      "return_pct": -0.29
+      "value": 33.18,
+      "return_pct": -0.47
     }
   ]
 }
