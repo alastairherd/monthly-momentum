@@ -16,6 +16,7 @@ from rich.table import Table
 from monthly_momentum.acwi import refresh_acwi_market
 from monthly_momentum.backtest.data import load_backtest_dataset
 from monthly_momentum.backtest.engine import BacktestConfig, compare_variants, run_backtest
+from monthly_momentum.fundamentals import refresh_fundamentals_snapshots
 from monthly_momentum.holdings import (
     HOLDINGS_COLUMNS,
     apply_monthly_run_to_holdings,
@@ -289,6 +290,57 @@ def refresh(
         f"Top 3 = [bold cyan]{', '.join(result.report.top3_tickers)}[/bold cyan]"
     )
     console.print(f"Chart written to [bold]{result.report.chart_path}[/bold]")
+
+
+@app.command()
+def fundamentals(
+    root: Annotated[Path, typer.Option("--root", help="Repository root directory.")] = Path("."),
+    snapshot_month: Annotated[
+        str | None,
+        typer.Option("--snapshot-month", help="Snapshot month (YYYY-MM). Defaults to latest."),
+    ] = None,
+    as_of: Annotated[
+        str | None, typer.Option("--as-of", help="Override fetch date (YYYY-MM-DD).")
+    ] = None,
+    with_global: Annotated[
+        bool | None,
+        typer.Option(
+            "--with-global/--no-with-global",
+            help="Also capture ACWI and international index constituent fundamentals.",
+        ),
+    ] = None,
+    max_workers: Annotated[
+        int,
+        typer.Option("--max-workers", help="Concurrent Yahoo Finance worker threads."),
+    ] = 6,
+    min_us_coverage: Annotated[
+        float,
+        typer.Option(
+            "--min-us-coverage",
+            help="Minimum US S&P 500 capture % required before writing snapshots.",
+        ),
+    ] = 50.0,
+) -> None:
+    """Capture monthly point-in-time US and global accounting fundamentals snapshots."""
+    as_of_dt = date.fromisoformat(as_of) if as_of else None
+    result = refresh_fundamentals_snapshots(
+        root_dir=root,
+        snapshot_month=snapshot_month,
+        as_of=as_of_dt,
+        with_global=with_global,
+        max_workers=max_workers,
+        min_us_coverage_pct=min_us_coverage,
+    )
+    console.print(
+        f"[green]Captured fundamentals ({result.snapshot_month}, "
+        f"fetched {result.fetched_on}):[/green] "
+        f"US {result.us_captured}/{result.us_requested} -> {result.us_path}"
+    )
+    if result.global_path is not None:
+        console.print(
+            f"[green]Global fundamentals:[/green] "
+            f"{result.global_captured}/{result.global_requested} -> {result.global_path}"
+        )
 
 
 @app.command()

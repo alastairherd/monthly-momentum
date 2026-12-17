@@ -60,6 +60,10 @@ jobs:
           ' data/global/summary.json >/dev/null
           echo "window=$window" >> "$GITHUB_OUTPUT"
 
+      - name: Capture monthly point-in-time fundamentals snapshots (US + Global)
+        continue-on-error: true
+        run: uv run monthly-momentum fundamentals --with-global
+
       - name: Commit and push updated dataset & README
         env:
           WINDOW: ${{ steps.picks.outputs.window }}

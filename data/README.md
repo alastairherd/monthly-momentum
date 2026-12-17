@@ -7,6 +7,7 @@ All public market data, performance trajectories, charts, and mechanistic strate
 - `data/constituents_history.csv` — Historical S&P 500 membership intervals (`fja05680/sp500` back to 1996 + live Wikipedia updates).
 - `data/constituents.csv` — Current S&P 500 index constituents fetched from Wikipedia (`Symbol`, `Security`, `GICS Sector`, `GICS Sub-Industry`, `Date added`).
 - `data/constituent_snapshots.csv` — Monthly point-in-time S&P 500 constituent roster snapshots accumulated across refreshes.
+- `data/fundamentals_snapshots.csv` — Monthly point-in-time US S&P 500 accounting fundamentals (margins, gross profitability, valuation, market cap) accumulated across refreshes.
 - `data/monthly_prices.csv` — Completed monthly `close` and dividend/split-adjusted `adj_close` bars (20-year HF + Yahoo ratio-spliced series + `^SP500TR`).
 - `data/rankings/latest.csv` & `data/rankings/history.csv` — Latest Top 10 and full US S&P 500 window history.
 - `data/model_holdings.csv` — Staged-exit tracking log for the US Top 3 model portfolio (matches `templates/holdings.example.csv`).
@@ -15,6 +16,7 @@ All public market data, performance trajectories, charts, and mechanistic strate
 - `data/funding_comparison.json` — Monthly DCA (`100/mo`) vs Day-1 lump-sum (`10,000`) & hybrid funding schedules across all four universes (`assets/funding_comparison_sp500.png`).
 - `data/global/` — International & All-World datasets and reports:
   - `acwi_constituents.csv`, `acwi_snapshots.csv`, `acwi_monthly_prices.csv` — Official iShares MSCI ACWI (`ACWI`) holdings with UK retail Stocks & Shares ISA accessibility flags (`uk_accessible`, `uk_access_note`) and subunit-normalized Yahoo v8 monthly prices.
+  - `fundamentals_snapshots.csv` — Monthly point-in-time global equity accounting fundamentals (ACWI, FTSE 100, S&P/TSX 60, EURO STOXX 50) accumulated across refreshes.
   - `constituents.csv`, `monthly_prices.csv` — Wikipedia `FTSE 100`, `S&P/TSX 60`, `EURO STOXX 50` constituents and monthly bars.
   - `fx_rates.csv` — Monthly `USD{CCY}=X` and USD cross FX pairs across all ACWI currencies.
   - `rankings/latest_acwi_all.csv`, `history_acwi_all.csv` — Unfiltered Full ACWI rankings with UK ISA accessibility columns.

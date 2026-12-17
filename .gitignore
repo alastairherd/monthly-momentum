@@ -1,6 +1,7 @@
 # Personal financial data, portfolio logs, and local snapshots (never push to GitHub)
 data/private/
 data/raw/
+CRSP/
 records/
 portfolio/
 *.local.*
