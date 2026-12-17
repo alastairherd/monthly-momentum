@@ -44,6 +44,14 @@ from monthly_momentum.models import (
     Rule6ActionType,
 )
 from monthly_momentum.normalize import months_between, ticker_match_key
+from monthly_momentum.quality_momentum import (
+    LEGACY_MOMENTUM_RULE,
+    QUALITY_MOMENTUM_RULE,
+    QualityMomentumRanking,
+    load_fundamentals_for_window,
+    rank_quality_momentum,
+    write_qm_ranking_csv,
+)
 from monthly_momentum.ranking import read_ranking_csv, write_ranking_csv, write_ranking_history_csv
 
 README_START_MARKER = "<!-- AUTO-GENERATED:START -->"
@@ -90,6 +98,14 @@ def _format_plain_pct(val: float | None) -> str:
     if val is None:
         return "—"
     return f"{val:.2f}%"
+
+
+def _format_score(val: float | None) -> str:
+    return f"{val:.1f}" if val is not None else "—"
+
+
+def _format_rank(val: int | None) -> str:
+    return f"#{val}" if val is not None else "—"
 
 
 def _display_variant_label(label: str) -> str:
@@ -415,7 +431,8 @@ def _render_live_section(lines: list[str], *, has_live_chart: bool) -> None:
     lines.append(
         "The real portfolio, tracked forward from 25 Nov 2026: `$100` a month split equally "
         "across the All World — UK-accessible Top 3, against the same cash in the ACWI ETF. "
-        "Updated after every US market close."
+        "Updated after every US market close. Buys from `2027-01` onward follow the updated "
+        "Quality + 1-Year Smooth Momentum rules below."
     )
     lines.append("")
 
@@ -442,7 +459,20 @@ def _render_backtest_summary(
 
     lines.append("## Backtests")
     lines.append("")
-    lines.append("`$100` a month into the Top 3, held without stop-losses:")
+    lines.append(
+        "**New rules (60-year Wharton CRSP + Compustat study, 1966–2025, 26,957 US stocks incl. "
+        "delistings & NVDA, 6-month accounting lag):** `$100/mo` into the Quality + 1-Year Smooth "
+        "Momentum Top 3 with a 6-month forgiving 1-Yr or 3-Yr Top-20% exit and 25% cap returned "
+        "**17.2%/yr** over 60 years (**24.4%/yr** in `2006–2025`), beating a Top-500 US ETF "
+        "(`11.2%/yr` 60y / `13.4%/yr` 20y) in **76%** of 3-year, **94%** of 10-year, and **100%** "
+        "of 20-year windows."
+    )
+    lines.append("")
+    lines.append(
+        "Because point-in-time Yahoo fundamentals capture started in `2026-12`, the Yahoo/ACWI "
+        "tables and charts below still show the **legacy price-only 3-year momentum** backtests "
+        "(`$100/mo` into the Top 3, held without stop-losses):"
+    )
     lines.append("")
 
     c9 = (hero_stats or {}).get("common_9y") or {}
@@ -528,14 +558,21 @@ def _render_how_it_works(lines: list[str]) -> None:
     lines.append("")
     lines.extend(
         [
-            "1. Rank the universe by 3-year total return (dividends included), using prices "
-            "to the end of the previous month.",
-            "2. Drop anything trading below its price of three months ago.",
-            "3. On the first trading day, split the month's deposit equally across the top 3. "
-            "Names already held are bought again.",
-            "4. Never sell on a falling price. Takeover cash goes into the next month's buys.",
-            "5. Optional staged exit: after 6 years outside the top 10 sell a third, at 7 years "
-            "half the rest, at 8 years the remainder.",
+            "1. Score every eligible index member by percentile across three metrics using prices "
+            "to the end of the previous month and the latest fundamentals snapshot: "
+            "**50% smooth 1-year momentum** (12-minus-1 month total return divided by 12-month "
+            "monthly volatility, floor 2%), **25% gross margin**, and **25% gross profit to total "
+            "assets**.",
+            "2. On the first trading day of each month, split the month's deposit equally across "
+            "the **top 3**. Names already held are bought again (unless already at the 25% cap).",
+            "3. Never sell on a falling price — no stop-losses. Takeover cash goes into the next "
+            "month's buys.",
+            "4. Every **6 months**, check each holding's rank on both **1-year** and **3-year** "
+            "Quality + Momentum: keep it while **either** rank stays in the **top 20%** of its "
+            "universe (top 100 in the S&P 500); sell only if it falls outside the top 20% on "
+            "**both**, rolling proceeds into the next month's top 3.",
+            "5. After year 2, at the same 6-month check, trim any single holding above **25%** "
+            "back to 25% and roll the excess into that month's top 3.",
             "",
             "Details: [rules](docs/rules.md) · [research](docs/research.md) · "
             "[full report with rankings, variants and history](docs/report.md)",
@@ -605,6 +642,12 @@ def _render_picks_overview(
     lines.append(f"**Latest window:** {summary['latest_window']}.")
     if updated_on := summary.get("picks_updated_on"):
         lines.append(f"**Last updated:** {updated_on} (UTC).")
+    if summary.get("ranking_rule") == QUALITY_MOMENTUM_RULE:
+        fund_m = summary.get("fundamentals_month") or summary["latest_window"]
+        lines.append(
+            "**Rule:** Quality + 1-Year Smooth Momentum (50% smooth 12–1m return, "
+            f"25% gross margin, 25% gross profit / assets; fundamentals snapshot {fund_m})."
+        )
     lines.extend(["", "| Universe | Window | Top 3 |", "| :--- | :--- | :--- |"])
 
     markets = global_summary or {}
@@ -657,22 +700,50 @@ def _render_latest_picks_section(
         au = global_summary["acwi_uk_accessible"]
         au_win = au["latest_window"]
         au_elig = au.get("latest_eligible_count", 0)
-        lines.append(f"### All World — UK-Accessible Top 3 (`{au_elig}` eligible · {au_win})")
-        lines.append("")
-        lines.append(
-            "| Rank | Ticker | Company | Exchange | 3Y Return (USD) | 3M Return (USD) | UK Access |"
-        )
-        lines.append("| :---: | :--- | :--- | :--- | :---: | :---: | :--- |")
-        for item in au.get("top3", []):
-            r3y = _format_pct(item["return_3y_usd_pct"])
-            r3m = _format_pct(item["return_3m_usd_pct"])
+        au_is_qm = au.get("ranking_rule") == QUALITY_MOMENTUM_RULE
+        top10_uk = au.get("top10", [])
+        if au_is_qm:
+            au_fund_m = au.get("fundamentals_month") or au_win
             lines.append(
-                f"| #{item['rank']} | **{item['ticker']}** | {item['name']} | "
-                f"{item['exchange']} | {r3y} | {r3m} | {item['uk_access_note']} |"
+                f"### All World — UK-Accessible Top 3 (`{au_elig}` eligible · {au_win} · "
+                f"Fundamentals {au_fund_m})"
             )
+            lines.append("")
+            lines.append(
+                "| Rank | Ticker | Company | Exchange | Score | 12–1m Return | 12m Vol | "
+                "Gross Margin | GP / Assets | 3Y Q+M Rank | UK Access |"
+            )
+            lines.append(
+                "| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | "
+                ":---: | :--- |"
+            )
+            for item in au.get("top3", []):
+                lines.append(
+                    f"| #{item['rank']} | **{item['ticker']}** | {item['name']} | "
+                    f"{item['exchange']} | {_format_score(item.get('score'))} | "
+                    f"{_format_pct(item.get('return_12_1m_usd_pct'))} | "
+                    f"{_format_plain_pct(item.get('volatility_12m_pct'))} | "
+                    f"{_format_plain_pct(item.get('gross_margin_pct'))} | "
+                    f"{_format_plain_pct(item.get('gp_to_assets_pct'))} | "
+                    f"{_format_rank(item.get('rank_3y_qm'))} | {item['uk_access_note']} |"
+                )
+        else:
+            lines.append(f"### All World — UK-Accessible Top 3 (`{au_elig}` eligible · {au_win})")
+            lines.append("")
+            lines.append(
+                "| Rank | Ticker | Company | Exchange | 3Y Return (USD) | "
+                "3M Return (USD) | UK Access |"
+            )
+            lines.append("| :---: | :--- | :--- | :--- | :---: | :---: | :--- |")
+            for item in au.get("top3", []):
+                r3y = _format_pct(item["return_3y_usd_pct"])
+                r3m = _format_pct(item["return_3m_usd_pct"])
+                lines.append(
+                    f"| #{item['rank']} | **{item['ticker']}** | {item['name']} | "
+                    f"{item['exchange']} | {r3y} | {r3m} | {item['uk_access_note']} |"
+                )
         lines.append("")
 
-        top10_uk = au.get("top10", [])
         if len(top10_uk) >= 5:
             uk_t5_s = ", ".join(f"**{r['ticker']}**" for r in top10_uk[:5])
             lines.append(
@@ -683,13 +754,22 @@ def _render_latest_picks_section(
 
         flagged = au.get("flagged_skipped", [])
         if flagged:
-            lines.append(
-                "> **Flagged Global Winners Outside UK Retail ISAs (Skipped Here):** "
-                + ", ".join(
+            if au_is_qm:
+                flag_parts = [
+                    f"#{f['rank']} `{f['ticker']}` ({f['name']}, {f['location']} — "
+                    f"{f['exchange']}, score `{f['score']:.1f}`, "
+                    f"12–1m `{f['return_12_1m_usd_pct']:+.1f}%`)"
+                    for f in flagged[:5]
+                ]
+            else:
+                flag_parts = [
                     f"#{f['rank']} `{f['ticker']}` ({f['name']}, {f['location']} — "
                     f"{f['exchange']}, `{f['return_3y_usd_pct']:+.1f}%`)"
                     for f in flagged[:5]
-                )
+                ]
+            lines.append(
+                "> **Flagged Global Winners Outside UK Retail ISAs (Skipped Here):** "
+                + ", ".join(flag_parts)
             )
         else:
             lines.append(
@@ -702,73 +782,203 @@ def _render_latest_picks_section(
             lines.append("<details>")
             lines.append(f"<summary>Full All World (UK-Accessible) Top 10 for {au_win}</summary>")
             lines.append("")
-            lines.append(
-                "| Rank | Ticker | Company | Sector | Exchange | "
-                "3Y Return (USD) | 3M Return (USD) | Top 3 |"
-            )
-            lines.append("| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: |")
-            for item in top10_uk:
-                sec = item.get("sector") or "—"
-                r3y = _format_pct(item["return_3y_usd_pct"])
-                r3m = _format_pct(item["return_3m_usd_pct"])
-                buy_flag = "Yes" if item["rank"] <= 3 else "No"
+            if au_is_qm:
                 lines.append(
-                    f"| #{item['rank']} | {item['ticker']} | {item['name']} | {sec} | "
-                    f"{item['exchange']} | {r3y} | {r3m} | {buy_flag} |"
+                    "| Rank | Ticker | Company | Sector | Exchange | Score | "
+                    "12–1m Return | Gross Margin | GP / Assets | 3Y Q+M Rank | Top 3 |"
                 )
+                lines.append(
+                    "| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | "
+                    ":---: | :---: | :---: |"
+                )
+                for item in top10_uk:
+                    sec = item.get("sector") or "—"
+                    buy_flag = "Yes" if item["rank"] <= 3 else "No"
+                    lines.append(
+                        f"| #{item['rank']} | {item['ticker']} | {item['name']} | {sec} | "
+                        f"{item['exchange']} | {_format_score(item.get('score'))} | "
+                        f"{_format_pct(item.get('return_12_1m_usd_pct'))} | "
+                        f"{_format_plain_pct(item.get('gross_margin_pct'))} | "
+                        f"{_format_plain_pct(item.get('gp_to_assets_pct'))} | "
+                        f"{_format_rank(item.get('rank_3y_qm'))} | {buy_flag} |"
+                    )
+                if au.get("retention_cutoff_1y"):
+                    lines.append("")
+                    lines.append(
+                        f"Retention zone (Top 20%): 1-Yr Q+M rank <= `{au['retention_cutoff_1y']}` "
+                        f"or 3-Yr Q+M rank <= `{au['retention_cutoff_3y']}`."
+                    )
+            else:
+                lines.append(
+                    "| Rank | Ticker | Company | Sector | Exchange | "
+                    "3Y Return (USD) | 3M Return (USD) | Top 3 |"
+                )
+                lines.append("| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: |")
+                for item in top10_uk:
+                    sec = item.get("sector") or "—"
+                    r3y = _format_pct(item["return_3y_usd_pct"])
+                    r3m = _format_pct(item["return_3m_usd_pct"])
+                    buy_flag = "Yes" if item["rank"] <= 3 else "No"
+                    lines.append(
+                        f"| #{item['rank']} | {item['ticker']} | {item['name']} | {sec} | "
+                        f"{item['exchange']} | {r3y} | {r3m} | {buy_flag} |"
+                    )
             lines.append("")
             lines.append("</details>")
             lines.append("")
 
+        if retention_rows := au.get("live_retention_check"):
+            lines.append("#### Live Portfolio — 6-Month Retention Watchlist")
+            lines.append("")
+            lines.append(
+                "| Holding | Company | 1-Yr Q+M Rank | 3-Yr Q+M Rank | "
+                "Keep Cutoff (Top 20%) | Status |"
+            )
+            lines.append("| :--- | :--- | :---: | :---: | :---: | :--- |")
+            for row in retention_rows:
+                status_text = (
+                    "**Keep**"
+                    if row.get("status") == "Keep"
+                    else "Outside Top 20% on both — review at 6m check"
+                )
+                lines.append(
+                    f"| **{row['ticker']}** | {row['name']} | "
+                    f"{_format_rank(row.get('rank_1y_qm'))} | "
+                    f"{_format_rank(row.get('rank_3y_qm'))} | "
+                    f"Top {row['cutoff_1y']} (1Y) or Top {row['cutoff_3y']} (3Y) | "
+                    f"{status_text} |"
+                )
+            lines.append("")
+
     us_elig = summary["latest_eligible_count"]
     us_cnt = summary["constituents_count"]
-    lines.append(f"### US S&P 500 — Top 3 (`{us_elig}` eligible of {us_cnt} · {latest_window})")
-    lines.append("")
-    lines.append("| Rank | Ticker | Company | Sector | 3Y Total Return | 3M Price Return |")
-    lines.append("| :---: | :--- | :--- | :--- | :---: | :---: |")
-    for item in latest_ranking[:3]:
+    us_is_qm = summary.get("ranking_rule") == QUALITY_MOMENTUM_RULE
+    if us_is_qm:
+        us_fund_m = summary.get("fundamentals_month") or latest_window
         lines.append(
-            f"| #{item.rank} | **{item.ticker}** | {item.name} | {item.sector or '—'} | "
-            f"{_format_pct(item.return_3y_pct)} | {_format_pct(item.return_3m_pct)} |"
-        )
-    lines.append("")
-    if latest_ranking and len(latest_ranking) >= 5:
-        lines.append(
-            f"- **Aggressive (Top 1):** **{latest_ranking[0].ticker}** · "
-            f"**Balanced (Top 5):** {', '.join(f'**{r.ticker}**' for r in latest_ranking[:5])} "
-            "*(Top 1 historically saw drawdowns up to −76%)*."
+            f"### US S&P 500 — Top 3 (`{us_elig}` eligible of {us_cnt} · {latest_window} · "
+            f"Fundamentals {us_fund_m})"
         )
         lines.append("")
-
-    lines.append("<details>")
-    lines.append(
-        f"<summary>Full US S&amp;P 500 Top 10 for {latest_window} "
-        "(Top 10 Variant and Staged Exit Watchlist)</summary>"
-    )
-    lines.append("")
-    lines.append(
-        "| Rank | Ticker | Company | Sector | 3Y Total Return | 3M Price Return | Top 3 Buy |"
-    )
-    lines.append("| :---: | :--- | :--- | :--- | :---: | :---: | :---: |")
-    for item in latest_ranking[:10]:
         lines.append(
-            f"| #{item.rank} | {item.ticker} | {item.name} | {item.sector or '—'} | "
-            f"{_format_pct(item.return_3y_pct)} | {_format_pct(item.return_3m_pct)} | "
-            f"{'Yes' if item.rank <= 3 else 'No'} |"
+            "| Rank | Ticker | Company | Sector | Score | 12–1m Return | 12m Vol | "
+            "Gross Margin | GP / Assets | 3Y Q+M Rank |"
         )
-    lines.append("")
-    lines.append("</details>")
-    lines.append("")
+        lines.append(
+            "| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
+        )
+        for item in summary.get("top3_picks", [])[:3]:
+            lines.append(
+                f"| #{item['rank']} | **{item['ticker']}** | {item['name']} | "
+                f"{item.get('sector') or '—'} | {_format_score(item.get('score'))} | "
+                f"{_format_pct(item.get('return_12_1m_pct'))} | "
+                f"{_format_plain_pct(item.get('volatility_12m_pct'))} | "
+                f"{_format_plain_pct(item.get('gross_margin_pct'))} | "
+                f"{_format_plain_pct(item.get('gp_to_assets_pct'))} | "
+                f"{_format_rank(item.get('rank_3y_qm'))} |"
+            )
+        lines.append("")
+        us_t10 = summary.get("top10", [])
+        if len(us_t10) >= 5:
+            us_t5_s = ", ".join(f"**{r['ticker']}**" for r in us_t10[:5])
+            lines.append(
+                f"- **Aggressive (Top 1):** **{us_t10[0]['ticker']}** · "
+                f"**Balanced (Top 5):** {us_t5_s}."
+            )
+            lines.append("")
+        if us_t10:
+            lines.append("<details>")
+            lines.append(
+                f"<summary>Full US S&amp;P 500 Top 10 for {latest_window} "
+                "(Top 10 and 6-Month Retention Watchlist)</summary>"
+            )
+            lines.append("")
+            lines.append(
+                "| Rank | Ticker | Company | Sector | Score | 12–1m Return | 12m Vol | "
+                "Gross Margin | GP / Assets | 3Y Q+M Rank | Top 3 Buy |"
+            )
+            lines.append(
+                "| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | "
+                ":---: | :---: |"
+            )
+            for item in us_t10[:10]:
+                lines.append(
+                    f"| #{item['rank']} | {item['ticker']} | {item['name']} | "
+                    f"{item.get('sector') or '—'} | {_format_score(item.get('score'))} | "
+                    f"{_format_pct(item.get('return_12_1m_pct'))} | "
+                    f"{_format_plain_pct(item.get('volatility_12m_pct'))} | "
+                    f"{_format_plain_pct(item.get('gross_margin_pct'))} | "
+                    f"{_format_plain_pct(item.get('gp_to_assets_pct'))} | "
+                    f"{_format_rank(item.get('rank_3y_qm'))} | "
+                    f"{'Yes' if item['rank'] <= 3 else 'No'} |"
+                )
+            if summary.get("retention_cutoff_1y"):
+                c1y = summary["retention_cutoff_1y"]
+                c3y = summary["retention_cutoff_3y"]
+                lines.append("")
+                lines.append(
+                    f"Retention zone (Top 20%): 1-Yr Q+M rank <= `{c1y}` "
+                    f"or 3-Yr Q+M rank <= `{c3y}`."
+                )
+            lines.append("")
+            lines.append("</details>")
+            lines.append("")
+    else:
+        lines.append(f"### US S&P 500 — Top 3 (`{us_elig}` eligible of {us_cnt} · {latest_window})")
+        lines.append("")
+        lines.append("| Rank | Ticker | Company | Sector | 3Y Total Return | 3M Price Return |")
+        lines.append("| :---: | :--- | :--- | :--- | :---: | :---: |")
+        for item in latest_ranking[:3]:
+            lines.append(
+                f"| #{item.rank} | **{item.ticker}** | {item.name} | {item.sector or '—'} | "
+                f"{_format_pct(item.return_3y_pct)} | {_format_pct(item.return_3m_pct)} |"
+            )
+        lines.append("")
+        if latest_ranking and len(latest_ranking) >= 5:
+            lines.append(
+                f"- **Aggressive (Top 1):** **{latest_ranking[0].ticker}** · "
+                f"**Balanced (Top 5):** {', '.join(f'**{r.ticker}**' for r in latest_ranking[:5])} "
+                "*(Top 1 historically saw drawdowns up to −76%)*."
+            )
+            lines.append("")
+
+        lines.append("<details>")
+        lines.append(
+            f"<summary>Full US S&amp;P 500 Top 10 for {latest_window} "
+            "(Top 10 Variant and Staged Exit Watchlist)</summary>"
+        )
+        lines.append("")
+        lines.append(
+            "| Rank | Ticker | Company | Sector | 3Y Total Return | 3M Price Return | Top 3 Buy |"
+        )
+        lines.append("| :---: | :--- | :--- | :--- | :---: | :---: | :---: |")
+        for item in latest_ranking[:10]:
+            lines.append(
+                f"| #{item.rank} | {item.ticker} | {item.name} | {item.sector or '—'} | "
+                f"{_format_pct(item.return_3y_pct)} | {_format_pct(item.return_3m_pct)} | "
+                f"{'Yes' if item.rank <= 3 else 'No'} |"
+            )
+        lines.append("")
+        lines.append("</details>")
+        lines.append("")
 
     if global_summary and global_summary.get("ftse100", {}).get("top5"):
         ftse = global_summary["ftse100"]
         ft_top5 = ftse["top5"]
-        lines.append(
-            f"- **UK FTSE 100 Top 3 ({ftse.get('latest_window', latest_window)}):** "
-            + ", ".join(
+        if ftse.get("ranking_rule") == QUALITY_MOMENTUM_RULE:
+            ft_parts = [
+                f"**{r['ticker']}** ({r['name']}, score `{r['score']:.1f}`, "
+                f"12–1m `{_format_pct(r.get('return_12_1m_pct'))}`)"
+                for r in ft_top5[:3]
+            ]
+        else:
+            ft_parts = [
                 f"**{r['ticker']}** ({r['name']}, `{_format_pct(r['return_3y_pct'])}` 3Y)"
                 for r in ft_top5[:3]
-            )
+            ]
+        lines.append(
+            f"- **UK FTSE 100 Top 3 ({ftse.get('latest_window', latest_window)}):** "
+            + ", ".join(ft_parts)
             + " — see Deep Dive 3 below."
         )
         lines.append("")
@@ -859,7 +1069,9 @@ def _render_deep_dive_sections(
             "Top 3 XIRR | Top 3 TWR CAGR | Max Drawdown |"
         )
         lines.append("| :--- | :--- | :---: | :---: | :---: | :---: |")
-        us_p = ", ".join(f"**{r.ticker}**" for r in latest_ranking[:3])
+        us_p = ", ".join(
+            f"**{r['ticker']}**" for r in summary.get("top3_picks", [])[:3]
+        ) or ", ".join(f"**{r.ticker}**" for r in latest_ranking[:3])
         lines.append(
             f"| US S&P 500 (`{summary['priced_tickers_count']}` stocks) | {us_p} | "
             f"{summary['backtest_start_window']}..{latest_window} | "
@@ -1197,19 +1409,42 @@ def _render_deep_dive_sections(
         ftse_top10 = ftse.get("top10", ftse["top5"])
         lines.append(f"### FTSE 100 Top 10 ({f_win})")
         lines.append("")
-        lines.append(
-            "| Rank | Ticker | Company | Sector | 3Y Total Return | 3M Price Return | Top 3 Buy |"
-        )
-        lines.append("| :---: | :--- | :--- | :--- | :---: | :---: | :---: |")
-        for item in ftse_top10[:10]:
-            sec = item.get("sector") or "—"
-            r3y = _format_pct(item["return_3y_pct"])
-            r3m = _format_pct(item["return_3m_pct"])
-            buy_flag = "Yes" if item["rank"] <= 3 else "No"
+        if ftse.get("ranking_rule") == QUALITY_MOMENTUM_RULE:
             lines.append(
-                f"| #{item['rank']} | {item['ticker']} | {item['name']} | {sec} | "
-                f"{r3y} | {r3m} | {buy_flag} |"
+                "| Rank | Ticker | Company | Sector | Score | 12–1m Return | 12m Vol | "
+                "Gross Margin | GP / Assets | 3Y Q+M Rank | Top 3 Buy |"
             )
+            lines.append(
+                "| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | "
+                ":---: | :---: |"
+            )
+            for item in ftse_top10[:10]:
+                sec = item.get("sector") or "—"
+                buy_flag = "Yes" if item["rank"] <= 3 else "No"
+                lines.append(
+                    f"| #{item['rank']} | {item['ticker']} | {item['name']} | {sec} | "
+                    f"{_format_score(item.get('score'))} | "
+                    f"{_format_pct(item.get('return_12_1m_pct'))} | "
+                    f"{_format_plain_pct(item.get('volatility_12m_pct'))} | "
+                    f"{_format_plain_pct(item.get('gross_margin_pct'))} | "
+                    f"{_format_plain_pct(item.get('gp_to_assets_pct'))} | "
+                    f"{_format_rank(item.get('rank_3y_qm'))} | {buy_flag} |"
+                )
+        else:
+            lines.append(
+                "| Rank | Ticker | Company | Sector | 3Y Total Return | "
+                "3M Price Return | Top 3 Buy |"
+            )
+            lines.append("| :---: | :--- | :--- | :--- | :---: | :---: | :---: |")
+            for item in ftse_top10[:10]:
+                sec = item.get("sector") or "—"
+                r3y = _format_pct(item["return_3y_pct"])
+                r3m = _format_pct(item["return_3m_pct"])
+                buy_flag = "Yes" if item["rank"] <= 3 else "No"
+                lines.append(
+                    f"| #{item['rank']} | {item['ticker']} | {item['name']} | {sec} | "
+                    f"{r3y} | {r3m} | {buy_flag} |"
+                )
         lines.append("")
         if ftse_history:
             _render_window_history_tables(
@@ -1562,7 +1797,47 @@ def rebuild_public_reports(
 
     latest_ranking_result = std_res.rankings_by_window[-1]
     latest_ranking_path = data_dir / "rankings" / "latest.csv"
-    write_ranking_csv(latest_ranking_result, latest_ranking_path, limit=10)
+
+    us_fund_month, us_fund = load_fundamentals_for_window(
+        [data_dir / "fundamentals_snapshots.csv"],
+        target_month=latest_pt.window_month,
+    )
+    us_qm: QualityMomentumRanking | None = None
+    if us_fund_month is not None and us_fund:
+        active_us_tickers = set(dataset.snapshots_by_month.get(latest_pt.window_month) or ())
+        if not active_us_tickers:
+            sig_dt = dataset.month_dates.get(latest_pt.signal_month)
+            if sig_dt is not None:
+                active_us_tickers = {
+                    c.ticker
+                    for c in dataset.constituents
+                    if c.start_date <= sig_dt and (c.end_date is None or sig_dt <= c.end_date)
+                }
+            if not active_us_tickers:
+                active_us_tickers = {c.ticker for c in dataset.constituents if c.end_date is None}
+            if not active_us_tickers:
+                active_us_tickers = {c.ticker for c in dataset.constituents}
+        us_meta_lookup = {
+            tk: (iv.name, iv.sector, iv.index) for tk, iv in dataset.constituent_meta.items()
+        }
+        cand_us_qm = rank_quality_momentum(
+            dataset.prices,
+            window_month=latest_pt.window_month,
+            signal_month=latest_pt.signal_month,
+            fundamentals=us_fund,
+            fundamentals_month=us_fund_month,
+            active_tickers=active_us_tickers,
+            meta_by_ticker=us_meta_lookup,
+            index="S&P 500",
+            top_n=3,
+        )
+        if cand_us_qm.ranked:
+            us_qm = cand_us_qm
+
+    if us_qm is not None:
+        write_qm_ranking_csv(us_qm, latest_ranking_path, limit=25)
+    else:
+        write_ranking_csv(latest_ranking_result, latest_ranking_path, limit=10)
 
     history_rows: list[RankedSecurity] = []
     history_by_window: list[tuple[str, str, int, list[RankedSecurity]]] = []
@@ -1624,31 +1899,28 @@ def rebuild_public_reports(
     if active_constituents_count == 0:
         active_constituents_count = len({ticker_match_key(c.ticker) for c in dataset.constituents})
 
-    summary_payload: dict[str, Any] = {
-        "latest_window": latest_pt.window_month,
-        "latest_signal_month": latest_pt.signal_month,
-        "backtest_start_window": std_res.points[0].window_month,
-        "windows_count": len(std_res.points),
-        "months_invested": std_metrics.months_invested,
-        "monthly_contribution_gbp": contribution,
-        "total_contributed_gbp": round(std_metrics.total_contributed, 2),
-        "fee_pct": fee_pct,
-        "constituents_count": active_constituents_count,
-        "historical_constituent_intervals": len(dataset.constituents),
-        "priced_tickers_count": len(dataset.prices),
-        "latest_eligible_count": latest_pt.eligible_count,
-        "top3_picks": [
+    if us_qm is not None:
+        us_top10_payload = [
             {
                 "rank": r.rank,
                 "ticker": r.ticker,
                 "name": r.name,
                 "sector": r.sector,
-                "return_3y_pct": round(r.return_3y_pct, 4),
-                "return_3m_pct": round(r.return_3m_pct, 4),
+                "score": round(r.score, 2),
+                "return_12_1m_pct": round(r.return_12_1m_pct, 2),
+                "volatility_12m_pct": round(r.volatility_12m_pct, 2),
+                "gross_margin_pct": round(r.gross_margin_pct, 2),
+                "gp_to_assets_pct": round(r.gp_to_assets_pct, 2),
+                "rank_3y_qm": r.rank_3y_qm,
+                "return_3y_pct": round(r.return_3y_pct, 4) if r.return_3y_pct is not None else None,
+                "return_3m_pct": round(r.return_3m_pct, 4) if r.return_3m_pct is not None else None,
             }
-            for r in latest_ranking_result.top_picks
-        ],
-        "top10": [
+            for r in us_qm.top10
+        ]
+        us_rule = QUALITY_MOMENTUM_RULE
+        us_elig_cnt = us_qm.eligible_1y_count
+    else:
+        us_top10_payload = [
             {
                 "rank": r.rank,
                 "ticker": r.ticker,
@@ -1658,7 +1930,30 @@ def rebuild_public_reports(
                 "return_3m_pct": round(r.return_3m_pct, 4),
             }
             for r in latest_ranking_result.top10
-        ],
+        ]
+        us_rule = LEGACY_MOMENTUM_RULE
+        us_elig_cnt = latest_pt.eligible_count
+
+    summary_payload: dict[str, Any] = {
+        "latest_window": latest_pt.window_month,
+        "latest_signal_month": latest_pt.signal_month,
+        "ranking_rule": us_rule,
+        "fundamentals_month": us_fund_month if us_qm is not None else None,
+        "retention_pct": us_qm.retention_pct if us_qm is not None else None,
+        "retention_cutoff_1y": us_qm.retention_cutoff_1y if us_qm is not None else None,
+        "retention_cutoff_3y": us_qm.retention_cutoff_3y if us_qm is not None else None,
+        "backtest_start_window": std_res.points[0].window_month,
+        "windows_count": len(std_res.points),
+        "months_invested": std_metrics.months_invested,
+        "monthly_contribution_gbp": contribution,
+        "total_contributed_gbp": round(std_metrics.total_contributed, 2),
+        "fee_pct": fee_pct,
+        "constituents_count": active_constituents_count,
+        "historical_constituent_intervals": len(dataset.constituents),
+        "priced_tickers_count": len(dataset.prices),
+        "latest_eligible_count": us_elig_cnt,
+        "top3_picks": us_top10_payload[:3],
+        "top10": us_top10_payload,
         "variants": variant_summary_json,
         "subperiods": [
             {
@@ -2019,14 +2314,23 @@ def rebuild_public_reports(
     )
     summary_json_path.write_text(json.dumps(summary_payload, indent=2) + "\n", encoding="utf-8")
 
+    if us_qm is not None:
+        rep_top3 = [r.ticker for r in us_qm.top_picks]
+        rep_top1 = us_qm.top_picks[0].ticker
+        rep_top10 = [r.ticker for r in us_qm.top10]
+    else:
+        rep_top3 = [r.ticker for r in latest_ranking_result.top_picks]
+        rep_top1 = (
+            latest_ranking_result.top_picks[0].ticker if latest_ranking_result.top_picks else ""
+        )
+        rep_top10 = [r.ticker for r in latest_ranking_result.top10]
+
     return PublicReportSummary(
         latest_window=latest_pt.window_month,
         latest_signal_month=latest_pt.signal_month,
-        top3_tickers=[r.ticker for r in latest_ranking_result.top_picks],
-        top1_ticker=(
-            latest_ranking_result.top_picks[0].ticker if latest_ranking_result.top_picks else ""
-        ),
-        top10_tickers=[r.ticker for r in latest_ranking_result.top10],
+        top3_tickers=rep_top3,
+        top1_ticker=rep_top1,
+        top10_tickers=rep_top10,
         windows_count=len(std_res.points),
         latest_ranking_path=latest_ranking_path,
         history_ranking_path=history_ranking_path,

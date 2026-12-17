@@ -39,12 +39,16 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
-      - name: Refresh public S&P 500 + international datasets, chart, and README
+      - name: Refresh public S&P 500 + international price & constituent datasets
         env:
           REFRESH_YEARS: ${{ inputs.years || '4' }}
         run: uv run monthly-momentum refresh --years "$REFRESH_YEARS" --with-global
 
-      - name: Verify deterministic offline report regeneration
+      - name: Capture monthly point-in-time fundamentals snapshots (US + Global)
+        continue-on-error: true
+        run: uv run monthly-momentum fundamentals --with-global
+
+      - name: Rebuild offline reports, rankings, charts, and README with latest fundamentals
         run: uv run monthly-momentum report
 
       - name: Verify current picks across all published markets
@@ -52,17 +56,13 @@ jobs:
         run: |
           window="$(date -u +%Y-%m)"
           jq -e --arg window "$window" '
-            .latest_window == $window and (.top3_picks | length) == 3
+            .latest_window == $window and .ranking_rule == "quality_momentum_1y" and (.top3_picks | length) == 3
           ' data/summary.json >/dev/null
           jq -e --arg window "$window" '
             [.acwi_uk_accessible, .acwi_all, .ftse100] |
-            all(.latest_window == $window and ((.top3 // .top5) | length) >= 3)
+            all(.latest_window == $window and .ranking_rule == "quality_momentum_1y" and ((.top3 // .top5) | length) >= 3)
           ' data/global/summary.json >/dev/null
           echo "window=$window" >> "$GITHUB_OUTPUT"
-
-      - name: Capture monthly point-in-time fundamentals snapshots (US + Global)
-        continue-on-error: true
-        run: uv run monthly-momentum fundamentals --with-global
 
       - name: Commit and push updated dataset & README
         env:

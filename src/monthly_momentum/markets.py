@@ -52,6 +52,14 @@ from monthly_momentum.normalize import (
     ticker_match_key,
     tsx_to_yahoo,
 )
+from monthly_momentum.quality_momentum import (
+    LEGACY_MOMENTUM_RULE,
+    QUALITY_MOMENTUM_RULE,
+    QualityMomentumRanking,
+    load_fundamentals_for_window,
+    rank_quality_momentum,
+    write_qm_ranking_csv,
+)
 from monthly_momentum.ranking import write_ranking_csv, write_ranking_history_csv
 from monthly_momentum.refresh import merge_monthly_price_rows, write_monthly_prices_csv
 
@@ -581,6 +589,108 @@ def _write_acwi_enriched_ranking_csv(
             )
 
 
+def _serialize_qm_acwi_rows(
+    ranking: QualityMomentumRanking,
+    acwi_meta: Mapping[str, AcwiConstituent],
+    limit: int = 10,
+) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for item in ranking.ranked[:limit]:
+        meta = acwi_meta.get(ticker_match_key(item.ticker))
+        rows.append(
+            {
+                "rank": item.rank,
+                "ticker": item.ticker,
+                "name": meta.name if meta else item.name,
+                "sector": (meta.sector if meta else item.sector) or "",
+                "location": meta.location if meta else "",
+                "exchange": meta.exchange if meta else "",
+                "index": meta.exchange if meta else item.index,
+                "currency": meta.quote_currency if meta else "USD",
+                "score": round(item.score, 2),
+                "return_12_1m_usd_pct": round(item.return_12_1m_pct, 2),
+                "volatility_12m_pct": round(item.volatility_12m_pct, 2),
+                "gross_margin_pct": round(item.gross_margin_pct, 2),
+                "gp_to_assets_pct": round(item.gp_to_assets_pct, 2),
+                "rank_3y_qm": item.rank_3y_qm,
+                "return_3y_usd_pct": (
+                    round(item.return_3y_pct, 2) if item.return_3y_pct is not None else None
+                ),
+                "return_3m_usd_pct": (
+                    round(item.return_3m_pct, 2) if item.return_3m_pct is not None else None
+                ),
+                "uk_accessible": meta.uk_accessible if meta else True,
+                "uk_access_note": meta.uk_access_note if meta else "",
+                "selected_for_buy": item.selected_for_buy,
+            }
+        )
+    return rows
+
+
+def _write_acwi_qm_ranking_csv(
+    ranking: QualityMomentumRanking,
+    acwi_meta: Mapping[str, AcwiConstituent],
+    path: Path,
+    limit: int = 25,
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = [
+        "month",
+        "rank",
+        "ticker",
+        "name",
+        "index",
+        "sector",
+        "location",
+        "exchange",
+        "currency",
+        "score",
+        "return_12_1m_usd_pct",
+        "volatility_12m_pct",
+        "gross_margin_pct",
+        "gp_to_assets_pct",
+        "rank_3y_qm",
+        "return_3y_usd_pct",
+        "return_3m_usd_pct",
+        "uk_accessible",
+        "uk_access_note",
+        "selected_for_buy",
+    ]
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer.writeheader()
+        for item in ranking.ranked[:limit]:
+            meta = acwi_meta.get(ticker_match_key(item.ticker))
+            writer.writerow(
+                {
+                    "month": item.month,
+                    "rank": str(item.rank),
+                    "ticker": item.ticker,
+                    "name": meta.name if meta else item.name,
+                    "index": meta.exchange if meta else item.index,
+                    "sector": (meta.sector if meta else item.sector) or "",
+                    "location": meta.location if meta else "",
+                    "exchange": meta.exchange if meta else "",
+                    "currency": meta.quote_currency if meta else "USD",
+                    "score": f"{item.score:.4f}",
+                    "return_12_1m_usd_pct": f"{item.return_12_1m_pct:.4f}",
+                    "volatility_12m_pct": f"{item.volatility_12m_pct:.4f}",
+                    "gross_margin_pct": f"{item.gross_margin_pct:.4f}",
+                    "gp_to_assets_pct": f"{item.gp_to_assets_pct:.4f}",
+                    "rank_3y_qm": str(item.rank_3y_qm) if item.rank_3y_qm is not None else "",
+                    "return_3y_usd_pct": (
+                        f"{item.return_3y_pct:.4f}" if item.return_3y_pct is not None else ""
+                    ),
+                    "return_3m_usd_pct": (
+                        f"{item.return_3m_pct:.4f}" if item.return_3m_pct is not None else ""
+                    ),
+                    "uk_accessible": "true" if (meta.uk_accessible if meta else True) else "false",
+                    "uk_access_note": meta.uk_access_note if meta else "",
+                    "selected_for_buy": "true" if item.selected_for_buy else "false",
+                }
+            )
+
+
 def _history_rows_from_result(std_res: BacktestResult) -> list[RankedSecurity]:
     rows: list[RankedSecurity] = []
     for r_res in std_res.rankings_by_window:
@@ -698,12 +808,49 @@ def _build_acwi_subsection(
     all_std = all_variants["Standard (Top 3)"]
     all_latest_r = all_std.rankings_by_window[-1]
 
+    all_meta_lookup = {
+        ticker_match_key(c.ticker): (c.name, c.sector, c.exchange or c.index)
+        for c in acwi_constituents
+        if c.ticker in usd_prices
+    }
+    uk_meta_lookup = {
+        ticker_match_key(c.ticker): (c.name, c.sector, c.exchange or c.index)
+        for c in acwi_constituents
+        if c.uk_accessible and c.ticker in usd_prices
+    }
+    latest_all_win = all_std.points[-1].window_month
+    latest_all_sig = all_std.points[-1].signal_month
+    fund_month, fundamentals = load_fundamentals_for_window(
+        [global_dir / "fundamentals_snapshots.csv", data_dir / "fundamentals_snapshots.csv"],
+        target_month=latest_all_win,
+    )
+    all_qm: QualityMomentumRanking | None = None
+    if fund_month is not None and fundamentals:
+        cand_all_qm = rank_quality_momentum(
+            usd_prices,
+            window_month=latest_all_win,
+            signal_month=latest_all_sig,
+            fundamentals=fundamentals,
+            fundamentals_month=fund_month,
+            active_tickers=set(all_meta),
+            meta_by_ticker=all_meta_lookup,
+            index="MSCI ACWI",
+            top_n=3,
+        )
+        if cand_all_qm.ranked:
+            all_qm = cand_all_qm
+
     perf_all_rows = write_variants_performance_csv(
         all_variants, global_dir / "performance_acwi.csv"
     )
-    _write_acwi_enriched_ranking_csv(
-        all_latest_r, acwi_by_ticker, global_dir / "rankings" / "latest_acwi_all.csv", limit=25
-    )
+    if all_qm is not None:
+        _write_acwi_qm_ranking_csv(
+            all_qm, acwi_by_ticker, global_dir / "rankings" / "latest_acwi_all.csv", limit=25
+        )
+    else:
+        _write_acwi_enriched_ranking_csv(
+            all_latest_r, acwi_by_ticker, global_dir / "rankings" / "latest_acwi_all.csv", limit=25
+        )
     write_ranking_history_csv(
         _history_rows_from_result(all_std), global_dir / "rankings" / "history_acwi_all.csv"
     )
@@ -758,16 +905,43 @@ def _build_acwi_subsection(
     uk_std_r6 = uk_variants["Standard (Top 3 + Rule 6)"]
     uk_latest_r = uk_std.rankings_by_window[-1]
 
+    latest_uk_win = uk_std.points[-1].window_month
+    latest_uk_sig = uk_std.points[-1].signal_month
+    uk_qm: QualityMomentumRanking | None = None
+    if fund_month is not None and fundamentals:
+        cand_uk_qm = rank_quality_momentum(
+            uk_prices,
+            window_month=latest_uk_win,
+            signal_month=latest_uk_sig,
+            fundamentals=fundamentals,
+            fundamentals_month=fund_month,
+            active_tickers=set(uk_acc_meta),
+            meta_by_ticker=uk_meta_lookup,
+            index="MSCI ACWI (UK ISA)",
+            top_n=3,
+        )
+        if cand_uk_qm.ranked:
+            uk_qm = cand_uk_qm
+
     perf_uk_rows = write_variants_performance_csv(
         uk_variants, global_dir / "performance_acwi_uk_accessible.csv"
     )
-    _write_acwi_enriched_ranking_csv(
-        uk_latest_r,
-        acwi_by_ticker,
-        global_dir / "rankings" / "latest_acwi_uk_accessible.csv",
-        limit=10,
-    )
-    write_ranking_csv(uk_latest_r, global_dir / "rankings" / "latest_global.csv", limit=10)
+    if uk_qm is not None:
+        _write_acwi_qm_ranking_csv(
+            uk_qm,
+            acwi_by_ticker,
+            global_dir / "rankings" / "latest_acwi_uk_accessible.csv",
+            limit=25,
+        )
+        write_qm_ranking_csv(uk_qm, global_dir / "rankings" / "latest_global.csv", limit=25)
+    else:
+        _write_acwi_enriched_ranking_csv(
+            uk_latest_r,
+            acwi_by_ticker,
+            global_dir / "rankings" / "latest_acwi_uk_accessible.csv",
+            limit=10,
+        )
+        write_ranking_csv(uk_latest_r, global_dir / "rankings" / "latest_global.csv", limit=10)
     write_ranking_history_csv(
         _history_rows_from_result(uk_std),
         global_dir / "rankings" / "history_acwi_uk_accessible.csv",
@@ -801,8 +975,24 @@ def _build_acwi_subsection(
         ),
     )
 
-    all_top15 = _serialize_ranking_rows(all_latest_r, acwi_by_ticker, limit=15)
-    uk_top10 = _serialize_ranking_rows(uk_latest_r, acwi_by_ticker, limit=10)
+    if all_qm is not None:
+        all_top15 = _serialize_qm_acwi_rows(all_qm, acwi_by_ticker, limit=15)
+        all_rule = QUALITY_MOMENTUM_RULE
+        all_elig_cnt = all_qm.eligible_1y_count
+    else:
+        all_top15 = _serialize_ranking_rows(all_latest_r, acwi_by_ticker, limit=15)
+        all_rule = LEGACY_MOMENTUM_RULE
+        all_elig_cnt = all_std.points[-1].eligible_count
+
+    if uk_qm is not None:
+        uk_top10 = _serialize_qm_acwi_rows(uk_qm, acwi_by_ticker, limit=10)
+        uk_rule = QUALITY_MOMENTUM_RULE
+        uk_elig_cnt = uk_qm.eligible_1y_count
+    else:
+        uk_top10 = _serialize_ranking_rows(uk_latest_r, acwi_by_ticker, limit=10)
+        uk_rule = LEGACY_MOMENTUM_RULE
+        uk_elig_cnt = uk_std.points[-1].eligible_count
+
     flagged_in_top15 = [row for row in all_top15 if not row["uk_accessible"]]
 
     acwi_all_alloc = build_variants_allocation_payload(all_variants)
@@ -853,11 +1043,16 @@ def _build_acwi_subsection(
         "acwi_all": {
             "latest_window": all_std.points[-1].window_month,
             "latest_signal_month": all_std.points[-1].signal_month,
+            "ranking_rule": all_rule,
+            "fundamentals_month": fund_month if all_qm is not None else None,
+            "retention_pct": all_qm.retention_pct if all_qm is not None else None,
+            "retention_cutoff_1y": all_qm.retention_cutoff_1y if all_qm is not None else None,
+            "retention_cutoff_3y": all_qm.retention_cutoff_3y if all_qm is not None else None,
             "start_window": all_std.points[0].window_month,
             "windows_count": len(all_std.points),
             "universe_size": len(usd_prices),
             "mapped_constituents": len(acwi_constituents),
-            "latest_eligible_count": all_std.points[-1].eligible_count,
+            "latest_eligible_count": all_elig_cnt,
             "uk_accessible_count": len(uk_acc_intervals),
             "non_uk_accessible_count": len(all_intervals) - len(uk_acc_intervals),
             "top3": all_top15[:3],
@@ -889,10 +1084,15 @@ def _build_acwi_subsection(
         "acwi_uk_accessible": {
             "latest_window": uk_std.points[-1].window_month,
             "latest_signal_month": uk_std.points[-1].signal_month,
+            "ranking_rule": uk_rule,
+            "fundamentals_month": fund_month if uk_qm is not None else None,
+            "retention_pct": uk_qm.retention_pct if uk_qm is not None else None,
+            "retention_cutoff_1y": uk_qm.retention_cutoff_1y if uk_qm is not None else None,
+            "retention_cutoff_3y": uk_qm.retention_cutoff_3y if uk_qm is not None else None,
             "start_window": uk_std.points[0].window_month,
             "windows_count": len(uk_std.points),
             "universe_size": len(uk_prices),
-            "latest_eligible_count": uk_std.points[-1].eligible_count,
+            "latest_eligible_count": uk_elig_cnt,
             "top3": uk_top10[:3],
             "top10": uk_top10,
             "flagged_skipped": flagged_in_top15,
@@ -922,6 +1122,7 @@ def _build_acwi_subsection(
         },
         "_variants_uk": uk_variants,
         "_top10_uk": uk_top10,
+        "_qm_uk": uk_qm,
         "_alloc_all": acwi_all_alloc,
         "_alloc_uk": acwi_uk_alloc,
         "_funding_all": acwi_all_funding,
@@ -989,7 +1190,35 @@ def build_global_reports(
     ftse_std_r6 = ftse_variants["Standard (Top 3 + Rule 6)"]
     ftse_latest_r = ftse_std.rankings_by_window[-1]
 
-    write_ranking_csv(ftse_latest_r, global_dir / "rankings" / "latest_ftse100.csv", limit=10)
+    ftse_latest_win = ftse_std.points[-1].window_month
+    ftse_latest_sig = ftse_std.points[-1].signal_month
+    ftse_meta_lookup = {
+        ticker_match_key(c.ticker): (c.name, c.sector, "FTSE 100") for c in ftse_constituents
+    }
+    ftse_fund_m, ftse_fund = load_fundamentals_for_window(
+        [global_dir / "fundamentals_snapshots.csv"],
+        target_month=ftse_latest_win,
+    )
+    ftse_qm: QualityMomentumRanking | None = None
+    if ftse_fund_m is not None and ftse_fund:
+        cand_ftse_qm = rank_quality_momentum(
+            ftse_prices,
+            window_month=ftse_latest_win,
+            signal_month=ftse_latest_sig,
+            fundamentals=ftse_fund,
+            fundamentals_month=ftse_fund_m,
+            active_tickers=ftse_tickers,
+            meta_by_ticker=ftse_meta_lookup,
+            index="FTSE 100",
+            top_n=3,
+        )
+        if cand_ftse_qm.ranked:
+            ftse_qm = cand_ftse_qm
+
+    if ftse_qm is not None:
+        write_qm_ranking_csv(ftse_qm, global_dir / "rankings" / "latest_ftse100.csv", limit=25)
+    else:
+        write_ranking_csv(ftse_latest_r, global_dir / "rankings" / "latest_ftse100.csv", limit=10)
     write_ranking_history_csv(
         _history_rows_from_result(ftse_std),
         global_dir / "rankings" / "history_ftse100.csv",
@@ -1048,26 +1277,56 @@ def build_global_reports(
         contribution=contribution,
     )
 
-    ftse_top10_payload = [
-        {
-            "rank": r.rank,
-            "ticker": r.ticker,
-            "name": r.name,
-            "sector": r.sector,
-            "return_3y_pct": round(r.return_3y_pct, 2),
-            "return_3m_pct": round(r.return_3m_pct, 2),
-        }
-        for r in ftse_latest_r.ranked[:10]
-    ]
+    if ftse_qm is not None:
+        ftse_top10_payload = [
+            {
+                "rank": r.rank,
+                "ticker": r.ticker,
+                "name": r.name,
+                "sector": r.sector,
+                "score": round(r.score, 2),
+                "return_12_1m_pct": round(r.return_12_1m_pct, 2),
+                "volatility_12m_pct": round(r.volatility_12m_pct, 2),
+                "gross_margin_pct": round(r.gross_margin_pct, 2),
+                "gp_to_assets_pct": round(r.gp_to_assets_pct, 2),
+                "rank_3y_qm": r.rank_3y_qm,
+                "return_3y_pct": round(r.return_3y_pct, 2) if r.return_3y_pct is not None else None,
+                "return_3m_pct": round(r.return_3m_pct, 2) if r.return_3m_pct is not None else None,
+            }
+            for r in ftse_qm.top10
+        ]
+        ftse_rule = QUALITY_MOMENTUM_RULE
+        ftse_elig_cnt = ftse_qm.eligible_1y_count
+        ftse_top3_list = [r.ticker for r in ftse_qm.top_picks]
+    else:
+        ftse_top10_payload = [
+            {
+                "rank": r.rank,
+                "ticker": r.ticker,
+                "name": r.name,
+                "sector": r.sector,
+                "return_3y_pct": round(r.return_3y_pct, 2),
+                "return_3m_pct": round(r.return_3m_pct, 2),
+            }
+            for r in ftse_latest_r.ranked[:10]
+        ]
+        ftse_rule = LEGACY_MOMENTUM_RULE
+        ftse_elig_cnt = ftse_std.points[-1].eligible_count
+        ftse_top3_list = [r.ticker for r in ftse_latest_r.top_picks]
 
     summary_payload: dict[str, Any] = {
         "ftse100": {
             "latest_window": ftse_std.points[-1].window_month,
             "latest_signal_month": ftse_std.points[-1].signal_month,
+            "ranking_rule": ftse_rule,
+            "fundamentals_month": ftse_fund_m if ftse_qm is not None else None,
+            "retention_pct": ftse_qm.retention_pct if ftse_qm is not None else None,
+            "retention_cutoff_1y": ftse_qm.retention_cutoff_1y if ftse_qm is not None else None,
+            "retention_cutoff_3y": ftse_qm.retention_cutoff_3y if ftse_qm is not None else None,
             "start_window": ftse_std.points[0].window_month,
             "windows_count": len(ftse_std.points),
             "universe_size": len(ftse_prices),
-            "latest_eligible_count": ftse_std.points[-1].eligible_count,
+            "latest_eligible_count": ftse_elig_cnt,
             "top5": ftse_top10_payload[:5],
             "top10": ftse_top10_payload,
             "variants": _serialize_variants_summary(ftse_variants, currency_key="ending_value_gbp"),
@@ -1098,6 +1357,31 @@ def build_global_reports(
     if acwi_bundle is not None:
         summary_payload["acwi_all"] = acwi_bundle["acwi_all"]
         summary_payload["acwi_uk_accessible"] = acwi_bundle["acwi_uk_accessible"]
+        uk_qm_ranking: QualityMomentumRanking | None = acwi_bundle.get("_qm_uk")
+        tracker_path = root_dir / "data" / "live" / "tracker.json"
+        if uk_qm_ranking is not None and tracker_path.exists():
+            from monthly_momentum.tracker import load_tracker
+
+            tracker = load_tracker(tracker_path)
+            uk_by_tk = uk_qm_ranking.by_ticker
+            retention_rows: list[dict[str, Any]] = []
+            for tk in tracker.tickers:
+                key = ticker_match_key(tk)
+                qm_row = uk_by_tk.get(key)
+                rk3 = uk_qm_ranking.rank_3y_by_ticker.get(key)
+                retained = uk_qm_ranking.is_retained(tk)
+                retention_rows.append(
+                    {
+                        "ticker": tk,
+                        "name": tracker.names.get(tk) or (qm_row.name if qm_row else tk),
+                        "rank_1y_qm": qm_row.rank if qm_row else None,
+                        "rank_3y_qm": rk3,
+                        "cutoff_1y": uk_qm_ranking.retention_cutoff_1y,
+                        "cutoff_3y": uk_qm_ranking.retention_cutoff_3y,
+                        "status": "Keep" if retained else "Flagged for 6m exit",
+                    }
+                )
+            summary_payload["acwi_uk_accessible"]["live_retention_check"] = retention_rows
         global_variants: dict[str, BacktestResult] = acwi_bundle["_variants_uk"]
         global_std = global_variants["Standard (Top 3)"]
         global_top10_payload: list[dict[str, Any]] = acwi_bundle["_top10_uk"]
@@ -1239,7 +1523,7 @@ def build_global_reports(
 
     return GlobalReportSummary(
         ftse_latest_window=ftse_std.points[-1].window_month,
-        ftse_top3=[r.ticker for r in ftse_latest_r.top_picks],
+        ftse_top3=ftse_top3_list,
         ftse_result=ftse_std,
         global_latest_window=global_std.points[-1].window_month,
         global_top3=global_top10_payload[:3],

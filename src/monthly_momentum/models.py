@@ -107,6 +107,12 @@ class RankedSecurity:
     selected_for_buy: bool
     in_top10: bool
     sector: str = ""
+    score: float | None = None
+    return_12_1m_pct: float | None = None
+    volatility_12m_pct: float | None = None
+    gross_margin_pct: float | None = None
+    gp_to_assets_pct: float | None = None
+    rank_3y_qm: int | None = None
 
 
 @dataclass(slots=True)

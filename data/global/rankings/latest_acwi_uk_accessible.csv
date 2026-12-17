@@ -1,11 +1,26 @@
-month,rank,ticker,name,index,sector,location,exchange,currency,return_3y_pct,return_3m_pct,uk_accessible,uk_access_note,selected_for_buy
-2026-12,1,APP,APPLOVIN CLASS A,NASDAQ,Communication,United States,NASDAQ,USD,990.9819,31.0325,true,UK ISA (US),true
-2026-12,2,ECHO,ECHOSTAR CLASS A,NASDAQ,Communication,United States,NASDAQ,USD,777.8415,6.3281,true,UK ISA (US),true
-2026-12,3,INSM,INSMED,NASDAQ,Health Care,United States,NASDAQ,USD,581.6547,40.0016,true,UK ISA (US),true
-2026-12,4,BBD-B.TO,BOMBARDIER CLASS B,Toronto Stock Exchange,Industrials,Canada,Toronto Stock Exchange,CAD,567.5605,6.7007,true,UK ISA (Canada),false
-2026-12,5,ATZ.TO,ARITZIA SUBORDINATE VOTING,Toronto Stock Exchange,Consumer Discretionary,Canada,Toronto Stock Exchange,CAD,492.3045,20.7232,true,UK ISA (Canada),false
-2026-12,6,SN,SHARKNINJA,NYSE,Consumer Discretionary,United States,NYSE,USD,401.4894,22.4479,true,UK ISA (US),false
-2026-12,7,ROIV,ROIVANT SCIENCES LTD,NASDAQ,Health Care,United States,NASDAQ,USD,366.2134,28.6663,true,UK ISA (US),false
-2026-12,8,UCB.BR,UCB SA,Nyse Euronext - Euronext Brussels,Health Care,Belgium,Nyse Euronext - Euronext Brussels,EUR,346.6616,29.7549,true,UK ISA (Europe),false
-2026-12,9,KOG.OL,KONGSBERG GRUPPEN,Oslo Bors Asa,Industrials,Norway,Oslo Bors Asa,NOK,343.7534,9.3429,true,UK ISA (Europe),false
-2026-12,10,TPR,TAPESTRY,NYSE,Consumer Discretionary,United States,NYSE,USD,339.2073,5.5596,true,UK ISA (US),false
+month,rank,ticker,name,index,sector,location,exchange,currency,score,return_12_1m_usd_pct,volatility_12m_pct,gross_margin_pct,gp_to_assets_pct,rank_3y_qm,return_3y_usd_pct,return_3m_usd_pct,uk_accessible,uk_access_note,selected_for_buy
+2026-12,1,SNDK,SANDISK,NASDAQ,Information Technology,United States,NASDAQ,USD,96.5861,415.4472,50.2983,79.9520,102.9147,,,-51.7993,true,UK ISA (US),true
+2026-12,2,MU,MICRON TECHNOLOGY,NASDAQ,Information Technology,United States,NASDAQ,USD,94.7479,274.5538,33.3488,80.7160,54.8803,4,815.8218,-27.9818,true,UK ISA (US),true
+2026-12,3,ORNBV.HE,ORION CLASS B,Nasdaq Omx Helsinki Ltd.,Health Care,Finland,Nasdaq Omx Helsinki Ltd.,EUR,93.5662,60.5342,7.0099,67.4430,73.0471,8,196.0558,17.9043,true,UK ISA (Europe),true
+2026-12,4,VAR.OL,VAR ENERGI,Oslo Bors Asa,Energy,Norway,Oslo Bors Asa,NOK,92.1744,124.0353,16.6440,88.5580,41.0464,103,105.6699,-15.4430,true,UK ISA (Europe),false
+2026-12,5,DEMANT.CO,DEMANT,Omx Nordic Exchange Copenhagen A/S,Health Care,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,90.7826,60.2900,9.1878,76.2540,48.0678,336,16.8585,11.6271,true,UK ISA (Europe),false
+2026-12,6,EBAY,EBAY,NASDAQ,Consumer Discretionary,United States,NASDAQ,USD,90.7300,48.2753,7.0584,72.1720,50.7950,12,178.6112,5.6296,true,UK ISA (US),false
+2026-12,7,SN,SHARKNINJA,NYSE,Consumer Discretionary,United States,NYSE,USD,89.0756,113.1803,10.2156,50.5590,68.5795,15,401.4894,22.4479,true,UK ISA (US),false
+2026-12,8,NTRA,NATERA,NASDAQ,Health Care,United States,NASDAQ,USD,88.5767,73.4852,13.7595,65.1430,79.0098,6,471.9214,-0.6119,true,UK ISA (US),false
+2026-12,9,MRK,MERCK & CO,NYSE,Health Care,United States,NYSE,USD,88.3929,46.8191,6.6440,75.1980,37.0194,176,52.0082,-3.7899,true,UK ISA (US),false
+2026-12,10,MO,ALTRIA GROUP,NYSE,Consumer Staples,United States,NYSE,USD,88.2353,41.1748,6.5566,72.4340,42.6821,19,127.0607,11.6092,true,UK ISA (US),false
+2026-12,11,GILD,GILEAD SCIENCES,NASDAQ,Health Care,United States,NASDAQ,USD,87.6838,38.9846,7.3055,79.9470,41.9735,13,151.1938,19.6255,true,UK ISA (US),false
+2026-12,12,ABNB,AIRBNB CLASS A,NASDAQ,Consumer Discretionary,United States,NASDAQ,USD,87.0536,40.5163,9.3644,83.1190,52.1479,182,40.9767,-2.7890,true,UK ISA (US),false
+2026-12,13,ILMN,ILLUMINA,NASDAQ,Health Care,United States,NASDAQ,USD,86.9748,79.5283,13.5123,67.6800,46.2372,146,114.7659,-0.2996,true,UK ISA (US),false
+2026-12,14,FAST,FASTENAL,NASDAQ,Industrials,United States,NASDAQ,USD,86.7647,31.2642,3.7215,44.6070,80.1520,79,89.2446,7.1994,true,UK ISA (US),false
+2026-12,15,SOBI.ST,SWEDISH ORPHAN BIOVITRUM,Nasdaq Omx Nordic,Health Care,Sweden,Nasdaq Omx Nordic,SEK,86.2920,39.1599,7.2316,78.2460,37.0970,46,103.0090,4.5628,true,UK ISA (Europe),false
+2026-12,16,SU.TO,SUNCOR ENERGY,Toronto Stock Exchange,Energy,Canada,Toronto Stock Exchange,CAD,85.7143,82.4105,12.8101,60.5530,42.3587,62,123.2160,-0.8957,true,UK ISA (Canada),false
+2026-12,17,OKTA,OKTA CLASS A,NASDAQ,Information Technology,United States,NASDAQ,USD,85.5305,159.2307,19.8905,78.8630,25.7055,86,222.4459,24.9422,true,UK ISA (US),false
+2026-12,18,AKRBP.OL,AKER BP,Oslo Bors Asa,Energy,Norway,Oslo Bors Asa,NOK,85.4779,86.2844,13.7877,90.9150,26.7324,306,46.9816,-15.8409,true,UK ISA (Europe),false
+2026-12,19,V,VISA CLASS A,NYSE,Financials,United States,NYSE,USD,85.3466,24.4090,6.4341,97.6780,47.5170,23,70.8425,13.0163,true,UK ISA (US),false
+2026-12,20,LLY,ELI LILLY,NYSE,Health Care,United States,NYSE,USD,85.2153,32.4434,9.2737,83.6340,64.2910,21,140.6679,20.5398,true,UK ISA (US),false
+2026-12,21,ABBV,ABBVIE,NYSE,Health Care,United States,NYSE,USD,85.1628,33.3841,5.9953,73.7240,36.3302,28,125.8853,13.5247,true,UK ISA (US),false
+2026-12,22,WCP.TO,WHITECAP RESOURCES INC,Toronto Stock Exchange,Energy,Canada,Toronto Stock Exchange,CAD,85.1366,75.4709,9.5000,70.1330,28.4560,94,105.7531,-9.5965,true,UK ISA (Canada),false
+2026-12,23,VRSN,VERISIGN,NASDAQ,Information Technology,United States,NASDAQ,USD,85.1103,23.0528,7.4072,88.5670,115.6799,78,55.5108,12.1340,true,UK ISA (US),false
+2026-12,24,BIIB,BIOGEN,NASDAQ,Health Care,United States,NASDAQ,USD,84.8214,39.2828,5.3666,75.7650,26.5011,532,11.4533,20.4200,true,UK ISA (US),false
+2026-12,25,JNJ,JOHNSON & JOHNSON,NYSE,Health Care,United States,NYSE,USD,84.7952,34.1554,5.3597,67.7750,33.7955,47,90.2165,1.9221,true,UK ISA (US),false

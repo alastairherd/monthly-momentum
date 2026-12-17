@@ -1,11 +1,26 @@
-month,rank,ticker,name,index,return_3y_pct,return_3m_pct,return_type,source,selected_for_buy
-2026-12,1,IAG.L,International Airlines Group,FTSE 100,190.8244,1.5518,total_return,backtest,true
-2026-12,2,BAB.L,Babcock International,FTSE 100,177.4213,3.6441,total_return,backtest,true
-2026-12,3,BBY.L,Balfour Beatty,FTSE 100,175.7168,1.3002,total_return,backtest,true
-2026-12,4,IHG.L,IHG Hotels & Resorts,FTSE 100,120.0039,7.7774,total_return,backtest,false
-2026-12,5,NXT.L,Next plc,FTSE 100,100.1766,1.8299,total_return,backtest,false
-2026-12,6,HSX.L,Hiscox,FTSE 100,93.3544,6.5689,total_return,backtest,false
-2026-12,7,IMB.L,Imperial Brands,FTSE 100,93.1014,40.8389,total_return,backtest,false
-2026-12,8,TSCO.L,Tesco,FTSE 100,87.3909,16.9910,total_return,backtest,false
-2026-12,9,BATS.L,British American Tobacco,FTSE 100,83.9658,11.6735,total_return,backtest,false
-2026-12,10,AV.L,Aviva,FTSE 100,79.2277,2.2453,total_return,backtest,false
+month,rank,ticker,name,index,sector,score,return_12_1m_pct,volatility_12m_pct,gross_margin_pct,gp_to_assets_pct,rank_3y_qm,return_3y_pct,return_3m_pct,return_type,source,selected_for_buy
+2026-12,1,IHG.L,IHG Hotels & Resorts,FTSE 100,Travel and Leisure,84.5109,25.2704,5.6778,60.9680,60.7858,2,120.0039,7.7774,total_return,quality_momentum_1y,true
+2026-12,2,DPLM.L,Diploma,FTSE 100,Industrial Support Services,83.6957,31.6701,5.8473,49.5570,50.4034,7,104.1127,-6.7531,total_return,quality_momentum_1y,true
+2026-12,3,PSON.L,Pearson plc,FTSE 100,Media,81.2500,30.3445,4.8758,52.0360,29.2815,24,37.3632,4.2967,total_return,quality_momentum_1y,true
+2026-12,4,UU.L,United Utilities,FTSE 100,"Gas, Water and Multi-utilities",77.7174,24.0616,6.1297,98.7760,15.0891,12,45.1080,10.4822,total_return,quality_momentum_1y,false
+2026-12,5,BNZL.L,Bunzl,FTSE 100,General Industrials,74.1848,32.3768,5.5609,28.7360,40.2907,79,-2.0513,5.2292,total_return,quality_momentum_1y,false
+2026-12,6,CRDA.L,Croda International,FTSE 100,Chemicals,73.6413,33.9188,5.9883,43.6920,22.0844,82,-13.4709,12.0555,total_return,quality_momentum_1y,false
+2026-12,7,IMI.L,IMI,FTSE 100,Electronic and Electrical Equipment,73.0978,18.2566,6.5765,48.3350,46.2280,8,82.8076,-8.2262,total_return,quality_momentum_1y,false
+2026-12,8,ITH.L,Ithaca Energy,FTSE 100,Non-Renewable Energy,72.5543,74.7585,12.5186,42.4270,16.9255,57,60.3201,-12.3457,total_return,quality_momentum_1y,false
+2026-12,9,SPX.L,Spirax Group,FTSE 100,Industrial Engineering,72.5543,11.5097,6.0648,75.3340,49.3856,60,-16.4103,8.6498,total_return,quality_momentum_1y,false
+2026-12,10,AAL.L,Anglo American plc,FTSE 100,Industrial Metals and Mining,71.7391,29.9295,9.7206,66.9540,23.3382,25,60.9537,-20.8245,total_return,quality_momentum_1y,false
+2026-12,11,ITRK.L,Intertek,FTSE 100,Industrial Support Services,71.4674,28.2135,11.5569,56.2690,52.8087,21,48.2983,1.0265,total_return,quality_momentum_1y,false
+2026-12,12,CPG.L,Compass Group,FTSE 100,Consumer Services,70.6522,9.0762,6.9448,73.4400,139.7829,5,47.7198,16.0196,total_return,quality_momentum_1y,false
+2026-12,13,SGE.L,Sage Group,FTSE 100,Software and Computer Services,68.7500,8.3076,10.8224,92.4540,69.2971,35,1.6941,5.2198,total_return,quality_momentum_1y,false
+2026-12,14,MKS.L,Marks & Spencer,FTSE 100,"Personal Care, Drug and Grocery Stores",67.9348,18.5026,7.1843,35.3500,64.6558,14,71.3848,9.1439,total_return,quality_momentum_1y,false
+2026-12,15,CCC.L,Computacenter,FTSE 100,Software and Computer Services,67.6630,66.2896,12.5739,10.7700,31.9348,47,61.6687,-23.0688,total_return,quality_momentum_1y,false
+2026-12,16,NXT.L,Next plc,FTSE 100,Retailers,67.1196,8.7945,4.4396,44.1330,64.6817,4,100.1766,1.8299,total_return,quality_momentum_1y,false
+2026-12,17,SHEL.L,Shell plc,FTSE 100,Non-Renewable Energy,66.3043,45.0547,8.8605,26.9260,23.3593,53,44.3695,10.3752,total_return,quality_momentum_1y,false
+2026-12,18,JD.L,JD Sports,FTSE 100,Retailers,65.7609,19.0182,10.1785,46.9060,60.4637,71,-46.1254,-2.4452,total_return,quality_momentum_1y,false
+2026-12,19,BT-A.L,BT Group,FTSE 100,Telecommunications Service Providers,64.9457,25.6681,8.3169,47.2780,18.6429,28,64.5206,-1.6561,total_return,quality_momentum_1y,false
+2026-12,20,ADM.L,Admiral Group,FTSE 100,Non-life Insurance,64.6739,22.1859,6.9911,40.2590,22.3955,32,46.3232,-1.9384,total_return,quality_momentum_1y,false
+2026-12,21,CCH.L,Coca-Cola HBC,FTSE 100,Beverages,63.8587,24.2166,9.5041,37.4030,39.3834,17,94.8898,-6.4333,total_return,quality_momentum_1y,false
+2026-12,22,DCC.L,DCC Energy,FTSE 100,Industrial Support Services,63.3152,29.0862,7.6690,14.2530,28.7270,66,21.1465,1.4914,total_return,quality_momentum_1y,false
+2026-12,23,HSX.L,Hiscox,FTSE 100,Non-life Insurance,62.7717,40.2571,3.9332,24.1800,8.1646,29,93.3544,6.5689,total_return,quality_momentum_1y,false
+2026-12,24,BP.L,BP,FTSE 100,Non-Renewable Energy,62.7717,38.1837,11.9270,29.5610,24.9560,72,17.5776,9.3100,total_return,quality_momentum_1y,false
+2026-12,25,SGRO.L,Segro,FTSE 100,Real Estate Investment Trusts,62.2283,27.7054,10.2312,79.1950,3.2451,67,13.4054,-4.2863,total_return,quality_momentum_1y,false

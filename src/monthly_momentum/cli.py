@@ -44,6 +44,7 @@ from monthly_momentum.models import (
 from monthly_momentum.normalize import add_months, normalize_month, normalize_ticker
 from monthly_momentum.parsers import ColumnOverrides, load_screener_csv
 from monthly_momentum.planner import build_monthly_plan
+from monthly_momentum.quality_momentum import read_pre_ranked_qm_csv
 from monthly_momentum.ranking import rank_securities, read_ranking_csv, write_ranking_csv
 from monthly_momentum.refresh import run_public_refresh
 from monthly_momentum.report import rebuild_public_reports
@@ -82,6 +83,50 @@ def _resolve_top_n(variant: StrategyVariant, top_n: int | None) -> int:
 
 
 def _print_ranking_table(result: RankingResult, limit: int = 10) -> None:
+    if result.ranked and result.ranked[0].score is not None:
+        table = Table(
+            title=(
+                f"{result.index} Quality + 1Y Smooth Momentum ({result.month}) · "
+                f"source={result.source}"
+            )
+        )
+        table.add_column("Rank", justify="right", style="cyan")
+        table.add_column("Ticker", style="bold")
+        table.add_column("Company")
+        table.add_column("Score", justify="right")
+        table.add_column("12-1m Ret", justify="right")
+        table.add_column("12m Vol", justify="right")
+        table.add_column("Gross Margin", justify="right")
+        table.add_column("GP/Assets", justify="right")
+        table.add_column("3Y Q+M Rank", justify="right")
+        table.add_column("Buy?", justify="center")
+
+        for item in result.ranked[:limit]:
+            buy_badge = "[green]YES[/green]" if item.selected_for_buy else "—"
+            score_s = f"{item.score:.1f}" if item.score is not None else "—"
+            r1y_s = f"{item.return_12_1m_pct:+.1f}%" if item.return_12_1m_pct is not None else "—"
+            vol_s = (
+                f"{item.volatility_12m_pct:.1f}%" if item.volatility_12m_pct is not None else "—"
+            )
+            gm_s = f"{item.gross_margin_pct:.1f}%" if item.gross_margin_pct is not None else "—"
+            gpa_s = f"{item.gp_to_assets_pct:.1f}%" if item.gp_to_assets_pct is not None else "—"
+            rk3_s = f"#{item.rank_3y_qm}" if item.rank_3y_qm is not None else "—"
+            table.add_row(
+                f"#{item.rank}",
+                item.ticker,
+                item.name,
+                score_s,
+                r1y_s,
+                vol_s,
+                gm_s,
+                gpa_s,
+                rk3_s,
+                buy_badge,
+            )
+        console.print(table)
+        console.print(f"Eligible: [bold]{len(result.ranked)}[/bold]")
+        return
+
     table = Table(
         title=(
             f"{result.index} Momentum Ranking ({result.month}) · "
@@ -352,12 +397,17 @@ def report(
     fee_pct: Annotated[
         float, typer.Option("--fee-pct", help="Transaction fee % (Rule 8 default 0.15%).")
     ] = 0.15,
+    updated_on: Annotated[
+        str | None, typer.Option("--updated-on", help="Override picks updated date (YYYY-MM-DD).")
+    ] = None,
 ) -> None:
     """Rebuild committed rankings, model holdings, performance chart, and README offline."""
+    updated_dt = date.fromisoformat(updated_on) if updated_on else None
     summary = rebuild_public_reports(
         root_dir=root,
         contribution=contribution,
         fee_pct=fee_pct,
+        picks_updated_on=updated_dt,
     )
     console.print(
         f"[green]Rebuilt public reports offline[/green] for window "
@@ -589,8 +639,12 @@ def run(
             resolved_input = Path("data/rankings/latest.csv")
         if resolved_input is None:
             raise typer.BadParameter("Provide --input <csv>, --use-public, or --live.")
-        metrics = load_screener_csv(resolved_input, source=source, default_index=index)
-        ranking = rank_securities(metrics, month=eff_month, top_n=eff_top_n, index=index)
+        pre_ranked = read_pre_ranked_qm_csv(resolved_input, top_n=eff_top_n, month=eff_month)
+        if pre_ranked is not None:
+            ranking = pre_ranked
+        else:
+            metrics = load_screener_csv(resolved_input, source=source, default_index=index)
+            ranking = rank_securities(metrics, month=eff_month, top_n=eff_top_n, index=index)
 
     if ranking_output is not None:
         write_ranking_csv(ranking, ranking_output, limit=max(10, eff_top_n))

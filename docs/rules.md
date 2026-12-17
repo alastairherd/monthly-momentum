@@ -1,62 +1,45 @@
-# Monthly Index Momentum Rules
+# Monthly Index Momentum Rules (Quality + 1-Year Smooth Momentum)
 
-Complete reference for the evidence-supported strategy rules, rejected alternatives, live execution data, and backtest simplifications.
+Complete reference for the current evidence-supported strategy rules, 6-month retention filter, superseded legacy rules, and live execution data.
 
 ## The Rules
 
-1. **What you can buy:** Shares in a major index on the day you buy.
-   - The **S&P 500** is the most thoroughly tested universe.
-   - A wider pool (**US, UK, Canada, Europe**) did better in the tests, but on weaker data.
-2. **When:** On the **first trading day of each month**, invest that month's money.
-3. **How to rank:** Take each share's **total return, including dividends, over the past 3 years**. Leave out any share that is **below its price of 3 months ago**.
-4. **What to buy:** Split the month's money equally across the **top 3**.
-   - **Aggressive version (Top 1):** Highest returns, but falls of up to **−76%**.
-   - **Cautious version (Top 10):** Broader spread across the top 10.
-   - Buy even if you already own the share.
-5. **Never sell because a share has fallen.** Every stop-loss tested made things worse.
-6. **Optional, staged exit for faded winners:**
-   - Once a holding has been out of the **top-10 list for 6 years**, sell a third (**1/3**).
-   - At **7 years**, sell half (**1/2**) of what's left.
-   - At **8 years**, sell the rest.
-   - If it gets back into the top 10, stop selling.
-   - Sale money goes into that month's buys.
-7. **Takeovers:** Cash from a takeover also goes into the next month's buys.
-8. **Setup:**
-   - Use a **commission-free broker with fractional shares**, inside a **Stocks and Shares ISA**.
-   - Expect about **0.15% currency fee** on US shares, and **0.5% stamp duty** on UK shares.
-   - Keep most of your money in a tracker and run this on a **minority slice**.
-   - Decide in advance that you'll hold through a **60–75% fall**, and compare it against the tracker after **5 years**.
-
-## Rejected After Testing
-
-The following rules and exits were tested and rejected:
-
-- Way II's **8%/10% stop-losses**, even with the 5-day pause.
-- Selling after a **50% fall**, in full or half.
-- Selling laggards after **4 years or less**.
-- Staged selling that starts at **4 years**.
+1. **What you can buy:** Active shares in a major index on the day you buy.
+   - **All World — UK-accessible (`MSCI ACWI` UK ISA exchanges):** Broadest practical pool for UK Stocks & Shares ISAs (`US`, `UK`, `Canada`, `Western Europe / Nordics`).
+   - **US S&P 500:** Most thoroughly verified universe (tested over 60 years of Wharton CRSP + Compustat data back to 1966, including delistings).
+   - **UK FTSE 100 / Full MSCI ACWI:** Also scored monthly using the same Quality + Momentum formula.
+2. **When:** On the **first trading day of each month**, invest that month's deposit (plus any cash raised from 6-month exits, trims, or takeovers).
+3. **How to score and rank (Entry):** Filter to active index members with at least 12 complete monthly return bars and valid accounting fundamentals (`gross_margin` and `gp_to_assets`). Percentile-rank `[0–100]` every eligible stock across three metrics (using prices through the end of the previous month and the latest fundamentals snapshot) and compute the weighted composite score:
+   - **50% Smooth 1-Year Momentum (`12-1m / vol`):** Dividend-adjusted total return over the 11 months ending 1 month before the rebalance (skipping the most recent month to avoid short-term reversals), divided by the population standard deviation of the trailing 12 monthly returns (floored at `2.0%`).
+   - **25% Gross Margin:** `gross_profit / total_revenue`.
+   - **25% Gross Profit to Assets (Novy-Marx profitability factor):** `gross_profit / total_assets`.
+4. **What to buy:** Split the month's investable cash equally across the **top 3** (`Aggressive Top 1` and `Balanced Top 5` remain tracked alongside). Buy even if you already own a share, unless adding would push an existing holding above the 25% cap.
+5. **Never sell on a falling price alone:** There are no price stop-losses (`8%`, `10%`, or `50%`). Winners regularly endure steep interim declines before recovering.
+6. **Every 6 months — Forgiving 1-Yr or 3-Yr Top-20% Retention Check:**
+   - Every 6 months, rank the universe on both:
+     - **1-Year Quality + Smooth Momentum** (entry score above), and
+     - **3-Year Quality + Smooth Momentum** (`36m total return / 36m monthly volatility` at 50% weight + `25%` Gross Margin + `25%` GP/Assets).
+   - **Keep** any holding while **either** its 1-year **or** its 3-year Quality + Momentum rank stays inside the **top 20%** of eligible index stocks (e.g., Top 100 out of 500 in the S&P 500).
+   - **Sell** only when a holding drops outside the top 20% on **both** lists, rolling proceeds into the next month's top 3.
+7. **25% Single-Stock Cap (from Year 2 onward):**
+   - At each 6-month check once the portfolio has built 24 months of positions, trim any single holding that exceeds **25%** of total portfolio value back down to 25% and roll the excess cash into that month's top 3.
+8. **Takeovers & Setup:**
+   - Cash from corporate takeovers goes into the next month's buys.
+   - Use a commission-free fractional-share broker inside a Stocks & Shares ISA (budgeting ~`0.15%` FX fee on non-UK shares and `0.50%` UK stamp duty on LSE shares).
+   - Run this on a **minority slice** alongside a broad index tracker, and compare against the benchmark over 5+ years.
 
 ## Data You Need to Run It Live
 
-Running the strategy live is far easier than backtesting. You only rank today's index members, so historical data on failed or delisted companies is not needed to execute monthly buys.
+This repository automates monthly collection and scoring on the 1st of each month:
 
-Each month you need:
+- **Point-in-time constituent & price history:** Refreshed via `uv run monthly-momentum refresh --with-global`.
+- **Point-in-time Yahoo Finance accounting fundamentals:** Captured into [data/fundamentals_snapshots.csv](../data/fundamentals_snapshots.csv) (US S&P 500) and [data/global/fundamentals_snapshots.csv](../data/global/fundamentals_snapshots.csv) (ACWI + FTSE 100 / TSX 60 / STOXX 50) via `uv run monthly-momentum fundamentals --with-global`.
+- **Deterministic offline scoring & buy plan:**
+  - `uv run monthly-momentum report` regenerates `data/rankings/latest.csv`, `data/summary.json`, `data/global/summary.json`, [../README.md](../README.md), and [report.md](report.md).
+  - `uv run monthly-momentum run --use-public --contribution 500 --currency GBP` prints this month's Quality + Momentum Top 3 buy plan directly from `data/rankings/latest.csv`.
 
-- **The current index list**, plus each member's **3-year and 3-month returns**. Free screeners provide this:
-  - **Finviz:** Has an index filter for membership in a major stock exchange index (such as Dow Jones Industrial or S&P 500) and provides *Performance: 3-Year, 5-Year, and 10-Year*. That is price-only, which is close enough for ranking.
-  - **Market Chameleon:** Screener includes dividends, offering a **3 Month Total Return** (including dividends paid) and a **3-Year Total Return**.
-- **Monthly ranking process:** Sort by 3-year return, drop anything with a negative 3-month return, and take the **top 3**. Track the **top 10** if using staged exits. See [../templates/monthly-ranking.example.csv](../templates/monthly-ranking.example.csv).
-- **Your own records:** A simple sheet listing each holding and when you first bought it. For staged exits, also record the last month each holding appeared in the top 10. See [../templates/holdings.example.csv](../templates/holdings.example.csv).
+## Superseded & Rejected After Testing
 
-## Simplifications vs. the Backtest
-
-- **Shares listed less than 3 years ago:** Screeners will not show a 3-year return for them, so they drop out.
-- **Shares that left the index:** If you already own one, keep holding it, but stop counting it as a winner.
-
-Neither simplification should matter much.
-
-## Independent Backtesting Note
-
-Testing the rules yourself requires historical data that includes delisted companies (to avoid survivorship bias), from providers such as **Norgate**, **EODHD**, or the 20-year public US dataset (`fja05680/sp500` + `weib08/Stocks-Daily-Price`) supported by `monthly-momentum build-us20`. You do not need that data to run the rules live.
-
-See [research.md](research.md) for the complete 20-year US, UK FTSE 100, international, and exit-rule evidence behind these rules.
+- **Legacy 3-Year Price-Only + 3-Month Filter (used through `2026-12`):** Ranking purely on 3-year total return with `3m >= 0%` had no profitability filter, entered mega-runs late, suffered deeper drawdowns (`-65%` to `-80%` on semi-annual portfolios), and delivered lower rolling win rates than Quality + 1-Year Smooth Momentum across the 60-year CRSP + Compustat study (`1966–2025`). The legacy price-only backtest tables remain in [report.md](report.md) because live Yahoo fundamentals snapshots began in `2026-12`.
+- **3-Year Quality + Momentum as Entry Signal:** Even with quality weights, buying solely on 3-year return lagged 1-year entry (`12.6%–15.6%/yr` vs. `17.2%–18.2%/yr`) — 3-year strength works best as the **forgiving holding/retention filter**, not the buy trigger.
+- **Stop-losses (`8%`, `10%`, `50%`) and early hard exits (`<= 4 years`):** Sold temporary pullbacks in compounders and reduced long-run returns.

@@ -1,26 +1,26 @@
-month,rank,ticker,name,index,sector,location,exchange,currency,return_3y_pct,return_3m_pct,uk_accessible,uk_access_note,selected_for_buy
-2026-12,1,603268.SS,GUANGDONG SONGFA CERAMICS A,Shanghai Stock Exchange,Industrials,China,Shanghai Stock Exchange,CNY,1118.8929,0.6498,false,Non-UK ISA exchange (Shanghai Stock Exchange),true
-2026-12,2,688256.SS,CAMBRICON TECHNOLOGIES CORPORATION,Shanghai Stock Exchange,Information Technology,China,Shanghai Stock Exchange,CNY,1110.6728,3.9079,false,Non-UK ISA exchange (Shanghai Stock Exchange),true
-2026-12,3,APP,APPLOVIN CLASS A,NASDAQ,Communication,United States,NASDAQ,USD,990.9819,31.0325,true,UK ISA (US),true
-2026-12,4,GVT&D.NS,GE VERNOVA T&D INDIA LTD,National Stock Exchange Of India,Industrials,India,National Stock Exchange Of India,INR,837.3572,2.2450,false,Non-UK ISA exchange (National Stock Exchange Of India),false
-2026-12,5,ECHO,ECHOSTAR CLASS A,NASDAQ,Communication,United States,NASDAQ,USD,777.8415,6.3281,true,UK ISA (US),false
-2026-12,6,INSM,INSMED,NASDAQ,Health Care,United States,NASDAQ,USD,581.6547,40.0016,true,UK ISA (US),false
-2026-12,7,BBD-B.TO,BOMBARDIER CLASS B,Toronto Stock Exchange,Industrials,Canada,Toronto Stock Exchange,CAD,567.5605,6.7007,true,UK ISA (Canada),false
-2026-12,8,LAURUSLABS.NS,LAURUS LABS LTD,National Stock Exchange Of India,Health Care,India,National Stock Exchange Of India,INR,508.8468,37.8545,false,Non-UK ISA exchange (National Stock Exchange Of India),false
-2026-12,9,ATZ.TO,ARITZIA SUBORDINATE VOTING,Toronto Stock Exchange,Consumer Discretionary,Canada,Toronto Stock Exchange,CAD,492.3045,20.7232,true,UK ISA (Canada),false
-2026-12,10,MCX.NS,MULTI COMMODITY EXCHANGE OF INDIA,Bse Ltd,Financials,India,Bse Ltd,INR,479.3963,23.7117,false,Non-UK ISA exchange (Bse Ltd),false
-2026-12,11,SN,SHARKNINJA,NYSE,Consumer Discretionary,United States,NYSE,USD,401.4894,22.4479,true,UK ISA (US),false
-2026-12,12,ROIV,ROIVANT SCIENCES LTD,NASDAQ,Health Care,United States,NASDAQ,USD,366.2134,28.6663,true,UK ISA (US),false
-2026-12,13,UCB.BR,UCB SA,Nyse Euronext - Euronext Brussels,Health Care,Belgium,Nyse Euronext - Euronext Brussels,EUR,346.6616,29.7549,true,UK ISA (Europe),false
-2026-12,14,EMBJ3.SA,EMBRAER,XBSP,Industrials,Brazil,XBSP,BRL,345.9381,6.9252,false,Non-UK ISA exchange (XBSP),false
-2026-12,15,BSE.NS,BSE LTD,National Stock Exchange Of India,Financials,India,National Stock Exchange Of India,INR,344.8478,26.6563,false,Non-UK ISA exchange (National Stock Exchange Of India),false
-2026-12,16,KOG.OL,KONGSBERG GRUPPEN,Oslo Bors Asa,Industrials,Norway,Oslo Bors Asa,NOK,343.7534,9.3429,true,UK ISA (Europe),false
-2026-12,17,SIG.AX,SIGMA HEALTHCARE,Asx - All Markets,Health Care,Australia,Asx - All Markets,AUD,343.3284,0.7425,false,Non-UK ISA exchange (Asx - All Markets),false
-2026-12,18,TPR,TAPESTRY,NYSE,Consumer Discretionary,United States,NYSE,USD,339.2073,5.5596,true,UK ISA (US),false
-2026-12,19,NET,CLOUDFLARE CLASS A,NYSE,Information Technology,United States,NYSE,USD,330.0065,8.7313,true,UK ISA (US),false
-2026-12,20,TEVA,TEVA PHARMACEUTICAL INDUSTRIES,NYSE,Health Care,Israel,NYSE,USD,308.5540,11.2899,true,UK ISA (US),false
-2026-12,21,7453.T,RYOHIN KEIKAKU,Tokyo Stock Exchange,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,308.4291,15.9098,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
-2026-12,22,9766.T,KONAMI GROUP,Tokyo Stock Exchange,Communication,Japan,Tokyo Stock Exchange,JPY,304.1326,40.9598,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
-2026-12,23,CRWD,CROWDSTRIKE HOLDINGS CLASS A,NASDAQ,Information Technology,United States,NASDAQ,USD,297.0463,1.8355,true,UK ISA (US),false
-2026-12,24,603893.SS,ROCKCHIP ELECTRONICS LTD A,Shanghai Stock Exchange,Information Technology,China,Shanghai Stock Exchange,CNY,282.1753,20.7959,false,Non-UK ISA exchange (Shanghai Stock Exchange),false
-2026-12,25,TUB.BR,FINANCIERE DE TUBIZE SA,Nyse Euronext - Euronext Brussels,Health Care,Belgium,Nyse Euronext - Euronext Brussels,EUR,276.6268,24.4297,true,UK ISA (Europe),false
+month,rank,ticker,name,index,sector,location,exchange,currency,score,return_12_1m_usd_pct,volatility_12m_pct,gross_margin_pct,gp_to_assets_pct,rank_3y_qm,return_3y_usd_pct,return_3m_usd_pct,uk_accessible,uk_access_note,selected_for_buy
+2026-12,1,402340.KS,SK SQUARE,Korea Exchange (Stock Market),Industrials,Korea (South),Korea Exchange (Stock Market),KRW,96.8583,233.6232,34.6259,99.2800,130.4857,1,1362.8253,-23.2021,false,Non-UK ISA exchange (Korea Exchange (Stock Market)),true
+2026-12,2,SNDK,SANDISK,NASDAQ,Information Technology,United States,NASDAQ,USD,96.7243,415.4472,50.2983,79.9520,102.9147,,,-51.7993,true,UK ISA (US),true
+2026-12,3,MU,MICRON TECHNOLOGY,NASDAQ,Information Technology,United States,NASDAQ,USD,95.2021,274.5538,33.3488,80.7160,54.8803,7,815.8218,-27.9818,true,UK ISA (US),true
+2026-12,4,ORNBV.HE,ORION CLASS B,Nasdaq Omx Helsinki Ltd.,Health Care,Finland,Nasdaq Omx Helsinki Ltd.,EUR,94.5202,60.5342,7.0099,67.4430,73.0471,16,196.0558,17.9043,true,UK ISA (Europe),false
+2026-12,5,285A.T,KIOXIA HOLDINGS,Tokyo Stock Exchange,Information Technology,Japan,Tokyo Stock Exchange,JPY,94.2888,326.4538,48.0962,73.4050,115.2503,,,-42.8122,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
+2026-12,6,005935.KS,SAMSUNG ELECTRONICS NON VOTING PRE,Korea Exchange (Stock Market),Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,93.7896,165.7193,18.9889,64.0460,67.1548,89,183.8633,-13.5421,false,Non-UK ISA exchange (Korea Exchange (Stock Market)),false
+2026-12,7,BBSE3.SA,BB SEGURIDADE SA,XBSP,Financials,Brazil,XBSP,BRL,93.6800,34.6843,4.9864,98.3130,44.3280,209,47.1119,-11.7718,false,Non-UK ISA exchange (XBSP),false
+2026-12,8,000660.KS,SK HYNIX,Korea Exchange (Stock Market),Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,93.5704,196.8122,32.8505,77.3810,118.3456,6,829.0239,-23.5722,false,Non-UK ISA exchange (Korea Exchange (Stock Market)),false
+2026-12,9,4911.T,SHISEIDO,Tokyo Stock Exchange,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,93.3634,74.1549,11.7610,78.1430,62.7307,749,3.2388,14.3836,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
+2026-12,10,2408.TW,NANYA TECHNOLOGY CORP,Taiwan Stock Exchange,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,93.3268,200.5257,34.3551,77.2560,109.4719,82,326.4560,-40.2333,false,Non-UK ISA exchange (Taiwan Stock Exchange),false
+2026-12,11,6446.TW,PHARMAESSENTIA,Taiwan Stock Exchange,Health Care,Taiwan,Taiwan Stock Exchange,TWD,93.2781,146.4417,26.0739,92.6660,60.9772,39,289.3223,-16.1533,false,Non-UK ISA exchange (Taiwan Stock Exchange),false
+2026-12,12,VAR.OL,VAR ENERGI,Oslo Bors Asa,Energy,Norway,Oslo Bors Asa,NOK,92.6936,124.0353,16.6440,88.5580,41.0464,185,105.6699,-15.4430,true,UK ISA (Europe),false
+2026-12,13,CXSE3.SA,CAIXA SEGURIDADE PARTICIPACOES SA,XBSP,Financials,Brazil,XBSP,BRL,92.3892,37.7981,4.5872,89.9600,36.6436,80,100.1837,-0.6039,false,Non-UK ISA exchange (XBSP),false
+2026-12,14,5274.TWO,ASPEED TECHNOLOGY,Gretai Securities Market,Information Technology,Taiwan,Gretai Securities Market,TWD,92.2796,132.1608,21.8182,69.9220,96.4050,48,279.1187,-36.9793,false,Non-UK ISA exchange (Gretai Securities Market),false
+2026-12,15,6098.T,RECRUIT HOLDINGS,Tokyo Stock Exchange,Industrials,Japan,Tokyo Stock Exchange,JPY,92.2674,138.2963,19.3465,60.5270,87.7578,76,190.2644,-5.2954,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
+2026-12,16,EBAY,EBAY,NASDAQ,Consumer Discretionary,United States,NASDAQ,USD,92.1213,48.2753,7.0584,72.1720,50.7950,22,178.6112,5.6296,true,UK ISA (US),false
+2026-12,17,DEMANT.CO,DEMANT,Omx Nordic Exchange Copenhagen A/S,Health Care,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,91.9021,60.2900,9.1878,76.2540,48.0678,658,16.8585,11.6271,true,UK ISA (Europe),false
+2026-12,18,005930.KS,SAMSUNG ELECTRONICS LTD,Korea Exchange (Stock Market),Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,91.8412,154.1427,22.9337,64.0460,67.1548,138,172.6717,-23.7419,false,Non-UK ISA exchange (Korea Exchange (Stock Market)),false
+2026-12,19,LENSKART.NS,LENSKART SOLUTIONS LTD,National Stock Exchange Of India,Consumer Discretionary,India,National Stock Exchange Of India,INR,91.5672,55.8818,7.9958,69.2460,49.8812,,,13.6832,false,Non-UK ISA exchange (National Stock Exchange Of India),false
+2026-12,20,2059.TW,KING SLIDE WORKS,Taiwan Stock Exchange,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,91.3298,144.2694,30.8969,84.9500,93.3958,5,741.9742,-48.5811,false,Non-UK ISA exchange (Taiwan Stock Exchange),false
+2026-12,21,LAURUSLABS.NS,LAURUS LABS LTD,National Stock Exchange Of India,Health Care,India,National Stock Exchange Of India,INR,91.1471,120.2568,11.3281,60.3600,44.9207,18,508.8468,37.8545,false,Non-UK ISA exchange (National Stock Exchange Of India),false
+2026-12,22,SN,SHARKNINJA,NYSE,Consumer Discretionary,United States,NYSE,USD,91.1106,113.1803,10.2156,50.5590,68.5795,28,401.4894,22.4479,true,UK ISA (US),false
+2026-12,23,4578.T,OTSUKA HOLDINGS,Tokyo Stock Exchange,Health Care,Japan,Tokyo Stock Exchange,JPY,90.5139,36.8843,5.7700,71.9210,46.1348,41,118.7915,4.8572,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
+2026-12,24,MRK,MERCK & CO,NYSE,Health Care,United States,NYSE,USD,89.8441,46.8191,6.6440,75.1980,37.0194,326,52.0082,-3.7899,true,UK ISA (US),false
+2026-12,25,NTRA,NATERA,NASDAQ,Health Care,United States,NASDAQ,USD,89.7954,73.4852,13.7595,65.1430,79.0098,11,471.9214,-0.6119,true,UK ISA (US),false

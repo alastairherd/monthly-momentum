@@ -1,36 +1,36 @@
 # Monthly Momentum
 
-I invest a slice of my Stocks & Shares ISA by one mechanical rule: each month, buy equal amounts of the three shares with the best 3-year total return, skip any that fell over the last 3 months, and never sell because a price has fallen. This repo picks the shares, backtests the rule, and tracks my real portfolio against a global index fund. Picks refresh automatically on the 1st of each month.
+I invest a slice of my Stocks & Shares ISA by one mechanical rule: each month, buy equal amounts of the top three shares scored by **Quality + 1-Year Smooth Momentum** (50% 12-minus-1 month return divided by 12-month volatility, 25% gross margin, 25% gross profit to total assets), never sell because a price has fallen, and review holdings every six months — keeping anything still in the top 20% on **either** its 1-year or 3-year Quality + Momentum rank, while trimming any position over 25% back to 25% after year two. This repo picks the shares, backtests the rule, and tracks my real portfolio against a global index fund. Picks refresh automatically on the 1st of each month.
 
 ## Why
 
 It started as a test of **Way II, "Backing winners"**, from Koch and Gough's *The FT Guide to Selecting Shares that Perform*: buy the best recent performers, add to the stars, and cut anything that falls 8–10%. It looked fine on UK data, but that data only held companies still listed today. On US shares it fell apart. From March 2022 to March 2026 it returned about 0.2% a year, against 11.8% for an S&P 500 tracker. The stop-losses fired constantly (537 trades, mostly small losses), and the crash rule sold everything three times, including at the bottom of the April 2025 sell-off.
 
-So I kept the part that worked, buying winners, and dropped nearly all the selling. Buying monthly changed the question from "when do I sell?" to "where does new money go?". Testing Top 1, 3, 5 and 10 over rolling 10-year windows, then 16 markets and a global pool, led to this rule: buy the top 3 every month and hold. The full story is in [docs/origin.md](docs/origin.md).
+So I kept the part that worked, buying winners, and dropped the stop-losses. Earlier 20-year tests pointed toward ranking by 3-year total return. Re-testing across **60 years of Wharton CRSP + Compustat data (1966–2025, 26,957 US stocks including delistings, with a 6-month accounting lag)** revealed a cleaner edge: entering on **Quality + 1-Year Smooth Momentum** avoids late-stage reversals and cuts drawdowns, while keeping the **3-year** Quality + Momentum rank as a forgiving retention filter avoids prematurely selling long-term compounders after one flat year. The earlier origin story is in [docs/origin.md](docs/origin.md).
 
 ## How far to trust it
 
-- About a dozen rule sets were tried on the same 20 years and the best was kept, so the backtest flatters it.
-- Returns rest on a few very large winners (Nvidia, Netflix) and an exceptional run for US mega-cap tech.
-- Per unit of risk, Top 3 only slightly beats the market.
-- The backtests below fell 47–66% at their worst.
+- Multiple rule sets were tested before settling on this one, so historical backtests still carry model-selection bias.
+- Point-in-time Yahoo Finance accounting fundamentals capture only started in `2026-12`; therefore the embedded Yahoo/ACWI 9-year and 20-year charts below still show the **legacy price-only 3-year momentum** backtest, while the new rule's long-run evidence comes from the 1966–2025 CRSP + Compustat dataset.
+- Returns still lean heavily on big compounders (`NVDA`, `AAPL`, `MU`), and even the quality-filtered strategies go through 45–55%+ drawdowns.
 - Data outside the US still leaves out companies that failed.
 
-That's why it is a slice of my ISA next to a tracker rather than the whole thing, and why the [live portfolio](#live-portfolio) starts from the day I began. That day turned out to be mid-month, right after the November picks had fallen hard; the live chart marks it. Not financial advice.
+That's why it is a slice of my ISA next to a tracker rather than the whole thing, and why the [live portfolio](#live-portfolio) starts from the day I began (continuing with November and December 2026's legacy buys and applying the updated Quality + 1-Year Smooth Momentum rules from January 2027 onward). Not financial advice.
 
 <!-- AUTO-GENERATED:START -->
 
 ## This month's picks
 
 **Latest window:** 2026-12.
-**Last updated:** 2026-12-02 (UTC).
+**Last updated:** 2026-12-17 (UTC).
+**Rule:** Quality + 1-Year Smooth Momentum (50% smooth 12–1m return, 25% gross margin, 25% gross profit / assets; fundamentals snapshot 2026-12).
 
 | Universe | Window | Top 3 |
 | :--- | :--- | :--- |
-| All World — UK-accessible | 2026-12 | **APP**, **ECHO**, **INSM** |
-| US S&P 500 | 2026-12 | **APP**, **ECHO**, **TPR** |
-| UK FTSE 100 | 2026-12 | **IAG.L**, **BAB.L**, **BBY.L** |
-| All World — Full ACWI | 2026-12 | **603268.SS**, **688256.SS**, **APP** |
+| All World — UK-accessible | 2026-12 | **SNDK**, **MU**, **ORNBV.HE** |
+| US S&P 500 | 2026-12 | **SNDK**, **MU**, **EBAY** |
+| UK FTSE 100 | 2026-12 | **IHG.L**, **DPLM.L**, **PSON.L** |
+| All World — Full ACWI | 2026-12 | **402340.KS**, **SNDK**, **MU** |
 
 [Rankings and returns](docs/report.md#latest-pick-details)
 
@@ -40,11 +40,13 @@ That's why it is a slice of my ISA next to a tracker rather than the whole thing
 
 ![Live: $100/month in the All World Top 3 since 25 Nov 2026, against the ACWI ETF](assets/live_tracker.png)
 
-The real portfolio, tracked forward from 25 Nov 2026: `$100` a month split equally across the All World — UK-accessible Top 3, against the same cash in the ACWI ETF. Updated after every US market close.
+The real portfolio, tracked forward from 25 Nov 2026: `$100` a month split equally across the All World — UK-accessible Top 3, against the same cash in the ACWI ETF. Updated after every US market close. Buys from `2027-01` onward follow the updated Quality + 1-Year Smooth Momentum rules below.
 
 ## Backtests
 
-`$100` a month into the Top 3, held without stop-losses:
+**New rules (60-year Wharton CRSP + Compustat study, 1966–2025, 26,957 US stocks incl. delistings & NVDA, 6-month accounting lag):** `$100/mo` into the Quality + 1-Year Smooth Momentum Top 3 with a 6-month forgiving 1-Yr or 3-Yr Top-20% exit and 25% cap returned **17.2%/yr** over 60 years (**24.4%/yr** in `2006–2025`), beating a Top-500 US ETF (`11.2%/yr` 60y / `13.4%/yr` 20y) in **76%** of 3-year, **94%** of 10-year, and **100%** of 20-year windows.
+
+Because point-in-time Yahoo fundamentals capture started in `2026-12`, the Yahoo/ACWI tables and charts below still show the **legacy price-only 3-year momentum** backtests (`$100/mo` into the Top 3, held without stop-losses):
 
 | Universe | 2017–2026 | 2006–2026 | Worst drop |
 | :--- | ---: | ---: | ---: |
@@ -63,11 +65,11 @@ Returns come from a few multi-baggers held through deep falls, so the five large
 
 ## Rules
 
-1. Rank the universe by 3-year total return (dividends included), using prices to the end of the previous month.
-2. Drop anything trading below its price of three months ago.
-3. On the first trading day, split the month's deposit equally across the top 3. Names already held are bought again.
-4. Never sell on a falling price. Takeover cash goes into the next month's buys.
-5. Optional staged exit: after 6 years outside the top 10 sell a third, at 7 years half the rest, at 8 years the remainder.
+1. Score every eligible index member by percentile across three metrics using prices to the end of the previous month and the latest fundamentals snapshot: **50% smooth 1-year momentum** (12-minus-1 month total return divided by 12-month monthly volatility, floor 2%), **25% gross margin**, and **25% gross profit to total assets**.
+2. On the first trading day of each month, split the month's deposit equally across the **top 3**. Names already held are bought again (unless already at the 25% cap).
+3. Never sell on a falling price — no stop-losses. Takeover cash goes into the next month's buys.
+4. Every **6 months**, check each holding's rank on both **1-year** and **3-year** Quality + Momentum: keep it while **either** rank stays in the **top 20%** of its universe (top 100 in the S&P 500); sell only if it falls outside the top 20% on **both**, rolling proceeds into the next month's top 3.
+5. After year 2, at the same 6-month check, trim any single holding above **25%** back to 25% and roll the excess into that month's top 3.
 
 Details: [rules](docs/rules.md) · [research](docs/research.md) · [full report with rankings, variants and history](docs/report.md)
 
