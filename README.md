@@ -32,6 +32,23 @@ That's why it is a slice of my ISA next to a tracker rather than the whole thing
 | UK FTSE 100 | 2026-12 | **IHG.L**, **DPLM.L**, **PSON.L** |
 | All World — Full ACWI | 2026-12 | **402340.KS**, **SNDK**, **MU** |
 
+### Buy list with backups (All World — UK-accessible)
+
+Buy the first three you can hold as real shares in your ISA. If one is missing or offered only as a CFD, skip it and take the next in line. Search by company name, because a broker may list it under a different ticker or exchange.
+
+| Rank | Company | Ticker | Home exchange country | Role |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | SANDISK | SNDK | United States | **Buy** |
+| 2 | MICRON TECHNOLOGY | MU | United States | **Buy** |
+| 3 | ORION CLASS B | ORNBV.HE | Finland | **Buy** |
+| 4 | VAR ENERGI | VAR.OL | Norway | Backup 1 |
+| 5 | DEMANT | DEMANT.CO | Denmark | Backup 2 |
+| 6 | EBAY | EBAY | United States | Backup 3 |
+| 7 | SHARKNINJA | SN | United States | Backup 4 |
+| 8 | NATERA | NTRA | United States | Backup 5 |
+| 9 | MERCK & CO | MRK | United States | Backup 6 |
+| 10 | ALTRIA GROUP | MO | United States | Backup 7 |
+
 [Rankings and returns](docs/report.md#latest-pick-details)
 
 **Get each month's picks by email:** at the top of the repo page, click **Watch → Custom**, tick **Releases**, then **Apply**. GitHub sends one notification when new picks are published on the 1st; the daily live-tracker updates don't notify. For a feed reader, use [releases.atom](https://github.com/alastairherd/monthly-momentum/releases.atom).
@@ -45,6 +62,20 @@ The real portfolio, tracked forward from 25 Nov 2026: `$100` a month split equal
 ## Backtests
 
 **New rules (60-year Wharton CRSP + Compustat study, 1966–2025, 26,957 US stocks incl. delistings & NVDA, 6-month accounting lag):** `$100/mo` into the Quality + 1-Year Smooth Momentum Top 3 with a 6-month forgiving 1-Yr or 3-Yr Top-20% exit and 25% cap returned **17.2%/yr** over 60 years (**24.4%/yr** in `2006–2025`), beating a Top-500 US ETF (`11.2%/yr` 60y / `13.4%/yr` 20y) in **76%** of 3-year, **94%** of 10-year, and **100%** of 20-year windows.
+
+![New rule vs old rule vs US tracker: $100/month over 60 and 20 years](assets/new_rule_vs_market.png)
+
+| Return per year, starting fresh | New rule | Old rule | US tracker |
+| :--- | ---: | ---: | ---: |
+| All 60 years, 1966–2025 | **17.2%** | 11.8% | 11.2% |
+| Last 20 years, 2006–2025 | **24.4%** | 19.9% | 13.4% |
+| 1966–1975 | -0.6% | -8.2% | **2.3%** |
+| 1976–1985 | **16.3%** | 13.4% | 15.9% |
+| 1986–1995 | **22.0%** | 15.7% | 14.5% |
+| 1996–2005 | **10.6%** | 2.5% | 5.4% |
+| 2006–2015 | **15.3%** | 15.0% | 10.1% |
+| 2016–2025 | 28.1% | **34.3%** | 15.5% |
+| Worst drop, 1966–2025 | -61% | -80% | **-50%** |
 
 Because point-in-time Yahoo fundamentals capture started in `2026-12`, the Yahoo/ACWI tables and charts below still show the **legacy price-only 3-year momentum** backtests (`$100/mo` into the Top 3, held without stop-losses):
 
@@ -66,7 +97,7 @@ Returns come from a few multi-baggers held through deep falls, so the five large
 ## Rules
 
 1. Score every eligible index member by percentile across three metrics using prices to the end of the previous month and the latest fundamentals snapshot: **50% smooth 1-year momentum** (12-minus-1 month total return divided by 12-month monthly volatility, floor 2%), **25% gross margin**, and **25% gross profit to total assets**.
-2. On the first trading day of each month, split the month's deposit equally across the **top 3**. Names already held are bought again (unless already at the 25% cap).
+2. On the first trading day of each month, split the month's deposit equally across the **top 3**. Names already held are bought again (unless already at the 25% cap). If your broker doesn't offer one as a real share, take the next-ranked name.
 3. Never sell on a falling price — no stop-losses. Takeover cash goes into the next month's buys.
 4. Every **6 months**, check each holding's rank on both **1-year** and **3-year** Quality + Momentum: keep it while **either** rank stays in the **top 20%** of its universe (top 100 in the S&P 500); sell only if it falls outside the top 20% on **both**, rolling proceeds into the next month's top 3.
 5. After year 2, at the same 6-month check, trim any single holding above **25%** back to 25% and roll the excess into that month's top 3.

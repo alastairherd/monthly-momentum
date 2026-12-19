@@ -23,6 +23,7 @@ All public market data, performance trajectories, charts, and mechanistic strate
   - `rankings/latest_acwi_uk_accessible.csv`, `history_acwi_uk_accessible.csv`, `model_holdings_acwi_uk_accessible.csv` — Filtered UK-ISA-accessible All-World winners and staged-exit log.
   - `rankings/latest_ftse100.csv`, `history_ftse100.csv`, `model_holdings_ftse100.csv` — UK FTSE 100 picks and staged-exit log (`0.50%` UK stamp duty).
   - `performance_acwi.csv`, `performance_acwi_uk_accessible.csv`, `performance_ftse100.csv`, `summary.json`, `allocation_summary.json`, `funding_comparison.json` — Variant TWR, DCA, lump-sum funding schedules, and monthly portfolio allocation series powering `assets/performance_*.png` and `assets/allocation_*.png`.
+- `data/research/quality_momentum_60y.csv` — Month-end value of `$100/mo` in the Quality + 1-Year Smooth Momentum Top 3, the old 3-year-return Top 3, and a top-500 US tracker, from the 60-year CRSP + Compustat study (`_60y` starts 1966, `_20y` starts 2006). Static: the licensed source data is not in the repo. Powers `assets/new_rule_vs_market.png`.
 - `data/live/` — The real forward-tracked portfolio, started 2026-11-25 (`monthly-momentum track`): `tracker.json` (inception and the ledger of monthly `$100` buys into the All World — UK-accessible Top 3), `daily_closes.csv` (dividend-adjusted daily closes since inception for every holding plus the `ACWI` ETF), and `summary.json` (latest marks). Powers `assets/live_tracker.png`.
 
 ## Private / Personal Folders (Gitignored)

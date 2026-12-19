@@ -1488,6 +1488,78 @@ def generate_hero_vs_sp500_chart(
     return output_path
 
 
+def generate_new_rule_chart(
+    panels: Sequence[Mapping[str, Any]], output_path: Path, *, monthly_amount: float = 100.0
+) -> Path:
+    """Render the new rule against the old rule and a US tracker, one panel per test window.
+
+    Each panel holds ``dates``, ``show_events``, and values plus ``_irr_pct`` for ``rule``,
+    ``old_rule`` and ``tracker``.
+    """
+    if not panels:
+        raise ValueError("Cannot render the new rule chart without panels.")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig = plt.figure(figsize=(14.0, 6.0), dpi=180, facecolor=PAPER_BG)
+    gs = fig.add_gridspec(1, len(panels))
+    for idx, panel in enumerate(panels):
+        dates = list(panel["dates"])
+        cash = [monthly_amount * (i + 1) for i in range(len(dates))]
+        _plot_dca_hero_panel(
+            fig.add_subplot(gs[0, idx]),
+            [
+                (
+                    dates,
+                    list(panel["tracker"]),
+                    "US tracker",
+                    panel["tracker_irr_pct"],
+                    SERIES_COLORS["bench"],
+                    1.7,
+                    "--",
+                    0,
+                ),
+                (
+                    dates,
+                    list(panel["old_rule"]),
+                    "Old rule",
+                    panel["old_rule_irr_pct"],
+                    SERIES_COLORS["top5"],
+                    1.7,
+                    "-",
+                    0,
+                ),
+                (
+                    dates,
+                    list(panel["rule"]),
+                    "New rule",
+                    panel["rule_irr_pct"],
+                    SERIES_COLORS["top3"],
+                    2.5,
+                    "-",
+                    1,
+                ),
+            ],
+            dates,
+            cash,
+            panel_title=f"{len(dates) // 12} years ({dates[0].year}–{dates[-1].year})",
+            panel_subtitle=f"{_format_compact_value('$', cash[-1])} put in",
+            currency_symbol="$",
+            show_events=bool(panel["show_events"]),
+        )
+    _draw_top_rule_and_headers(
+        fig,
+        f"New rule vs old rule vs the US market, ${monthly_amount:,.0f} a month",
+        "New: Quality + 1-Year Smooth Momentum Top 3 · Old: 3-year return Top 3, never sold · "
+        "Market: tracker of the 500 largest US companies (all after fees, dividends reinvested)",
+        "Source: CRSP & Compustat via WRDS, incl. delisted companies. Backtest on the data used "
+        "to choose the rule. Not financial advice.",
+        left=0.052,
+    )
+    fig.subplots_adjust(left=0.052, right=0.875, top=0.765, bottom=0.115, wspace=0.5)
+    fig.savefig(output_path, dpi=180, facecolor=PAPER_BG)
+    plt.close(fig)
+    return output_path
+
+
 def _squarify(values: Sequence[float], x: float, y: float, w: float, h: float) -> list[tuple]:
     """Squarified treemap layout: returns (x, y, w, h) per value, in input order."""
     total = float(sum(values))

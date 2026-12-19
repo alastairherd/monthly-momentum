@@ -13,7 +13,13 @@ from monthly_momentum.chart import benchmark_relative_series
 from monthly_momentum.live import ConstituentRecord
 from monthly_momentum.normalize import add_months
 from monthly_momentum.refresh import merge_monthly_price_rows, update_constituent_snapshots
-from monthly_momentum.report import README_END_MARKER, README_START_MARKER, rebuild_public_reports
+from monthly_momentum.report import (
+    README_END_MARKER,
+    README_START_MARKER,
+    _load_new_rule_panels,
+    _render_picks_overview,
+    rebuild_public_reports,
+)
 
 
 def test_benchmark_relative_series_matches_benchmarks_and_dates() -> None:
@@ -212,4 +218,46 @@ def test_stock_contribution_chart_renders(tmp_path: Path) -> None:
     out = generate_stock_contribution_chart(
         [panel], tmp_path / "c.png", title="t", subtitle="s", footer_note="f"
     )
+    assert out.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+def test_picks_overview_lists_backups_after_top3() -> None:
+    top10 = [
+        {"ticker": f"T{i}", "name": f"Company {i}", "location": "Norway"} for i in range(1, 11)
+    ]
+    uk = {"latest_window": "2026-12", "top3": top10[:3], "top10": top10}
+    summary = {"latest_window": "2026-12", "top3_picks": []}
+
+    lines: list[str] = []
+    _render_picks_overview(lines, summary, {"acwi_uk_accessible": uk})
+    assert "| 3 | Company 3 | T3 | Norway | **Buy** |" in lines
+    assert "| 4 | Company 4 | T4 | Norway | Backup 1 |" in lines
+    assert "| 10 | Company 10 | T10 | Norway | Backup 7 |" in lines
+
+    lines = []
+    _render_picks_overview(lines, summary, None)
+    assert not any("Backup" in line for line in lines)
+
+
+def test_new_rule_chart_from_saved_study(tmp_path: Path) -> None:
+    from monthly_momentum.chart import generate_new_rule_chart
+
+    path = tmp_path / "study.csv"
+    lines = ["month,rule_60y,old_rule_60y,tracker_60y,rule_20y,old_rule_20y,tracker_20y"]
+    for i in range(24):
+        flat = 100.0 * (i + 1)
+        recent = f"{flat:.2f},{flat:.2f},{flat:.2f}" if i >= 12 else ",,"
+        month = f"{2020 + i // 12}-{i % 12 + 1:02d}"
+        lines.append(f"{month},{flat * 1.2:.2f},{flat * 1.1:.2f},{flat:.2f},{recent}")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    long, short = _load_new_rule_panels(path)
+    assert len(long["dates"]) == 24
+    assert len(short["dates"]) == 12
+    assert long["dates"][0] == date(2020, 1, 31)
+    assert long["dates"][-1] == date(2021, 12, 31)
+    assert long["tracker_irr_pct"] == pytest.approx(0.0, abs=0.01)
+    assert long["rule_irr_pct"] > long["old_rule_irr_pct"] > 5.0
+
+    out = generate_new_rule_chart([long, short], tmp_path / "chart.png")
     assert out.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"

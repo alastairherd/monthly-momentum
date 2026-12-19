@@ -95,4 +95,4 @@ jobs:
           picks_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$commit/README.md#this-months-picks"
           gh release create "$tag" --target "$commit" \
             --title "Monthly Momentum picks for $WINDOW" \
-            --notes "See the [top three picks by market]($picks_url)."
+            --notes "See the [top three picks by market, plus backups]($picks_url)."

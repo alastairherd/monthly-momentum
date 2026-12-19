@@ -6,7 +6,7 @@ import csv
 import json
 import re
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +21,7 @@ from monthly_momentum.backtest.engine import (
     run_backtest,
     run_subperiod_summary,
 )
+from monthly_momentum.backtest.metrics import compute_xirr
 from monthly_momentum.chart import (
     benchmark_relative_series,
     generate_allocation_chart,
@@ -28,6 +29,7 @@ from monthly_momentum.chart import (
     generate_funding_comparison_chart,
     generate_hero_vs_sp500_chart,
     generate_markets_comparison_chart,
+    generate_new_rule_chart,
     generate_performance_chart,
     generate_stock_contribution_chart,
 )
@@ -57,6 +59,22 @@ from monthly_momentum.ranking import read_ranking_csv, write_ranking_csv, write_
 README_START_MARKER = "<!-- AUTO-GENERATED:START -->"
 README_END_MARKER = "<!-- AUTO-GENERATED:END -->"
 BENCHMARK_RELATIVE_CHART = "assets/performance_vs_benchmark.png"
+NEW_RULE_CHART = "assets/new_rule_vs_market.png"
+# Saved monthly values from the licensed CRSP + Compustat study, which cannot be rebuilt here.
+NEW_RULE_DATA = "data/research/quality_momentum_60y.csv"
+NEW_RULE_DECADE_TABLE = [
+    "| Return per year, starting fresh | New rule | Old rule | US tracker |",
+    "| :--- | ---: | ---: | ---: |",
+    "| All 60 years, 1966–2025 | **17.2%** | 11.8% | 11.2% |",
+    "| Last 20 years, 2006–2025 | **24.4%** | 19.9% | 13.4% |",
+    "| 1966–1975 | -0.6% | -8.2% | **2.3%** |",
+    "| 1976–1985 | **16.3%** | 13.4% | 15.9% |",
+    "| 1986–1995 | **22.0%** | 15.7% | 14.5% |",
+    "| 1996–2005 | **10.6%** | 2.5% | 5.4% |",
+    "| 2006–2015 | **15.3%** | 15.0% | 10.1% |",
+    "| 2016–2025 | 28.1% | **34.3%** | 15.5% |",
+    "| Worst drop, 1966–2025 | -61% | -80% | **-50%** |",
+]
 
 _ORDERED_VARIANT_LABELS: tuple[str, ...] = (
     "Aggressive (Top 1)",
@@ -468,6 +486,14 @@ def _render_backtest_summary(
         "of 20-year windows."
     )
     lines.append("")
+    if (hero_stats or {}).get("has_new_rule_chart"):
+        lines.append(
+            "![New rule vs old rule vs US tracker: $100/month over 60 and 20 years]"
+            + f"({NEW_RULE_CHART})"
+        )
+        lines.append("")
+        lines.extend(NEW_RULE_DECADE_TABLE)
+        lines.append("")
     lines.append(
         "Because point-in-time Yahoo fundamentals capture started in `2026-12`, the Yahoo/ACWI "
         "tables and charts below still show the **legacy price-only 3-year momentum** backtests "
@@ -564,7 +590,8 @@ def _render_how_it_works(lines: list[str]) -> None:
             "monthly volatility, floor 2%), **25% gross margin**, and **25% gross profit to total "
             "assets**.",
             "2. On the first trading day of each month, split the month's deposit equally across "
-            "the **top 3**. Names already held are bought again (unless already at the 25% cap).",
+            "the **top 3**. Names already held are bought again (unless already at the 25% cap). "
+            "If your broker doesn't offer one as a real share, take the next-ranked name.",
             "3. Never sell on a falling price — no stop-losses. Takeover cash goes into the next "
             "month's buys.",
             "4. Every **6 months**, check each holding's rank on both **1-year** and **3-year** "
@@ -662,6 +689,28 @@ def _render_picks_overview(
             continue
         tickers = ", ".join(f"**{pick['ticker']}**" for pick in market[picks_key][:3])
         lines.append(f"| {label} | {market['latest_window']} | {tickers or '—'} |")
+
+    uk_top10 = (markets.get("acwi_uk_accessible") or {}).get("top10") or []
+    if len(uk_top10) > 3:
+        lines.extend(
+            [
+                "",
+                "### Buy list with backups (All World — UK-accessible)",
+                "",
+                "Buy the first three you can hold as real shares in your ISA. If one is missing "
+                "or offered only as a CFD, skip it and take the next in line. Search by company "
+                "name, because a broker may list it under a different ticker or exchange.",
+                "",
+                "| Rank | Company | Ticker | Home exchange country | Role |",
+                "| :---: | :--- | :--- | :--- | :--- |",
+            ]
+        )
+        for pos, pick in enumerate(uk_top10[:10], start=1):
+            role = "**Buy**" if pos <= 3 else f"Backup {pos - 3}"
+            lines.append(
+                f"| {pos} | {pick.get('name') or pick['ticker']} | {pick['ticker']} | "
+                f"{pick.get('location') or '—'} | {role} |"
+            )
 
     lines.extend(
         [
@@ -1732,6 +1781,29 @@ def _stock_value_panel(
     }
 
 
+def _load_new_rule_panels(path: Path) -> list[dict[str, Any]]:
+    """Read the saved CRSP study values into chart panels with money-weighted returns."""
+    with path.open("r", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    panels: list[dict[str, Any]] = []
+    for window, show_events in (("60y", False), ("20y", True)):
+        used = [r for r in rows if r[f"rule_{window}"]]
+        months = [date(int(r["month"][:4]), int(r["month"][5:7]), 1) for r in used]
+        panel: dict[str, Any] = {
+            # Deposits go in at the start of each month; values are month-end.
+            "dates": [date(d.year + d.month // 12, d.month % 12 + 1, 1) for d in months],
+            "show_events": show_events,
+        }
+        panel["dates"] = [d - timedelta(days=1) for d in panel["dates"]]
+        for name in ("rule", "old_rule", "tracker"):
+            values = [float(r[f"{name}_{window}"]) for r in used]
+            flows = [(d, -100.0) for d in months]
+            panel[name] = values
+            panel[f"{name}_irr_pct"] = compute_xirr([*flows, (panel["dates"][-1], values[-1])])
+        panels.append(panel)
+    return panels
+
+
 def rebuild_public_reports(
     root_dir: Path = Path("."),
     contribution: float = 500.0,
@@ -2237,9 +2309,13 @@ def rebuild_public_reports(
         monthly_amount=100.0,
         currency_symbol="$",
     )
-    hero_stats_payload: dict[str, Any] | None = (
-        {"common_9y": common_9y_stats} if common_9y_stats is not None else None
-    )
+    new_rule_csv = root_dir / NEW_RULE_DATA
+    if new_rule_csv.exists():
+        generate_new_rule_chart(_load_new_rule_panels(new_rule_csv), root_dir / NEW_RULE_CHART)
+    hero_stats_payload: dict[str, Any] = {
+        "common_9y": common_9y_stats,
+        "has_new_rule_chart": new_rule_csv.exists(),
+    }
 
     contribution_panels = [
         _stock_value_panel(

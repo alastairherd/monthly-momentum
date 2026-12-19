@@ -13,7 +13,7 @@ Complete reference for the current evidence-supported strategy rules, 6-month re
    - **50% Smooth 1-Year Momentum (`12-1m / vol`):** Dividend-adjusted total return over the 11 months ending 1 month before the rebalance (skipping the most recent month to avoid short-term reversals), divided by the population standard deviation of the trailing 12 monthly returns (floored at `2.0%`).
    - **25% Gross Margin:** `gross_profit / total_revenue`.
    - **25% Gross Profit to Assets (Novy-Marx profitability factor):** `gross_profit / total_assets`.
-4. **What to buy:** Split the month's investable cash equally across the **top 3** (`Aggressive Top 1` and `Balanced Top 5` remain tracked alongside). Buy even if you already own a share, unless adding would push an existing holding above the 25% cap.
+4. **What to buy:** Split the month's investable cash equally across the **top 3** (`Aggressive Top 1` and `Balanced Top 5` remain tracked alongside). Buy even if you already own a share, unless adding would push an existing holding above the 25% cap. If your broker does not offer a pick as a real share in your ISA (for example, only as a CFD), skip it and take the next-ranked name from the backup list in the [README](../README.md#this-months-picks).
 5. **Never sell on a falling price alone:** There are no price stop-losses (`8%`, `10%`, or `50%`). Winners regularly endure steep interim declines before recovering.
 6. **Every 6 months — Forgiving 1-Yr or 3-Yr Top-20% Retention Check:**
    - Every 6 months, rank the universe on both:
