@@ -68,15 +68,16 @@ STRATEGY_HOLDINGS_DATA = "data/research/strategy_holdings_20y.json"
 NEW_RULE_DECADE_TABLE = [
     "| Return per year, starting fresh | New rule | Old rule | US tracker |",
     "| :--- | ---: | ---: | ---: |",
-    "| All 60 years, 1966–2025 | **17.2%** | 11.8% | 11.2% |",
-    "| Last 20 years, 2006–2025 | **24.4%** | 19.9% | 13.4% |",
+    "| Since 1966, to 18 Dec 2026 | **16.5%** | 11.7% | 11.1% |",
+    "| Since 2006, to 18 Dec 2026 | **21.6%** | 18.2% | 13.0% |",
     "| 1966–1975 | -0.6% | -8.2% | **2.3%** |",
     "| 1976–1985 | **16.3%** | 13.4% | 15.9% |",
     "| 1986–1995 | **22.0%** | 15.7% | 14.5% |",
     "| 1996–2005 | **10.6%** | 2.5% | 5.4% |",
     "| 2006–2015 | **15.3%** | 15.0% | 10.1% |",
     "| 2016–2025 | 28.1% | **34.3%** | 15.5% |",
-    "| Worst drop, 1966–2025 | -61% | -80% | **-50%** |",
+    "| 2026, to 18 Dec | -7.0% | -38.4% | **3.3%** |",
+    "| Worst drop, 1966–2026 | -61% | -80% | **-50%** |",
 ]
 
 _ORDERED_VARIANT_LABELS: tuple[str, ...] = (
@@ -491,15 +492,26 @@ def _render_backtest_summary(
     lines.append("")
     if (hero_stats or {}).get("has_new_rule_chart"):
         lines.append(
-            "![New rule vs old rule vs US tracker: $100/month over 60 and 20 years]"
+            "![New rule vs old rule vs US tracker: $100/month since 1966 and since 2006]"
             + f"({NEW_RULE_CHART})"
         )
         lines.append("")
         lines.extend(NEW_RULE_DECADE_TABLE)
         lines.append("")
+        lines.append(
+            "The charts and table carry the study on to 18 December 2026 using public Yahoo "
+            "Finance prices (the licensed data stops at December 2025). Both rules lost money in "
+            "2026 while the tracker rose: `$100` a month put in from January became `$1,157` (new "
+            "rule), `$949` (old rule) and `$1,220` (tracker) from `$1,200`. The biggest drag on "
+            "the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the year, which "
+            "fell 27%. The study uses annual accounts at least 6 months old, while the live picks "
+            "use the latest figures on Yahoo, so the two can choose different shares: for December "
+            "2026 the study's method picks EXEL, GKOS and MRK, not the live US list."
+        )
+        lines.append("")
     if (hero_stats or {}).get("has_strategy_holdings_chart"):
         lines.append(
-            "![What the new rule, old rule and US tracker held over 20 years, and which stocks "
+            "![What the new rule, old rule and US tracker held since 2006, and which stocks "
             f"made the profit]({STRATEGY_HOLDINGS_CHART})"
         )
         lines.append("")
@@ -1790,20 +1802,27 @@ def _stock_value_panel(
     }
 
 
+def _study_month(label: str) -> date:
+    """First day of the month for a ``YYYY-MM`` or part-month ``YYYY-MM-DD`` label."""
+    return date(int(label[:4]), int(label[5:7]), 1)
+
+
 def _load_new_rule_panels(path: Path) -> list[dict[str, Any]]:
-    """Read the saved CRSP study values into chart panels with money-weighted returns."""
+    """Read the saved study values into chart panels with money-weighted returns."""
     with path.open("r", encoding="utf-8", newline="") as fh:
         rows = list(csv.DictReader(fh))
     panels: list[dict[str, Any]] = []
     for window, show_events in (("60y", False), ("20y", True)):
         used = [r for r in rows if r[f"rule_{window}"]]
-        months = [date(int(r["month"][:4]), int(r["month"][5:7]), 1) for r in used]
+        months = [_study_month(r["month"]) for r in used]
         panel: dict[str, Any] = {
             # Deposits go in at the start of each month; values are month-end.
             "dates": [date(d.year + d.month // 12, d.month % 12 + 1, 1) for d in months],
             "show_events": show_events,
         }
         panel["dates"] = [d - timedelta(days=1) for d in panel["dates"]]
+        if len(used[-1]["month"]) == 10:  # part month, valued on that day
+            panel["dates"][-1] = date.fromisoformat(used[-1]["month"])
         for name in ("rule", "old_rule", "tracker"):
             values = [float(r[f"{name}_{window}"]) for r in used]
             flows = [(d, -100.0) for d in months]
@@ -2325,7 +2344,7 @@ def rebuild_public_reports(
     if holdings_json.exists():
         study = json.loads(holdings_json.read_text(encoding="utf-8"))
         generate_strategy_holdings_chart(
-            [date(int(m[:4]), int(m[5:7]), 1) for m in study["months"]],
+            [_study_month(m) for m in study["months"]],
             study["strategies"],
             root_dir / STRATEGY_HOLDINGS_CHART,
         )

@@ -63,21 +63,24 @@ The real portfolio, tracked forward from 25 Nov 2026: `$100` a month split equal
 
 **New rules (60-year Wharton CRSP + Compustat study, 1966–2025, 26,957 US stocks incl. delistings & NVDA, 6-month accounting lag):** `$100/mo` into the Quality + 1-Year Smooth Momentum Top 3 with a 6-month forgiving 1-Yr or 3-Yr Top-20% exit and 25% cap returned **17.2%/yr** over 60 years (**24.4%/yr** in `2006–2025`), beating a Top-500 US ETF (`11.2%/yr` 60y / `13.4%/yr` 20y) in **76%** of 3-year, **94%** of 10-year, and **100%** of 20-year windows.
 
-![New rule vs old rule vs US tracker: $100/month over 60 and 20 years](assets/new_rule_vs_market.png)
+![New rule vs old rule vs US tracker: $100/month since 1966 and since 2006](assets/new_rule_vs_market.png)
 
 | Return per year, starting fresh | New rule | Old rule | US tracker |
 | :--- | ---: | ---: | ---: |
-| All 60 years, 1966–2025 | **17.2%** | 11.8% | 11.2% |
-| Last 20 years, 2006–2025 | **24.4%** | 19.9% | 13.4% |
+| Since 1966, to 18 Dec 2026 | **16.5%** | 11.7% | 11.1% |
+| Since 2006, to 18 Dec 2026 | **21.6%** | 18.2% | 13.0% |
 | 1966–1975 | -0.6% | -8.2% | **2.3%** |
 | 1976–1985 | **16.3%** | 13.4% | 15.9% |
 | 1986–1995 | **22.0%** | 15.7% | 14.5% |
 | 1996–2005 | **10.6%** | 2.5% | 5.4% |
 | 2006–2015 | **15.3%** | 15.0% | 10.1% |
 | 2016–2025 | 28.1% | **34.3%** | 15.5% |
-| Worst drop, 1966–2025 | -61% | -80% | **-50%** |
+| 2026, to 18 Dec | -7.0% | -38.4% | **3.3%** |
+| Worst drop, 1966–2026 | -61% | -80% | **-50%** |
 
-![What the new rule, old rule and US tracker held over 20 years, and which stocks made the profit](assets/strategy_holdings.png)
+The charts and table carry the study on to 18 December 2026 using public Yahoo Finance prices (the licensed data stops at December 2025). Both rules lost money in 2026 while the tracker rose: `$100` a month put in from January became `$1,157` (new rule), `$949` (old rule) and `$1,220` (tracker) from `$1,200`. The biggest drag on the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the year, which fell 27%. The study uses annual accounts at least 6 months old, while the live picks use the latest figures on Yahoo, so the two can choose different shares: for December 2026 the study's method picks EXEL, GKOS and MRK, not the live US list.
+
+![What the new rule, old rule and US tracker held since 2006, and which stocks made the profit](assets/strategy_holdings.png)
 
 Because point-in-time Yahoo fundamentals capture started in `2026-12`, the Yahoo/ACWI tables and charts below still show the **legacy price-only 3-year momentum** backtests (`$100/mo` into the Top 3, held without stop-losses):
 

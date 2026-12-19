@@ -259,6 +259,12 @@ def test_new_rule_chart_from_saved_study(tmp_path: Path) -> None:
     assert long["tracker_irr_pct"] == pytest.approx(0.0, abs=0.01)
     assert long["rule_irr_pct"] > long["old_rule_irr_pct"] > 5.0
 
+    # A dated last row is a part month, valued on that day rather than at month end.
+    path.write_text("\n".join(lines).replace("2021-12,", "2021-12-18,") + "\n", encoding="utf-8")
+    long, short = _load_new_rule_panels(path)
+    assert long["dates"][-2:] == [date(2021, 11, 30), date(2021, 12, 18)]
+    assert short["dates"][-1] == date(2021, 12, 18)
+
     out = generate_new_rule_chart([long, short], tmp_path / "chart.png")
     assert out.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
 

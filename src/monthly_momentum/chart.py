@@ -1541,7 +1541,9 @@ def generate_new_rule_chart(
             dates,
             cash,
             panel_title=f"{len(dates) // 12} years ({dates[0].year}–{dates[-1].year})",
-            panel_subtitle=f"{_format_compact_value('$', cash[-1])} put in",
+            panel_subtitle=(
+                f"{_format_compact_value('$', cash[-1])} put in, to {dates[-1]:%-d %b %Y}"
+            ),
             currency_symbol="$",
             show_events=bool(panel["show_events"]),
         )
@@ -1550,8 +1552,8 @@ def generate_new_rule_chart(
         f"New rule vs old rule vs the US market, ${monthly_amount:,.0f} a month",
         "New: Quality + 1-Year Smooth Momentum Top 3 · Old: 3-year return Top 3, never sold · "
         "Market: tracker of the 500 largest US companies (all after fees, dividends reinvested)",
-        "Source: CRSP & Compustat via WRDS, incl. delisted companies. Backtest on the data used "
-        "to choose the rule. Not financial advice.",
+        "Source: CRSP & Compustat via WRDS to Dec 2025, then Yahoo Finance. Backtest; data to 2025 "
+        "was used to choose the rule. Not financial advice.",
         left=0.052,
     )
     fig.subplots_adjust(left=0.052, right=0.875, top=0.765, bottom=0.115, wspace=0.5)
@@ -1630,7 +1632,7 @@ def generate_strategy_holdings_chart(
         "What each strategy held, and which stocks made the money",
         f"$100 a month, {months[0].year}–{months[-1].year} · colors match the stocks named on the "
         "right · grey = everything else · left-hand charts share one scale",
-        "Source: CRSP & Compustat via WRDS, incl. delisted companies. Profit includes stocks "
+        "Source: CRSP & Compustat via WRDS to Dec 2025, then Yahoo Finance. Profit includes stocks "
         "later sold. Backtest, not a live record. Not financial advice.",
         left=0.062,
     )
