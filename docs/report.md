@@ -81,6 +81,44 @@ Retention zone (Top 20%): 1-Yr Q+M rank <= `100` or 3-Yr Q+M rank <= `99`.
 
 - **UK FTSE 100 Top 3 (2026-12):** **PSON.L** (Pearson plc, score `84.8`, 12–1m `+30.34%`), **ITH.L** (Ithaca Energy, score `81.7`, 12–1m `+74.76%`), **BA.L** (BAE Systems, score `79.8`, 12–1m `+25.44%`) — see Deep Dive 3 below.
 
+## Backtests
+
+### New rule, US shares since 1966
+
+| Return per year, starting fresh | New rule | Old rule | US tracker |
+| :--- | ---: | ---: | ---: |
+| Since 1966, to 18 Dec 2026 | **16.5%** | 11.7% | 11.1% |
+| Since 2006, to 18 Dec 2026 | **21.6%** | 18.2% | 13.0% |
+| 1966–1975 | -0.6% | -8.2% | **2.3%** |
+| 1976–1985 | **16.3%** | 13.4% | 15.9% |
+| 1986–1995 | **22.0%** | 15.7% | 14.5% |
+| 1996–2005 | **10.6%** | 2.5% | 5.4% |
+| 2006–2015 | **15.3%** | 15.0% | 10.1% |
+| 2016–2025 | 28.1% | **34.3%** | 15.5% |
+| 2026, to 18 Dec | -7.0% | -38.4% | **3.3%** |
+| Worst drop, 1966–2026 | -61% | -80% | **-50%** |
+
+Prices and accounts come from CRSP and Compustat up to December 2025 (26,957 US stocks, including delisted ones) and from Yahoo Finance for 2026. In 2026, `$100` a month from January (`$1,200`) became `$1,157` (new rule), `$949` (old rule) and `$1,220` (tracker). The biggest drag on the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the year, which fell 27%. The live picks use the same formula and accounting delay, but choose from index lists (S&P 500, MSCI ACWI) rather than the 500 largest US companies, so they can still differ.
+
+### Old rule, by market
+
+The world and UK tests below use the old rule (best three 3-year returns, held without stop-losses), because past accounts for those markets aren't available. Outside the US they leave out companies that failed.
+
+| Universe | 2017–2026 | 2006–2026 | Worst drop |
+| :--- | ---: | ---: | ---: |
+| **All World — UK-accessible** (968 stocks) | $38,717 (26.6%/yr) | — | -47% |
+| **US S&P 500** (663 stocks, incl. delisted) | $38,420 (26.5%/yr) | $340,385 (21.1%/yr) | -66% |
+| All World — full ACWI (2079 stocks) | $38,630 (26.6%/yr) | — | -38% |
+| UK FTSE 100 (100 stocks, GBP) | £18,082 (11.1%/yr) | — | -38% |
+| *S&P 500 tracker* | $21,840 (14.7%/yr) | $118,406 (13.1%/yr) | — |
+| *ACWI ETF* | $19,482 (12.4%/yr) | — | — |
+
+![$100/month: Top 3 vs S&P 500 and ACWI trackers](../assets/hero_vs_sp500.png)
+
+![Which shares the $100/month backtests ended up owning](../assets/stock_contribution.png)
+
+Returns come from a few multi-baggers held through deep falls, so the five largest holdings end up at 70–75% of the portfolio.
+
 ## Why the other approaches fell short
 
 The comparisons below draw on the historical backtests. The US, UK, and international results are collected in [docs/research.md](research.md).

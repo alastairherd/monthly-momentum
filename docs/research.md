@@ -89,3 +89,44 @@ On a **time-weighted return (TWR)** basis (`2006–2025` US large caps):
 - **As an S&P 500 replacement:** **3/10** — excessive single-stock concentration, regional failures (Japan/Korea), and `−65%` to `−76%` drawdowns.
 - **As a satellite slice (e.g., ~20% of equity portfolio inside a UK Stocks & Shares ISA):** **6/10** — captures individual-investor concentration advantage tax-free with low costs (`0.15%` US FX / `0.50%` UK stamp duty) alongside a core global/S&P tracker, evaluated over 5+ years.
 - **Broker API note:** Trading 212's API (`Invest` and `Stocks ISA`, beta) supports orders, positions, and account state, but provides **no historical price or candle endpoints** — historical price feeds must come from public datasets (`yfinance`, Hugging Face/Norgate/EODHD) or screeners (Finviz, Market Chameleon).
+
+## 7. Tests of the Current Rule (1966–2025, US)
+
+These use the CRSP and Compustat study behind the current rule: the 500 largest US companies each month, including ones later delisted, `$100` a month, yearly money-weighted returns. Sections 1–6 cover the older 3-year rule.
+
+### When to use new accounts
+
+The backtest waits 6 months after the year end so that it never uses figures before they were published. "Announced" uses the real earnings dates.
+
+| Accounts used | Since 1966 | Since 2006 | Worst drop since 1966 |
+| :--- | ---: | ---: | ---: |
+| **6 months after year end (current)** | **17.2%** | **24.4%** | -61% |
+| 3 months after | 17.1% | 24.7% | -61% |
+| 4 months after | 17.2% | 24.8% | -63% |
+| 9 months after | 16.7% | 23.0% | -60% |
+| 12 months after | 17.0% | 23.0% | -63% |
+| Annual results, from the month announced | 17.2% | 24.8% | -57% |
+| Last four quarters, from the month announced | 17.0% | 24.4% | -61% |
+
+The differences are too small to act on, so the 6-month wait stays.
+
+### Adding debt or liabilities
+
+| Version | Since 1966 | Since 2006 | Worst drop since 1966 |
+| :--- | ---: | ---: | ---: |
+| **Current rule** | **17.2%** | **24.4%** | **-61%** |
+| Low liabilities as 10% of the score | 15.3% | 23.5% | -70% |
+| Liabilities as a third of the quality half | 13.9% | 19.1% | -73% |
+| Debt as a third of the quality half | 13.9% | 20.5% | -83% |
+| Debt minus cash as a third of the quality half | 13.5% | 20.6% | -78% |
+| Liabilities instead of gross margin | 12.8% | 17.9% | -76% |
+| Liabilities instead of gross profit / assets | 13.3% | 20.3% | -74% |
+| Exclude the 20% with the most liabilities | 16.6% | 24.3% | -67% |
+| Exclude the 20% with the most debt | 15.5% | 21.5% | -69% |
+| Exclude companies that owe more than they own | 16.8% | 24.1% | -63% |
+
+The current picks already had liabilities of 47% of assets on average, against 58% for a typical company in the group, and held more cash than debt.
+
+### "Still climbing" filter
+
+Skipping shares that had recently fallen made 16.8–17.2% a year across every version tried, against 17.2% without it.

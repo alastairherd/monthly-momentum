@@ -434,8 +434,8 @@ def test_rebuild_public_reports_with_fundamentals_switches_recommendations(
 
     readme_text = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert "| US S&P 500 | 2026-01 | **QM1**, **QM2**, **QM3** |" in readme_text
-    assert "**Rule:** Quality + 1-Year Smooth Momentum" in readme_text
-    assert "60-year Wharton CRSP + Compustat study" in readme_text
+    assert "annual accounts for years ending by 2025-06" in readme_text
+    assert "50% smooth 1-year momentum" in readme_text
     assert "Rule 6" not in readme_text
 
     report_text = (tmp_path / "docs" / "report.md").read_text(encoding="utf-8")

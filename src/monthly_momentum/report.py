@@ -80,6 +80,11 @@ NEW_RULE_DECADE_TABLE = [
     "| 2026, to 18 Dec | -7.0% | -38.4% | **3.3%** |",
     "| Worst drop, 1966–2026 | -61% | -80% | **-50%** |",
 ]
+NEW_RULE_SUMMARY_TABLE = [
+    row
+    for row in NEW_RULE_DECADE_TABLE
+    if row.startswith(("| Return", "| :---", "| Since", "| 2026", "| Worst"))
+]
 
 _ORDERED_VARIANT_LABELS: tuple[str, ...] = (
     "Aggressive (Top 1)",
@@ -452,15 +457,56 @@ def _render_live_section(lines: list[str], *, has_live_chart: bool) -> None:
     )
     lines.append("")
     lines.append(
-        "The real portfolio, tracked forward from 25 Nov 2026: `$100` a month split equally "
-        "across the All World — UK-accessible Top 3, against the same cash in the ACWI ETF. "
-        "Updated after every US market close. Buys from `2027-01` onward follow the updated "
-        "Quality + 1-Year Smooth Momentum rules below."
+        "My real portfolio since 25 Nov 2026: `$100` a month across the All World — UK-accessible "
+        "Top 3, against the same cash in the ACWI ETF. Updated after every US close. November and "
+        "December 2026 were bought under the old rule; the current rule applies from `2027-01`."
     )
     lines.append("")
 
 
-def _render_backtest_summary(
+def _render_backtest_summary(lines: list[str], hero_stats: dict[str, Any] | None) -> None:
+    stats = hero_stats or {}
+    lines.extend(
+        [
+            "## Backtest",
+            "",
+            "`$100` a month in US shares, 1966 to 18 December 2026, including companies that later "
+            "failed. **New rule** is the one used here, **old rule** bought the three best 3-year "
+            "returns and never sold, and the **tracker** holds the 500 largest US companies.",
+            "",
+        ]
+    )
+    if stats.get("has_new_rule_chart"):
+        lines.extend(
+            [
+                "![New rule vs old rule vs US tracker: $100/month since 1966 and since 2006]"
+                f"({NEW_RULE_CHART})",
+                "",
+                *NEW_RULE_SUMMARY_TABLE,
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            "Up to 2025, the new rule beat the tracker in 76% of 3-year, 94% of 10-year and all "
+            "20-year periods. In 2026 it lost money while the tracker rose.",
+            "",
+        ]
+    )
+    if stats.get("has_strategy_holdings_chart"):
+        lines.extend(
+            [
+                "![What the new rule, old rule and US tracker held since 2006, and which stocks "
+                f"made the profit]({STRATEGY_HOLDINGS_CHART})",
+                "",
+            ]
+        )
+    lines.extend(
+        ["[Results by decade, and the old rule's UK and world tests](docs/report.md#backtests)", ""]
+    )
+
+
+def _render_backtest_detail(
     lines: list[str],
     *,
     summary: dict[str, Any],
@@ -480,49 +526,29 @@ def _render_backtest_summary(
         rate = f" ({xirr:.1f}%/yr)" if xirr is not None else ""
         return f"{symbol}{value:,.0f}{rate}"
 
-    lines.append("## Backtests")
-    lines.append("")
-    lines.append(
-        "**New rules (60-year Wharton CRSP + Compustat study, 1966–2025, 26,957 US stocks incl. "
-        "delistings & NVDA, 6-month accounting lag):** `$100/mo` into the Quality + 1-Year Smooth "
-        "Momentum Top 3 with a 6-month forgiving 1-Yr or 3-Yr Top-20% exit and 25% cap returned "
-        "**17.2%/yr** over 60 years (**24.4%/yr** in `2006–2025`), beating a Top-500 US ETF "
-        "(`11.2%/yr` 60y / `13.4%/yr` 20y) in **76%** of 3-year, **94%** of 10-year, and **100%** "
-        "of 20-year windows."
-    )
-    lines.append("")
+    lines.extend(["## Backtests", ""])
     if (hero_stats or {}).get("has_new_rule_chart"):
+        lines.extend(["### New rule, US shares since 1966", "", *NEW_RULE_DECADE_TABLE, ""])
         lines.append(
-            "![New rule vs old rule vs US tracker: $100/month since 1966 and since 2006]"
-            + f"({NEW_RULE_CHART})"
+            "Prices and accounts come from CRSP and Compustat up to December 2025 (26,957 US "
+            "stocks, including delisted ones) and from Yahoo Finance for 2026. In 2026, `$100` a "
+            "month from January (`$1,200`) became `$1,157` (new rule), `$949` (old rule) and "
+            "`$1,220` (tracker). The biggest drag on the new rule's 2006 portfolio was AppLovin, "
+            "38% of it at the start of the year, which fell 27%. The live picks use the same "
+            "formula and accounting delay, but choose from index lists (S&P 500, MSCI ACWI) "
+            "rather than the 500 largest US companies, so they can still differ."
         )
         lines.append("")
-        lines.extend(NEW_RULE_DECADE_TABLE)
-        lines.append("")
-        lines.append(
-            "The charts and table carry the study on to 18 December 2026 using public Yahoo "
-            "Finance prices (the licensed data stops at December 2025). Both rules lost money "
-            "in 2026 while the tracker rose: `$100` a month put in from January became `$1,157` "
-            "(new rule), `$949` (old rule) and `$1,220` (tracker) from `$1,200`. The biggest "
-            "drag on the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the "
-            "year, which fell 27%. The live picks use the same formula and accounting delay, "
-            "but buy from index lists (S&P 500, MSCI ACWI) rather than the 500 largest US "
-            "companies, so they can still differ: for December 2026 the study picks EXEL and "
-            "GKOS, which are not in the S&P 500."
-        )
-        lines.append("")
-    if (hero_stats or {}).get("has_strategy_holdings_chart"):
-        lines.append(
-            "![What the new rule, old rule and US tracker held since 2006, and which stocks "
-            f"made the profit]({STRATEGY_HOLDINGS_CHART})"
-        )
-        lines.append("")
-    lines.append(
-        "Because point-in-time Yahoo fundamentals capture started in `2026-12`, the Yahoo/ACWI "
-        "tables and charts below still show the **legacy price-only 3-year momentum** backtests "
-        "(`$100/mo` into the Top 3, held without stop-losses):"
+    lines.extend(
+        [
+            "### Old rule, by market",
+            "",
+            "The world and UK tests below use the old rule (best three 3-year returns, held "
+            "without stop-losses), because past accounts for those markets aren't available. "
+            "Outside the US they leave out companies that failed.",
+            "",
+        ]
     )
-    lines.append("")
 
     c9 = (hero_stats or {}).get("common_9y") or {}
     gs = global_summary or {}
@@ -607,26 +633,21 @@ def _render_how_it_works(lines: list[str]) -> None:
     lines.append("")
     lines.extend(
         [
-            "1. Score every eligible index member by percentile across three metrics using prices "
-            "to the end of the previous month and annual accounts at least 6 months old (the same "
-            "timing as the backtest): "
-            "**50% smooth 1-year momentum** (12-minus-1 month total return divided by 12-month "
-            "monthly volatility, floor 2%), **25% gross margin**, and **25% gross profit to total "
-            "assets**.",
-            "2. On the first trading day of each month, split the month's deposit equally across "
-            "the **top 3**. Names already held are bought again (unless already at the 25% cap). "
-            "If your broker doesn't offer one as a real share, take the next-ranked name.",
-            "3. Never sell on a falling price — no stop-losses. Takeover cash goes into the next "
-            "month's buys.",
-            "4. Every **6 months**, check each holding's rank on both **1-year** and **3-year** "
-            "Quality + Momentum: keep it while **either** rank stays in the **top 20%** of its "
-            "universe (top 100 in the S&P 500); sell only if it falls outside the top 20% on "
-            "**both**, rolling proceeds into the next month's top 3.",
-            "5. After year 2, at the same 6-month check, trim any single holding above **25%** "
-            "back to 25% and roll the excess into that month's top 3.",
+            "1. **Score** every share in the index out of 100: 50% smooth 1-year momentum (return "
+            "over the year, skipping the latest month, divided by volatility), 25% gross margin "
+            "and 25% gross profit to total assets. Each is ranked against the rest of the index.",
+            "2. **Buy** the top 3 in equal amounts on the first trading day of each month, even if "
+            "already held (unless at the 25% cap). Skip any your broker doesn't offer as a real "
+            "share and take the next.",
+            "3. **Never sell because the price fell.** Takeover cash goes into the next month's "
+            "buys.",
+            "4. **Every 6 months**, keep a holding while its 1-year **or** 3-year score is in the "
+            "top 20%. Sell it only when both are outside.",
+            "5. **After year 2**, trim anything above 25% of the portfolio back to 25% at the same "
+            "check. Sale money goes into the next top 3.",
             "",
-            "Details: [rules](docs/rules.md) · [research](docs/research.md) · "
-            "[full report with rankings, variants and history](docs/report.md)",
+            "More: [exact rules](docs/rules.md) · [research](docs/research.md) · "
+            "[full report](docs/report.md)",
             "",
         ]
     )
@@ -690,16 +711,12 @@ def _render_picks_overview(
     global_summary: dict[str, Any] | None,
 ) -> None:
     lines.extend(["## This month's picks", ""])
-    lines.append(f"**Latest window:** {summary['latest_window']}.")
+    status = [f"**Buying month:** {summary['latest_window']}."]
     if updated_on := summary.get("picks_updated_on"):
-        lines.append(f"**Last updated:** {updated_on} (UTC).")
-    if summary.get("ranking_rule") == QUALITY_MOMENTUM_RULE:
-        fund_m = summary.get("fundamentals_month") or summary["latest_window"]
-        lines.append(
-            "**Rule:** Quality + 1-Year Smooth Momentum (50% smooth 12–1m return, "
-            "25% gross margin, 25% gross profit / assets, from annual accounts for years "
-            f"ending by {fund_m})."
-        )
+        status.append(f"**Last updated:** {updated_on} (UTC).")
+    if summary.get("ranking_rule") == QUALITY_MOMENTUM_RULE and summary.get("fundamentals_month"):
+        status.append(f"Uses annual accounts for years ending by {summary['fundamentals_month']}.")
+    lines.append(" ".join(status))
     lines.extend(["", "| Universe | Window | Top 3 |", "| :--- | :--- | :--- |"])
 
     markets = global_summary or {}
@@ -722,9 +739,8 @@ def _render_picks_overview(
                 "",
                 "### Buy list with backups (All World — UK-accessible)",
                 "",
-                "Buy the first three you can hold as real shares in your ISA. If one is missing "
-                "or offered only as a CFD, skip it and take the next in line. Search by company "
-                "name, because a broker may list it under a different ticker or exchange.",
+                "Buy the first three you can hold as real shares in your ISA. Search by company "
+                "name, because a broker may list a share under another ticker or exchange.",
                 "",
                 "| Rank | Company | Ticker | Home exchange country | Role |",
                 "| :---: | :--- | :--- | :--- | :--- |",
@@ -740,12 +756,8 @@ def _render_picks_overview(
     lines.extend(
         [
             "",
-            "[Rankings and returns](docs/report.md#latest-pick-details)",
-            "",
-            "**Get each month's picks by email:** at the top of the repo page, click "
-            "**Watch → Custom**, tick **Releases**, then **Apply**. GitHub sends one notification "
-            "when new picks are published on the 1st; the daily live-tracker updates don't "
-            "notify. For a feed reader, use "
+            "[Scores and returns](docs/report.md#latest-pick-details) · **Email alerts:** click "
+            "**Watch → Custom → Releases** at the top of the repo page, or follow "
             "[releases.atom](https://github.com/alastairherd/monthly-momentum/releases.atom).",
             "",
         ]
@@ -1662,25 +1674,14 @@ def _render_deep_dive_sections(
 
 def _render_readme_block(
     summary: dict[str, Any],
-    variants: dict[str, BacktestResult],
     global_summary: dict[str, Any] | None = None,
-    us_alloc_std: dict[str, Any] | None = None,
-    global_alloc: dict[str, Any] | None = None,
     hero_stats: dict[str, Any] | None = None,
     has_live_chart: bool = False,
 ) -> str:
     lines: list[str] = []
     _render_picks_overview(lines, summary, global_summary)
     _render_live_section(lines, has_live_chart=has_live_chart)
-    _render_backtest_summary(
-        lines,
-        summary=summary,
-        variants=variants,
-        global_summary=global_summary,
-        us_alloc_std=us_alloc_std,
-        global_alloc=global_alloc,
-        hero_stats=hero_stats,
-    )
+    _render_backtest_summary(lines, hero_stats)
     _render_how_it_works(lines)
     return "\n".join(lines)
 
@@ -1702,6 +1703,7 @@ def _render_full_report(
     us_alloc_std: dict[str, Any] | None = None,
     global_alloc: dict[str, Any] | None = None,
     funding_comparison: dict[str, Any] | None = None,
+    hero_stats: dict[str, Any] | None = None,
 ) -> str:
     """Render ``docs/report.md``: the detailed rankings, variants, and history tables."""
     lines: list[str] = [
@@ -1716,6 +1718,15 @@ def _render_full_report(
         summary=summary,
         latest_ranking=latest_ranking,
         global_summary=global_summary,
+    )
+    _render_backtest_detail(
+        lines,
+        summary=summary,
+        variants=variants,
+        global_summary=global_summary,
+        us_alloc_std=us_alloc_std,
+        global_alloc=global_alloc,
+        hero_stats=hero_stats,
     )
     _render_rejected_alternatives(lines)
     _render_deep_dive_sections(
@@ -2397,10 +2408,7 @@ def rebuild_public_reports(
     readme_path = root_dir / "README.md"
     readme_block = _render_readme_block(
         summary=summary_payload,
-        variants=variants,
         global_summary=global_summary_dict,
-        us_alloc_std=us_alloc_std,
-        global_alloc=global_alloc_dict,
         hero_stats=hero_stats_payload,
         has_live_chart=(root_dir / "assets" / "live_tracker.png").exists(),
     )
@@ -2425,6 +2433,7 @@ def rebuild_public_reports(
             us_alloc_std=us_alloc_std,
             global_alloc=global_alloc_dict,
             funding_comparison=funding_comparison_payload,
+            hero_stats=hero_stats_payload,
         ),
         encoding="utf-8",
     )

@@ -43,4 +43,4 @@ Adding a pause before acting on a stop-loss didn't rescue it: 4.1–10.4% a year
 5. **Staged selling.** Selling on a crash hurt. Removing laggards gradually did not: selling in thirds once a share has spent 6, 7 and 8 years outside the top 10 is the one exit rule that sometimes helped. It stays optional.
 6. **Other countries and a global pool.** To check it wasn't just a US effect, I tested 16 markets and a global pool where each month's winners can come from anywhere, converted to one currency.
 
-The result is the rule in the README: buy the top three winners each month and hold them, optionally tapering out of long-faded names after six to eight years. The numbers behind each step are in [research.md](research.md), and the exact rules are in [rules.md](rules.md).
+That gave the old rule: buy the top three 3-year winners each month and hold them. In December 2026 a test on 60 years of US data replaced it with the current rule in the README, which ranks by profitability and 1-year momentum. The numbers behind each step are in [research.md](research.md), and the exact rules are in [rules.md](rules.md).
