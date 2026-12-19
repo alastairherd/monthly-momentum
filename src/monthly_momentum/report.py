@@ -32,6 +32,7 @@ from monthly_momentum.chart import (
     generate_new_rule_chart,
     generate_performance_chart,
     generate_stock_contribution_chart,
+    generate_strategy_holdings_chart,
 )
 from monthly_momentum.holdings import (
     apply_monthly_run_to_holdings,
@@ -62,6 +63,8 @@ BENCHMARK_RELATIVE_CHART = "assets/performance_vs_benchmark.png"
 NEW_RULE_CHART = "assets/new_rule_vs_market.png"
 # Saved monthly values from the licensed CRSP + Compustat study, which cannot be rebuilt here.
 NEW_RULE_DATA = "data/research/quality_momentum_60y.csv"
+STRATEGY_HOLDINGS_CHART = "assets/strategy_holdings.png"
+STRATEGY_HOLDINGS_DATA = "data/research/strategy_holdings_20y.json"
 NEW_RULE_DECADE_TABLE = [
     "| Return per year, starting fresh | New rule | Old rule | US tracker |",
     "| :--- | ---: | ---: | ---: |",
@@ -493,6 +496,12 @@ def _render_backtest_summary(
         )
         lines.append("")
         lines.extend(NEW_RULE_DECADE_TABLE)
+        lines.append("")
+    if (hero_stats or {}).get("has_strategy_holdings_chart"):
+        lines.append(
+            "![What the new rule, old rule and US tracker held over 20 years, and which stocks "
+            f"made the profit]({STRATEGY_HOLDINGS_CHART})"
+        )
         lines.append("")
     lines.append(
         "Because point-in-time Yahoo fundamentals capture started in `2026-12`, the Yahoo/ACWI "
@@ -2312,7 +2321,16 @@ def rebuild_public_reports(
     new_rule_csv = root_dir / NEW_RULE_DATA
     if new_rule_csv.exists():
         generate_new_rule_chart(_load_new_rule_panels(new_rule_csv), root_dir / NEW_RULE_CHART)
+    holdings_json = root_dir / STRATEGY_HOLDINGS_DATA
+    if holdings_json.exists():
+        study = json.loads(holdings_json.read_text(encoding="utf-8"))
+        generate_strategy_holdings_chart(
+            [date(int(m[:4]), int(m[5:7]), 1) for m in study["months"]],
+            study["strategies"],
+            root_dir / STRATEGY_HOLDINGS_CHART,
+        )
     hero_stats_payload: dict[str, Any] = {
+        "has_strategy_holdings_chart": holdings_json.exists(),
         "common_9y": common_9y_stats,
         "has_new_rule_chart": new_rule_csv.exists(),
     }

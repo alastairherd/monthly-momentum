@@ -1560,6 +1560,86 @@ def generate_new_rule_chart(
     return output_path
 
 
+def generate_strategy_holdings_chart(
+    months: Sequence[date], strategies: Sequence[Mapping[str, Any]], output_path: Path
+) -> Path:
+    """One row per strategy: holdings by value, holdings by share, and each stock's profit share.
+
+    Each strategy holds ``label``, ``total`` (monthly value), ``other_count`` and ``stocks``
+    (``name``, ``profit_pct`` and monthly ``values``, most profitable first).
+    """
+    if not strategies:
+        raise ValueError("Cannot render the strategy holdings chart without strategies.")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    names = list(dict.fromkeys(s["name"] for strat in strategies for s in strat["stocks"]))
+    palette = (*HERO_BAND_COLORS, "#B0567A", "#4F6D7A")
+    colors = {name: palette[i % len(palette)] for i, name in enumerate(names)}
+    max_value = max(max(strat["total"]) for strat in strategies)
+    x_nums: Any = mdates.date2num(months)
+
+    fig = plt.figure(figsize=(14.0, 3.6 * len(strategies) + 1.5), dpi=180, facecolor=PAPER_BG)
+    gs = fig.add_gridspec(len(strategies), 3, width_ratios=(1.0, 1.0, 0.8))
+    for row, strat in enumerate(strategies):
+        total = [float(v) for v in strat["total"]]
+        # Most profitable stock sits at the bottom, where its shape is easiest to read.
+        stacks = [[float(v) for v in s["values"]] for s in strat["stocks"]]
+        stacks.append([max(0.0, t - sum(v)) for t, *v in zip(total, *stacks, strict=True)])
+        band_colors = [*(colors[s["name"]] for s in strat["stocks"]), OTHER_BAND_COLOR]
+        shares = [[v / t * 100.0 for v, t in zip(vals, total, strict=True)] for vals in stacks]
+        end_value = _format_compact_value("$", total[-1])
+
+        for col, (series, top, title) in enumerate(
+            (
+                (stacks, max_value * 1.05, f"{strat['label']}: grew to {end_value}"),
+                (shares, 100.0, "Share of the portfolio"),
+            )
+        ):
+            ax = fig.add_subplot(gs[row, col])
+            _style_editorial_axis(ax)
+            ax.stackplot(x_nums, series, colors=band_colors, linewidth=0.0, zorder=2)
+            ax.set_xlim(float(x_nums[0]), float(x_nums[-1]))
+            ax.xaxis_date()
+            ax.set_ylim(0.0, top)
+            ax.xaxis.set_major_locator(mdates.YearLocator(base=4))
+            ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+            if col == 0:
+                ax.yaxis.set_major_formatter(_make_currency_formatter("$"))
+            else:
+                ax.yaxis.set_major_formatter(mticker.PercentFormatter(decimals=0))
+            ax.set_title(title, loc="left", fontsize=10.5, fontweight="bold", color=INK_DARK)
+
+        ax = fig.add_subplot(gs[row, 2])
+        _style_editorial_axis(ax, show_bottom=False)
+        ax.yaxis.grid(False)
+        pcts = [float(s["profit_pct"]) for s in strat["stocks"]]
+        pcts.append(100.0 - sum(pcts))
+        labels = [s["name"] for s in strat["stocks"]] + [f"{strat['other_count']} others"]
+        spots = list(range(len(pcts)))
+        ax.barh(spots, pcts, color=band_colors, height=0.68, zorder=2)
+        for spot, pct in zip(spots, pcts, strict=True):
+            ax.text(pct + 1.5, spot, f"{pct:.0f}%", va="center", fontsize=9.0, color=INK_DARK)
+        ax.set_yticks(spots, labels)
+        ax.tick_params(axis="y", colors=INK_DARK)
+        ax.set_ylim(len(pcts) - 0.5, -0.5)
+        ax.set_xlim(0.0, 100.0)
+        ax.set_xticks([])
+        ax.set_title("Who made the profit", loc="left", fontsize=10.5, fontweight="bold")
+
+    _draw_top_rule_and_headers(
+        fig,
+        "What each strategy held, and which stocks made the money",
+        f"$100 a month, {months[0].year}–{months[-1].year} · colors match the stocks named on the "
+        "right · grey = everything else · left-hand charts share one scale",
+        "Source: CRSP & Compustat via WRDS, incl. delisted companies. Profit includes stocks "
+        "later sold. Backtest, not a live record. Not financial advice.",
+        left=0.062,
+    )
+    fig.subplots_adjust(left=0.062, right=0.985, top=0.845, bottom=0.07, wspace=0.24, hspace=0.36)
+    fig.savefig(output_path, dpi=180, facecolor=PAPER_BG)
+    plt.close(fig)
+    return output_path
+
+
 def _squarify(values: Sequence[float], x: float, y: float, w: float, h: float) -> list[tuple]:
     """Squarified treemap layout: returns (x, y, w, h) per value, in input order."""
     total = float(sum(values))

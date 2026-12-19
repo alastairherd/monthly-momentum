@@ -261,3 +261,21 @@ def test_new_rule_chart_from_saved_study(tmp_path: Path) -> None:
 
     out = generate_new_rule_chart([long, short], tmp_path / "chart.png")
     assert out.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+def test_strategy_holdings_chart(tmp_path: Path) -> None:
+    from monthly_momentum.chart import generate_strategy_holdings_chart
+
+    months = [date(2020 + i // 12, i % 12 + 1, 1) for i in range(24)]
+    stock = {"name": "Alpha", "profit_pct": 60.0, "values": [50.0 * (i + 1) for i in range(24)]}
+    strategy = {
+        "label": "New rule",
+        "total": [100.0 * (i + 1) for i in range(24)],
+        "stocks": [stock],
+        "other_count": 3,
+    }
+    out = generate_strategy_holdings_chart(months, [strategy], tmp_path / "holdings.png")
+    assert out.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+
+    with pytest.raises(ValueError, match="without strategies"):
+        generate_strategy_holdings_chart(months, [], tmp_path / "empty.png")

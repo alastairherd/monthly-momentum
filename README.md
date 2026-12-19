@@ -77,6 +77,8 @@ The real portfolio, tracked forward from 25 Nov 2026: `$100` a month split equal
 | 2016–2025 | 28.1% | **34.3%** | 15.5% |
 | Worst drop, 1966–2025 | -61% | -80% | **-50%** |
 
+![What the new rule, old rule and US tracker held over 20 years, and which stocks made the profit](assets/strategy_holdings.png)
+
 Because point-in-time Yahoo fundamentals capture started in `2026-12`, the Yahoo/ACWI tables and charts below still show the **legacy price-only 3-year momentum** backtests (`$100/mo` into the Top 3, held without stop-losses):
 
 | Universe | 2017–2026 | 2006–2026 | Worst drop |
