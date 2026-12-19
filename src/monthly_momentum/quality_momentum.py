@@ -16,6 +16,11 @@ QUALITY_MOMENTUM_RULE = "quality_momentum_1y"
 LEGACY_MOMENTUM_RULE = "momentum_3y_legacy"
 DEFAULT_VOL_FLOOR = 0.02
 DEFAULT_RETENTION_PCT = 20.0
+# Same accounting timing as the CRSP + Compustat study: a year's accounts are used from 6 months
+# after the year end, for up to 24 months.
+ANNUAL_ACCOUNTS_FILE = "annual_accounts.csv"
+ACCOUNTS_LAG_MONTHS = 6
+ACCOUNTS_MAX_AGE_MONTHS = ACCOUNTS_LAG_MONTHS + 24
 
 QM_RANKING_COLUMNS: list[str] = [
     "month",
@@ -146,54 +151,33 @@ def _parse_finite_float(raw: str | None) -> float | None:
     return val if math.isfinite(val) else None
 
 
-def load_fundamentals_for_window(
-    paths: Sequence[Path],
-    target_month: str,
-    max_age_months: int = 6,
-) -> tuple[str | None, dict[str, tuple[float, float]]]:
-    """Load newest valid ``(gross_margin, gp_to_assets)`` snapshot within ``max_age_months``."""
-    target_norm = normalize_month(target_month)
-    per_path: list[dict[str, dict[str, tuple[float, float]]]] = []
+def load_annual_accounts(
+    path: Path, signal_month: str
+) -> tuple[str, dict[str, tuple[float, float]]]:
+    """Load the ``(gross_margin, gp_to_assets)`` the tested rule would have used that month.
 
-    for path in paths:
-        if not path.exists():
-            continue
-        by_month: dict[str, dict[str, tuple[float, float]]] = {}
+    Each company gets its newest full-year accounts that ended at least ``ACCOUNTS_LAG_MONTHS``
+    before ``signal_month``, dropped once they are ``ACCOUNTS_MAX_AGE_MONTHS`` old. Also returns
+    the latest year-end month allowed.
+    """
+    signal = normalize_month(signal_month)
+    cutoff = add_months(signal, -ACCOUNTS_LAG_MONTHS)
+    newest: dict[str, tuple[str, float, float]] = {}
+    if path.exists():
         with path.open("r", encoding="utf-8-sig", newline="") as fh:
             for row in csv.DictReader(fh):
-                m_raw = (row.get("snapshot_month") or "").strip()
-                tk_raw = (row.get("ticker") or "").strip()
-                if not m_raw or not tk_raw:
-                    continue
-                try:
-                    m_norm = normalize_month(m_raw)
-                except ValueError:
-                    continue
-                age = months_between(m_norm, target_norm)
-                if age < 0 or age > max_age_months:
-                    continue
+                key = ticker_match_key((row.get("ticker") or "").strip())
+                period_end = (row.get("period_end") or "").strip()
                 gm = _parse_finite_float(row.get("gross_margin"))
                 gpa = _parse_finite_float(row.get("gp_to_assets"))
-                if gm is None or gpa is None:
+                if not key or not period_end or gm is None or gpa is None:
                     continue
-                key = ticker_match_key(tk_raw)
-                if key:
-                    by_month.setdefault(m_norm, {})[key] = (gm, gpa)
-        if by_month:
-            per_path.append(by_month)
-
-    if not per_path:
-        return None, {}
-
-    matched_month = max(per_path[0])
-    combined: dict[str, tuple[float, float]] = {}
-    for by_month in reversed(per_path):
-        chosen_month = matched_month if matched_month in by_month else max(by_month)
-        combined.update(by_month[chosen_month])
-
-    if not combined:
-        return None, {}
-    return matched_month, combined
+                age = months_between(normalize_month(period_end[:7]), signal)
+                if not ACCOUNTS_LAG_MONTHS <= age <= ACCOUNTS_MAX_AGE_MONTHS:
+                    continue
+                if key not in newest or period_end > newest[key][0]:
+                    newest[key] = (period_end, gm, gpa)
+    return cutoff, {key: (gm, gpa) for key, (_, gm, gpa) in newest.items()}
 
 
 def _consecutive_adj_returns(

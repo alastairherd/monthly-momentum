@@ -15,11 +15,14 @@ from typer.testing import CliRunner
 from monthly_momentum.cli import app
 from monthly_momentum.fundamentals import (
     FUNDAMENTAL_SNAPSHOT_COLUMNS,
+    AnnualAccount,
     FundamentalRecord,
     FundamentalsRefreshResult,
+    extract_annual_accounts,
     fetch_ticker_fundamentals,
     refresh_fundamentals_snapshots,
     resolve_snapshot_month,
+    update_annual_accounts,
     update_fundamentals_snapshots,
 )
 
@@ -223,6 +226,7 @@ def test_refresh_fundamentals_snapshots_deduplicates_aligns_month_and_guards_cov
             ticker=ticker,
             market_cap=1000.0,
             gross_margin=0.5,
+            annual_accounts=(AnnualAccount("2025-12-31", 0.5, 0.3),),
         )
 
     res = refresh_fundamentals_snapshots(
@@ -241,6 +245,20 @@ def test_refresh_fundamentals_snapshots_deduplicates_aligns_month_and_guards_cov
     assert (data_dir / "fundamentals_snapshots.csv").exists()
     assert (global_dir / "fundamentals_snapshots.csv").exists()
 
+    assert res.us_annual == 2
+    with (data_dir / "annual_accounts.csv").open(encoding="utf-8", newline="") as fh:
+        assert [r["ticker"] for r in csv.DictReader(fh)] == ["AAPL", "AZN.L", "MSFT", "RY.TO"]
+
+    def no_accounts_fetcher(
+        ticker: str, snapshot_month: str, fetched_on: date
+    ) -> FundamentalRecord:
+        return FundamentalRecord(snapshot_month, fetched_on.isoformat(), ticker, market_cap=1.0)
+
+    with pytest.raises(RuntimeError, match="annual accounts coverage too low"):
+        refresh_fundamentals_snapshots(
+            root_dir=tmp_path, as_of=date(2026, 12, 17), fetcher=no_accounts_fetcher
+        )
+
     # Coverage guard raises when US capture drops below threshold.
     def failing_fetcher(
         ticker: str, snapshot_month: str, fetched_on: date
@@ -254,6 +272,53 @@ def test_refresh_fundamentals_snapshots_deduplicates_aligns_month_and_guards_cov
             min_us_coverage_pct=50.0,
             fetcher=failing_fetcher,
         )
+
+
+def test_annual_accounts_match_compustat_definitions(tmp_path: Path) -> None:
+    def statement(rows: dict[str, float]) -> pd.DataFrame:
+        return pd.DataFrame({pd.Timestamp("2025-12-31"): rows})
+
+    assets = statement({"Total Assets": 1_000.0})
+    # Depreciation hidden inside cost of revenue is added back...
+    rows = {"Gross Profit": 600.0, "Cost Of Revenue": 400.0, "Reconciled Depreciation": 50.0}
+    (hidden,) = extract_annual_accounts(statement(rows), assets)
+    assert (hidden.gross_margin, hidden.gp_to_assets) == pytest.approx((0.65, 0.65))
+    # ...but not when the income statement already shows it as its own line.
+    rows["Depreciation And Amortization In Income Statement"] = 50.0
+    (shown,) = extract_annual_accounts(statement(rows), assets)
+    assert shown.gross_margin == pytest.approx(0.60)
+
+    # Depreciation bigger than half the cost of sales must sit elsewhere, so leave it out.
+    rows = {"Gross Profit": 800.0, "Cost Of Revenue": 200.0, "Reconciled Depreciation": 150.0}
+    (pharma,) = extract_annual_accounts(statement(rows), assets)
+    assert pharma.gross_margin == pytest.approx(0.80)
+
+    # Banks have no gross profit: pre-tax profit before overheads, over revenue plus interest paid.
+    bank = statement(
+        {
+            "Operating Revenue": 100.0,
+            "Interest Income": 120.0,
+            "Net Interest Income": 60.0,
+            "Pretax Income": 40.0,
+            "Selling General And Administration": 35.0,
+            "Reconciled Depreciation": 5.0,
+        }
+    )
+    (jpm,) = extract_annual_accounts(bank, assets)
+    assert (jpm.gross_margin, jpm.gp_to_assets) == pytest.approx((80.0 / 160.0, 0.08))
+    assert extract_annual_accounts(None, assets) == ()
+
+    # Years already stored keep their first-seen values.
+    path = tmp_path / "annual_accounts.csv"
+    for margin in (0.50, 0.99):
+        record = FundamentalRecord(
+            "2026-12",
+            "2026-12-17",
+            "AAPL",
+            annual_accounts=(AnnualAccount("2025-09-30", margin, 0.6),),
+        )
+        assert update_annual_accounts(path, [record], date(2026, 12, 17)) == 1
+    assert "AAPL,2025-09-30,0.500000,0.600000,2026-12-17" in path.read_text(encoding="utf-8")
 
 
 def test_cli_fundamentals_command(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

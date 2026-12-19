@@ -53,10 +53,11 @@ from monthly_momentum.normalize import (
     tsx_to_yahoo,
 )
 from monthly_momentum.quality_momentum import (
+    ANNUAL_ACCOUNTS_FILE,
     LEGACY_MOMENTUM_RULE,
     QUALITY_MOMENTUM_RULE,
     QualityMomentumRanking,
-    load_fundamentals_for_window,
+    load_annual_accounts,
     rank_quality_momentum,
     write_qm_ranking_csv,
 )
@@ -820,12 +821,9 @@ def _build_acwi_subsection(
     }
     latest_all_win = all_std.points[-1].window_month
     latest_all_sig = all_std.points[-1].signal_month
-    fund_month, fundamentals = load_fundamentals_for_window(
-        [global_dir / "fundamentals_snapshots.csv", data_dir / "fundamentals_snapshots.csv"],
-        target_month=latest_all_win,
-    )
+    fund_month, fundamentals = load_annual_accounts(data_dir / ANNUAL_ACCOUNTS_FILE, latest_all_sig)
     all_qm: QualityMomentumRanking | None = None
-    if fund_month is not None and fundamentals:
+    if fundamentals:
         cand_all_qm = rank_quality_momentum(
             usd_prices,
             window_month=latest_all_win,
@@ -908,7 +906,7 @@ def _build_acwi_subsection(
     latest_uk_win = uk_std.points[-1].window_month
     latest_uk_sig = uk_std.points[-1].signal_month
     uk_qm: QualityMomentumRanking | None = None
-    if fund_month is not None and fundamentals:
+    if fundamentals:
         cand_uk_qm = rank_quality_momentum(
             uk_prices,
             window_month=latest_uk_win,
@@ -1195,19 +1193,19 @@ def build_global_reports(
     ftse_meta_lookup = {
         ticker_match_key(c.ticker): (c.name, c.sector, "FTSE 100") for c in ftse_constituents
     }
-    ftse_fund_m, ftse_fund = load_fundamentals_for_window(
-        [global_dir / "fundamentals_snapshots.csv"],
-        target_month=ftse_latest_win,
-    )
+    ftse_fund_m, ftse_fund = load_annual_accounts(data_dir / ANNUAL_ACCOUNTS_FILE, ftse_latest_sig)
     ftse_qm: QualityMomentumRanking | None = None
-    if ftse_fund_m is not None and ftse_fund:
+    if ftse_fund:
         cand_ftse_qm = rank_quality_momentum(
             ftse_prices,
             window_month=ftse_latest_win,
             signal_month=ftse_latest_sig,
             fundamentals=ftse_fund,
             fundamentals_month=ftse_fund_m,
-            active_tickers=ftse_tickers,
+            # Investment trusts are funds, which the CRSP study leaves out.
+            active_tickers={
+                c.ticker for c in ftse_constituents if c.sector != "Closed End Investments"
+            },
             meta_by_ticker=ftse_meta_lookup,
             index="FTSE 100",
             top_n=3,

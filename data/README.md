@@ -7,7 +7,8 @@ All public market data, performance trajectories, charts, and mechanistic strate
 - `data/constituents_history.csv` — Historical S&P 500 membership intervals (`fja05680/sp500` back to 1996 + live Wikipedia updates).
 - `data/constituents.csv` — Current S&P 500 index constituents fetched from Wikipedia (`Symbol`, `Security`, `GICS Sector`, `GICS Sub-Industry`, `Date added`).
 - `data/constituent_snapshots.csv` — Monthly point-in-time S&P 500 constituent roster snapshots accumulated across refreshes.
-- `data/fundamentals_snapshots.csv` — Monthly point-in-time US S&P 500 accounting fundamentals (margins, gross profitability, valuation, market cap) accumulated across refreshes.
+- `data/annual_accounts.csv` — Gross margin and gross profit / assets from each company's full-year accounts (US and global). The picks use the newest year that ended at least 6 months before the price month, as the backtest does.
+- `data/fundamentals_snapshots.csv` — Not used for ranking. Monthly point-in-time US S&P 500 accounting fundamentals (margins, gross profitability, valuation, market cap) accumulated across refreshes.
 - `data/monthly_prices.csv` — Completed monthly `close` and dividend/split-adjusted `adj_close` bars (20-year HF + Yahoo ratio-spliced series + `^SP500TR`).
 - `data/rankings/latest.csv` & `data/rankings/history.csv` — Latest Top 10 and full US S&P 500 window history.
 - `data/model_holdings.csv` — Staged-exit tracking log for the US Top 3 model portfolio (matches `templates/holdings.example.csv`).

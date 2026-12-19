@@ -23,14 +23,14 @@ That's why it is a slice of my ISA next to a tracker rather than the whole thing
 
 **Latest window:** 2026-12.
 **Last updated:** 2026-12-17 (UTC).
-**Rule:** Quality + 1-Year Smooth Momentum (50% smooth 12–1m return, 25% gross margin, 25% gross profit / assets; fundamentals snapshot 2026-12).
+**Rule:** Quality + 1-Year Smooth Momentum (50% smooth 12–1m return, 25% gross margin, 25% gross profit / assets, from annual accounts for years ending by 2026-05).
 
 | Universe | Window | Top 3 |
 | :--- | :--- | :--- |
-| All World — UK-accessible | 2026-12 | **SNDK**, **MU**, **ORNBV.HE** |
-| US S&P 500 | 2026-12 | **SNDK**, **MU**, **EBAY** |
-| UK FTSE 100 | 2026-12 | **IHG.L**, **DPLM.L**, **PSON.L** |
-| All World — Full ACWI | 2026-12 | **402340.KS**, **SNDK**, **MU** |
+| All World — UK-accessible | 2026-12 | **ORNBV.HE**, **DEMANT.CO**, **MRK** |
+| US S&P 500 | 2026-12 | **MRK**, **EBAY**, **GILD** |
+| UK FTSE 100 | 2026-12 | **PSON.L**, **ITH.L**, **BA.L** |
+| All World — Full ACWI | 2026-12 | **ALE.WA**, **4911.T**, **ORNBV.HE** |
 
 ### Buy list with backups (All World — UK-accessible)
 
@@ -38,16 +38,16 @@ Buy the first three you can hold as real shares in your ISA. If one is missing o
 
 | Rank | Company | Ticker | Home exchange country | Role |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | SANDISK | SNDK | United States | **Buy** |
-| 2 | MICRON TECHNOLOGY | MU | United States | **Buy** |
-| 3 | ORION CLASS B | ORNBV.HE | Finland | **Buy** |
-| 4 | VAR ENERGI | VAR.OL | Norway | Backup 1 |
-| 5 | DEMANT | DEMANT.CO | Denmark | Backup 2 |
-| 6 | EBAY | EBAY | United States | Backup 3 |
-| 7 | SHARKNINJA | SN | United States | Backup 4 |
-| 8 | NATERA | NTRA | United States | Backup 5 |
-| 9 | MERCK & CO | MRK | United States | Backup 6 |
-| 10 | ALTRIA GROUP | MO | United States | Backup 7 |
+| 1 | ORION CLASS B | ORNBV.HE | Finland | **Buy** |
+| 2 | DEMANT | DEMANT.CO | Denmark | **Buy** |
+| 3 | MERCK & CO | MRK | United States | **Buy** |
+| 4 | EBAY | EBAY | United States | Backup 1 |
+| 5 | GILEAD SCIENCES | GILD | United States | Backup 2 |
+| 6 | EUROFINS SCIENTIFIC | ERF.PA | France | Backup 3 |
+| 7 | ALTRIA GROUP | MO | United States | Backup 4 |
+| 8 | ABBVIE | ABBV | United States | Backup 5 |
+| 9 | ILLUMINA | ILMN | United States | Backup 6 |
+| 10 | SHARKNINJA | SN | United States | Backup 7 |
 
 [Rankings and returns](docs/report.md#latest-pick-details)
 
@@ -78,7 +78,7 @@ The real portfolio, tracked forward from 25 Nov 2026: `$100` a month split equal
 | 2026, to 18 Dec | -7.0% | -38.4% | **3.3%** |
 | Worst drop, 1966–2026 | -61% | -80% | **-50%** |
 
-The charts and table carry the study on to 18 December 2026 using public Yahoo Finance prices (the licensed data stops at December 2025). Both rules lost money in 2026 while the tracker rose: `$100` a month put in from January became `$1,157` (new rule), `$949` (old rule) and `$1,220` (tracker) from `$1,200`. The biggest drag on the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the year, which fell 27%. The study uses annual accounts at least 6 months old, while the live picks use the latest figures on Yahoo, so the two can choose different shares: for December 2026 the study's method picks EXEL, GKOS and MRK, not the live US list.
+The charts and table carry the study on to 18 December 2026 using public Yahoo Finance prices (the licensed data stops at December 2025). Both rules lost money in 2026 while the tracker rose: `$100` a month put in from January became `$1,157` (new rule), `$949` (old rule) and `$1,220` (tracker) from `$1,200`. The biggest drag on the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the year, which fell 27%. The live picks use the same formula and accounting delay, but buy from index lists (S&P 500, MSCI ACWI) rather than the 500 largest US companies, so they can still differ: for December 2026 the study picks EXEL and GKOS, which are not in the S&P 500.
 
 ![What the new rule, old rule and US tracker held since 2006, and which stocks made the profit](assets/strategy_holdings.png)
 
@@ -101,7 +101,7 @@ Returns come from a few multi-baggers held through deep falls, so the five large
 
 ## Rules
 
-1. Score every eligible index member by percentile across three metrics using prices to the end of the previous month and the latest fundamentals snapshot: **50% smooth 1-year momentum** (12-minus-1 month total return divided by 12-month monthly volatility, floor 2%), **25% gross margin**, and **25% gross profit to total assets**.
+1. Score every eligible index member by percentile across three metrics using prices to the end of the previous month and annual accounts at least 6 months old (the same timing as the backtest): **50% smooth 1-year momentum** (12-minus-1 month total return divided by 12-month monthly volatility, floor 2%), **25% gross margin**, and **25% gross profit to total assets**.
 2. On the first trading day of each month, split the month's deposit equally across the **top 3**. Names already held are bought again (unless already at the 25% cap). If your broker doesn't offer one as a real share, take the next-ranked name.
 3. Never sell on a falling price — no stop-losses. Takeover cash goes into the next month's buys.
 4. Every **6 months**, check each holding's rank on both **1-year** and **3-year** Quality + Momentum: keep it while **either** rank stays in the **top 20%** of its universe (top 100 in the S&P 500); sell only if it falls outside the top 20% on **both**, rolling proceeds into the next month's top 3.

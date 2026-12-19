@@ -9,9 +9,9 @@ Complete reference for the current evidence-supported strategy rules, 6-month re
    - **US S&P 500:** Most thoroughly verified universe (tested over 60 years of Wharton CRSP + Compustat data back to 1966, including delistings).
    - **UK FTSE 100 / Full MSCI ACWI:** Also scored monthly using the same Quality + Momentum formula.
 2. **When:** On the **first trading day of each month**, invest that month's deposit (plus any cash raised from 6-month exits, trims, or takeovers).
-3. **How to score and rank (Entry):** Filter to active index members with at least 12 complete monthly return bars and valid accounting fundamentals (`gross_margin` and `gp_to_assets`). Percentile-rank `[0–100]` every eligible stock across three metrics (using prices through the end of the previous month and the latest fundamentals snapshot) and compute the weighted composite score:
+3. **How to score and rank (Entry):** Filter to active index members with at least 12 complete monthly return bars and valid annual accounts (`gross_margin` and `gp_to_assets`). Percentile-rank `[0–100]` every eligible stock across three metrics (using prices through the end of the previous month and the newest full-year accounts that ended at least 6 months earlier, the same delay as the backtest) and compute the weighted composite score:
    - **50% Smooth 1-Year Momentum (`12-1m / vol`):** Dividend-adjusted total return over the 11 months ending 1 month before the rebalance (skipping the most recent month to avoid short-term reversals), divided by the population standard deviation of the trailing 12 monthly returns (floored at `2.0%`).
-   - **25% Gross Margin:** `gross_profit / total_revenue`.
+   - **25% Gross Margin:** `gross_profit / total_revenue`, with gross profit before depreciation (Compustat's definition).
    - **25% Gross Profit to Assets (Novy-Marx profitability factor):** `gross_profit / total_assets`.
 4. **What to buy:** Split the month's investable cash equally across the **top 3** (`Aggressive Top 1` and `Balanced Top 5` remain tracked alongside). Buy even if you already own a share, unless adding would push an existing holding above the 25% cap. If your broker does not offer a pick as a real share in your ISA (for example, only as a CFD), skip it and take the next-ranked name from the backup list in the [README](../README.md#this-months-picks).
 5. **Never sell on a falling price alone:** There are no price stop-losses (`8%`, `10%`, or `50%`). Winners regularly endure steep interim declines before recovering.
@@ -33,7 +33,8 @@ Complete reference for the current evidence-supported strategy rules, 6-month re
 This repository automates monthly collection and scoring on the 1st of each month:
 
 - **Point-in-time constituent & price history:** Refreshed via `uv run monthly-momentum refresh --with-global`.
-- **Point-in-time Yahoo Finance accounting fundamentals:** Captured into [data/fundamentals_snapshots.csv](../data/fundamentals_snapshots.csv) (US S&P 500) and [data/global/fundamentals_snapshots.csv](../data/global/fundamentals_snapshots.csv) (ACWI + FTSE 100 / TSX 60 / STOXX 50) via `uv run monthly-momentum fundamentals --with-global`.
+- **Annual accounts used for ranking:** Full-year figures from Yahoo Finance in [data/annual_accounts.csv](../data/annual_accounts.csv). Banks and insurers report no gross profit, so pre-tax profit before overheads and depreciation stands in for it.
+- **Latest Yahoo Finance fundamentals (kept for research, not used for ranking):** Captured into [data/fundamentals_snapshots.csv](../data/fundamentals_snapshots.csv) (US S&P 500) and [data/global/fundamentals_snapshots.csv](../data/global/fundamentals_snapshots.csv) (ACWI + FTSE 100 / TSX 60 / STOXX 50) via `uv run monthly-momentum fundamentals --with-global`.
 - **Deterministic offline scoring & buy plan:**
   - `uv run monthly-momentum report` regenerates `data/rankings/latest.csv`, `data/summary.json`, `data/global/summary.json`, [../README.md](../README.md), and [report.md](report.md).
   - `uv run monthly-momentum run --use-public --contribution 500 --currency GBP` prints this month's Quality + Momentum Top 3 buy plan directly from `data/rankings/latest.csv`.

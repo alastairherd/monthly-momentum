@@ -381,6 +381,10 @@ def fundamentals(
         f"fetched {result.fetched_on}):[/green] "
         f"US {result.us_captured}/{result.us_requested} -> {result.us_path}"
     )
+    console.print(
+        f"[green]Annual accounts used for ranking:[/green] "
+        f"US {result.us_annual}/{result.us_requested} -> {result.annual_path}"
+    )
     if result.global_path is not None:
         console.print(
             f"[green]Global fundamentals:[/green] "

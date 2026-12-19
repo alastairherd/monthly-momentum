@@ -17,6 +17,7 @@ import yfinance as yf
 
 from monthly_momentum.live import load_constituents_csv
 from monthly_momentum.normalize import normalize_month, normalize_ticker, to_yahoo_ticker
+from monthly_momentum.quality_momentum import ANNUAL_ACCOUNTS_FILE
 
 FUNDAMENTAL_SNAPSHOT_COLUMNS: list[str] = [
     "snapshot_month",
@@ -42,6 +43,14 @@ FUNDAMENTAL_SNAPSHOT_COLUMNS: list[str] = [
     "source",
 ]
 
+ANNUAL_ACCOUNT_COLUMNS: list[str] = [
+    "ticker",
+    "period_end",
+    "gross_margin",
+    "gp_to_assets",
+    "fetched_on",
+]
+
 _MONETARY_FIELDS: tuple[str, ...] = (
     "market_cap",
     "enterprise_value",
@@ -59,6 +68,15 @@ _RATIO_FIELDS: tuple[str, ...] = (
     "roa",
 )
 _MULTIPLE_FIELDS: tuple[str, ...] = ("pe_trailing", "price_to_book")
+
+
+@dataclass(slots=True, frozen=True)
+class AnnualAccount:
+    """Quality ratios from one set of full-year accounts."""
+
+    period_end: str
+    gross_margin: float
+    gp_to_assets: float
 
 
 @dataclass(slots=True)
@@ -86,6 +104,7 @@ class FundamentalRecord:
     pe_trailing: float | None = None
     price_to_book: float | None = None
     source: str = "yfinance"
+    annual_accounts: tuple[AnnualAccount, ...] = ()
 
 
 @dataclass(slots=True)
@@ -100,6 +119,8 @@ class FundamentalsRefreshResult:
     global_captured: int
     us_path: Path
     global_path: Path | None = None
+    us_annual: int = 0
+    annual_path: Path | None = None
 
 
 def _finite_float(raw: Any) -> float | None:
@@ -193,6 +214,64 @@ def _extract_statement_value(
             continue
         return val, col_date
     return None, ""
+
+
+def extract_annual_accounts(income_stmt: Any, balance_sheet: Any) -> tuple[AnnualAccount, ...]:
+    """Build each year's quality ratios the way the CRSP + Compustat study defines them.
+
+    Compustat's gross profit is before depreciation. Yahoo's usually is not, so depreciation is
+    added back unless the income statement already lists it separately or it clearly sits outside
+    cost of sales. Banks and insurers have
+    no gross profit on Yahoo; pre-tax profit before overheads and depreciation stands in for it.
+    Profit and assets always come from the same year end.
+    """
+    if any(s is None or getattr(s, "empty", True) for s in (income_stmt, balance_sheet)):
+        return ()
+
+    def cell(stmt: Any, row: str, col: Any) -> float | None:
+        if row not in stmt.index or col not in stmt.columns:
+            return None
+        raw = stmt.loc[row, col]
+        return _finite_float(raw.iloc[0] if hasattr(raw, "iloc") else raw)
+
+    accounts: dict[str, AnnualAccount] = {}
+    for col in income_stmt.columns:
+        assets = cell(balance_sheet, "Total Assets", col)
+        gross = cell(income_stmt, "Gross Profit", col)
+        cost = cell(income_stmt, "Cost Of Revenue", col)
+        revenue = cell(income_stmt, "Total Revenue", col)
+        if revenue is None:
+            revenue = cell(income_stmt, "Operating Revenue", col)
+        depreciation = max(0.0, cell(income_stmt, "Reconciled Depreciation", col) or 0.0)
+        if gross is not None:
+            shown = cell(income_stmt, "Depreciation And Amortization In Income Statement", col)
+            hidden = max(0.0, depreciation - (shown or 0.0))
+            if cost is not None:
+                revenue = gross + cost
+                # Depreciation this large is booked elsewhere (for example drug-patent write-downs
+                # in overheads); checked against Compustat, adding it back overstates profit.
+                if hidden > 0.5 * cost:
+                    hidden = 0.0
+            profit = gross + hidden
+            sales = revenue
+        else:
+            pretax = cell(income_stmt, "Pretax Income", col)
+            if pretax is None or revenue is None:
+                continue
+            interest = cell(income_stmt, "Interest Expense", col)
+            if interest is None:
+                income = cell(income_stmt, "Interest Income", col)
+                net = cell(income_stmt, "Net Interest Income", col)
+                interest = income - net if income is not None and net is not None else 0.0
+            overheads = cell(income_stmt, "Selling General And Administration", col) or 0.0
+            profit = pretax + depreciation + overheads
+            sales = revenue + max(0.0, interest)
+        if revenue is None or sales is None or revenue <= 0.0 or assets is None or assets <= 0.0:
+            continue
+        profit = min(profit, revenue)
+        period_end = _format_col_date(col)
+        accounts[period_end] = AnnualAccount(period_end, profit / sales, profit / assets)
+    return tuple(accounts[k] for k in sorted(accounts))
 
 
 def fetch_ticker_fundamentals(
@@ -298,6 +377,16 @@ def fetch_ticker_fundamentals(
         or inc_date
     )
 
+    annual_accounts = extract_annual_accounts(_safe_statement(tk, "income_stmt"), bs_stmt)
+    for attempt in range(retries):
+        if annual_accounts:
+            break
+        time.sleep(1.0 * (2**attempt))
+        fresh = yf.Ticker(yahoo_sym)
+        annual_accounts = extract_annual_accounts(
+            _safe_statement(fresh, "income_stmt"), _safe_statement(fresh, "balance_sheet")
+        )
+
     core_metrics = (
         market_cap,
         total_revenue,
@@ -331,6 +420,7 @@ def fetch_ticker_fundamentals(
         pe_trailing=pe_trailing,
         price_to_book=price_to_book,
         source="yfinance",
+        annual_accounts=annual_accounts,
     )
 
 
@@ -448,6 +538,36 @@ def update_fundamentals_snapshots(
     return len(ordered)
 
 
+def update_annual_accounts(
+    path: Path, records: Sequence[FundamentalRecord], fetched_on: date
+) -> int:
+    """Add newly reported years to ``path``; years already stored keep their first-seen values."""
+    by_key: dict[tuple[str, str], dict[str, str]] = {}
+    if path.exists():
+        with path.open("r", encoding="utf-8-sig", newline="") as fh:
+            for raw in csv.DictReader(fh):
+                by_key[(raw["ticker"], raw["period_end"])] = {
+                    col: raw.get(col) or "" for col in ANNUAL_ACCOUNT_COLUMNS
+                }
+    for rec in records:
+        ticker = normalize_ticker(rec.ticker)
+        for account in rec.annual_accounts:
+            row = {
+                "ticker": ticker,
+                "period_end": account.period_end,
+                "gross_margin": _format_num(account.gross_margin, 6),
+                "gp_to_assets": _format_num(account.gp_to_assets, 6),
+                "fetched_on": fetched_on.isoformat(),
+            }
+            by_key.setdefault((ticker, account.period_end), row)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=ANNUAL_ACCOUNT_COLUMNS)
+        writer.writeheader()
+        writer.writerows(by_key[k] for k in sorted(by_key))
+    return len(by_key)
+
+
 def resolve_snapshot_month(
     root_dir: Path,
     snapshot_month: str | None,
@@ -550,6 +670,17 @@ def refresh_fundamentals_snapshots(
                 f"({coverage_pct:.1f}% < {min_us_coverage_pct:.1f}%)."
             )
 
+        us_annual = sum(1 for r in us_records if r.annual_accounts)
+        annual_pct = us_annual / len(us_tickers) * 100.0
+        if annual_pct < min_us_coverage_pct:
+            raise RuntimeError(
+                f"US annual accounts coverage too low: {us_annual}/{len(us_tickers)} "
+                f"({annual_pct:.1f}% < {min_us_coverage_pct:.1f}%)."
+            )
+
+    annual_path = data_dir / ANNUAL_ACCOUNTS_FILE
+    update_annual_accounts(annual_path, list(records.values()), eff_as_of)
+
     us_path = data_dir / "fundamentals_snapshots.csv"
     update_fundamentals_snapshots(us_path, eff_month, us_records)
 
@@ -567,17 +698,23 @@ def refresh_fundamentals_snapshots(
         global_captured=len(global_records),
         us_path=us_path,
         global_path=global_path,
+        us_annual=sum(1 for r in us_records if r.annual_accounts),
+        annual_path=annual_path,
     )
 
 
 __all__ = [
+    "ANNUAL_ACCOUNT_COLUMNS",
+    "AnnualAccount",
     "FUNDAMENTAL_SNAPSHOT_COLUMNS",
     "FundamentalRecord",
     "FundamentalsRefreshResult",
+    "extract_annual_accounts",
     "fetch_fundamentals_batch",
     "fetch_ticker_fundamentals",
     "record_to_csv_row",
     "refresh_fundamentals_snapshots",
     "resolve_snapshot_month",
+    "update_annual_accounts",
     "update_fundamentals_snapshots",
 ]

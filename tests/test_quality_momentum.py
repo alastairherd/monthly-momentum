@@ -16,7 +16,7 @@ from monthly_momentum.cli import app
 from monthly_momentum.normalize import add_months
 from monthly_momentum.quality_momentum import (
     QUALITY_MOMENTUM_RULE,
-    load_fundamentals_for_window,
+    load_annual_accounts,
     percentile_ranks,
     rank_quality_momentum,
     read_pre_ranked_qm_csv,
@@ -108,42 +108,29 @@ def test_rank_quality_momentum_scores_short_history_and_forgiving_retention() ->
     assert ranking.is_retained("PEER4") is False
 
 
-def test_load_fundamentals_for_window_fallback_and_staleness(tmp_path: Path) -> None:
-    global_path = tmp_path / "global_fund.csv"
-    us_path = tmp_path / "us_fund.csv"
-
-    us_path.write_text(
-        "snapshot_month,fetched_on,ticker,gross_margin,gp_to_assets\n"
-        "2026-03,2026-03-10,AAA,0.20,0.20\n"
-        "2026-10,2026-10-10,AAA,0.70,0.60\n"
-        "2026-10,2026-10-10,BBB,0.50,0.40\n"
-        "2027-02,2027-02-10,AAA,0.99,0.99\n",
+def test_load_annual_accounts_uses_backtest_timing(tmp_path: Path) -> None:
+    path = tmp_path / "annual_accounts.csv"
+    path.write_text(
+        "ticker,period_end,gross_margin,gp_to_assets,fetched_on\n"
+        "SNDK,2025-06-30,0.30,0.16,2026-12-19\n"
+        "SNDK,2026-06-30,0.80,1.03,2026-12-19\n"
+        "EBAY,2024-12-31,0.70,0.40,2026-12-19\n"
+        "EBAY,2025-12-31,0.72,0.50,2026-12-19\n"
+        "OLD,2024-04-30,0.90,0.90,2026-12-19\n"
+        "BLANK,2025-12-31,,0.50,2026-12-19\n",
         encoding="utf-8",
     )
-    global_path.write_text(
-        "snapshot_month,fetched_on,ticker,gross_margin,gp_to_assets\n"
-        "2026-11,2026-11-10,AAA,0.75,0.65\n"
-        "2026-11,2026-11-10,ASML.AS,0.55,0.42\n",
-        encoding="utf-8",
-    )
+    # December buys use November prices: June 2026 accounts are only 5 months old, so wait.
+    cutoff, accounts = load_annual_accounts(path, "2026-11")
+    assert cutoff == "2026-05"
+    assert accounts["SNDK"] == pytest.approx((0.30, 0.16))
+    assert accounts["EBAY"] == pytest.approx((0.72, 0.50))
+    assert "OLD" not in accounts  # more than 24 months past first use
+    assert "BLANK" not in accounts
 
-    matched_m, loaded = load_fundamentals_for_window(
-        [global_path, us_path],
-        target_month="2026-12",
-        max_age_months=6,
-    )
-    assert matched_m == "2026-11"
-    # Primary file overrides AAA; fallback supplies BBB from valid 2026-10 snapshot.
-    assert loaded["AAA"] == pytest.approx((0.75, 0.65))
-    assert loaded["ASML.AS"] == pytest.approx((0.55, 0.42))
-    assert loaded["BBB"] == pytest.approx((0.50, 0.40))
-
-    # Reject snapshots older than max_age_months.
-    stale_m, stale_map = load_fundamentals_for_window(
-        [us_path], target_month="2026-12", max_age_months=1
-    )
-    assert stale_m is None
-    assert stale_map == {}
+    # One month later the same accounts reach 6 months and take over.
+    assert load_annual_accounts(path, "2026-12")[1]["SNDK"] == pytest.approx((0.80, 1.03))
+    assert load_annual_accounts(tmp_path / "missing.csv", "2026-12")[1] == {}
 
 
 def test_cli_run_reads_pre_ranked_qm_csv_preserving_short_history(
@@ -263,10 +250,10 @@ def test_rebuild_public_reports_with_fundamentals_switches_recommendations(
                 }
             )
 
-    with (data_dir / "fundamentals_snapshots.csv").open("w", encoding="utf-8", newline="") as fh:
+    with (data_dir / "annual_accounts.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(
             fh,
-            fieldnames=["snapshot_month", "fetched_on", "ticker", "gross_margin", "gp_to_assets"],
+            fieldnames=["ticker", "period_end", "gross_margin", "gp_to_assets", "fetched_on"],
         )
         w.writeheader()
         for tk, gm, gpa in [
@@ -277,7 +264,7 @@ def test_rebuild_public_reports_with_fundamentals_switches_recommendations(
         ]:
             w.writerow(
                 {
-                    "snapshot_month": "2026-01",
+                    "period_end": "2025-06-30",
                     "fetched_on": "2026-01-01",
                     "ticker": tk,
                     "gross_margin": gm,
@@ -408,22 +395,19 @@ def test_rebuild_public_reports_with_fundamentals_switches_recommendations(
                 }
             )
 
-    with (global_dir / "fundamentals_snapshots.csv").open("w", encoding="utf-8", newline="") as fh:
+    with (data_dir / "annual_accounts.csv").open("a", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(
             fh,
-            fieldnames=["snapshot_month", "fetched_on", "ticker", "gross_margin", "gp_to_assets"],
+            fieldnames=["ticker", "period_end", "gross_margin", "gp_to_assets", "fetched_on"],
         )
-        w.writeheader()
         for tk, gm, gpa in [
-            ("QM1", "0.82", "0.90"),
-            ("QM2", "0.78", "0.75"),
             ("UK1.L", "0.60", "0.55"),
             ("UK2.L", "0.50", "0.40"),
             ("UK3.L", "0.40", "0.30"),
         ]:
             w.writerow(
                 {
-                    "snapshot_month": "2026-01",
+                    "period_end": "2025-06-30",
                     "fetched_on": "2026-01-01",
                     "ticker": tk,
                     "gross_margin": gm,
@@ -441,7 +425,7 @@ def test_rebuild_public_reports_with_fundamentals_switches_recommendations(
 
     us_json = json.loads((data_dir / "summary.json").read_text(encoding="utf-8"))
     assert us_json["ranking_rule"] == QUALITY_MOMENTUM_RULE
-    assert us_json["fundamentals_month"] == "2026-01"
+    assert us_json["fundamentals_month"] == "2025-06"
     assert [p["ticker"] for p in us_json["top3_picks"]] == ["QM1", "QM2", "QM3"]
 
     gl_json = json.loads((global_dir / "summary.json").read_text(encoding="utf-8"))

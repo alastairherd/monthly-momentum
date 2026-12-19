@@ -48,10 +48,11 @@ from monthly_momentum.models import (
 )
 from monthly_momentum.normalize import months_between, ticker_match_key
 from monthly_momentum.quality_momentum import (
+    ANNUAL_ACCOUNTS_FILE,
     LEGACY_MOMENTUM_RULE,
     QUALITY_MOMENTUM_RULE,
     QualityMomentumRanking,
-    load_fundamentals_for_window,
+    load_annual_accounts,
     rank_quality_momentum,
     write_qm_ranking_csv,
 )
@@ -500,13 +501,14 @@ def _render_backtest_summary(
         lines.append("")
         lines.append(
             "The charts and table carry the study on to 18 December 2026 using public Yahoo "
-            "Finance prices (the licensed data stops at December 2025). Both rules lost money in "
-            "2026 while the tracker rose: `$100` a month put in from January became `$1,157` (new "
-            "rule), `$949` (old rule) and `$1,220` (tracker) from `$1,200`. The biggest drag on "
-            "the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the year, which "
-            "fell 27%. The study uses annual accounts at least 6 months old, while the live picks "
-            "use the latest figures on Yahoo, so the two can choose different shares: for December "
-            "2026 the study's method picks EXEL, GKOS and MRK, not the live US list."
+            "Finance prices (the licensed data stops at December 2025). Both rules lost money "
+            "in 2026 while the tracker rose: `$100` a month put in from January became `$1,157` "
+            "(new rule), `$949` (old rule) and `$1,220` (tracker) from `$1,200`. The biggest "
+            "drag on the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the "
+            "year, which fell 27%. The live picks use the same formula and accounting delay, "
+            "but buy from index lists (S&P 500, MSCI ACWI) rather than the 500 largest US "
+            "companies, so they can still differ: for December 2026 the study picks EXEL and "
+            "GKOS, which are not in the S&P 500."
         )
         lines.append("")
     if (hero_stats or {}).get("has_strategy_holdings_chart"):
@@ -606,7 +608,8 @@ def _render_how_it_works(lines: list[str]) -> None:
     lines.extend(
         [
             "1. Score every eligible index member by percentile across three metrics using prices "
-            "to the end of the previous month and the latest fundamentals snapshot: "
+            "to the end of the previous month and annual accounts at least 6 months old (the same "
+            "timing as the backtest): "
             "**50% smooth 1-year momentum** (12-minus-1 month total return divided by 12-month "
             "monthly volatility, floor 2%), **25% gross margin**, and **25% gross profit to total "
             "assets**.",
@@ -694,7 +697,8 @@ def _render_picks_overview(
         fund_m = summary.get("fundamentals_month") or summary["latest_window"]
         lines.append(
             "**Rule:** Quality + 1-Year Smooth Momentum (50% smooth 12–1m return, "
-            f"25% gross margin, 25% gross profit / assets; fundamentals snapshot {fund_m})."
+            "25% gross margin, 25% gross profit / assets, from annual accounts for years "
+            f"ending by {fund_m})."
         )
     lines.extend(["", "| Universe | Window | Top 3 |", "| :--- | :--- | :--- |"])
 
@@ -776,7 +780,7 @@ def _render_latest_picks_section(
             au_fund_m = au.get("fundamentals_month") or au_win
             lines.append(
                 f"### All World — UK-Accessible Top 3 (`{au_elig}` eligible · {au_win} · "
-                f"Fundamentals {au_fund_m})"
+                f"Accounts to {au_fund_m})"
             )
             lines.append("")
             lines.append(
@@ -927,7 +931,7 @@ def _render_latest_picks_section(
         us_fund_m = summary.get("fundamentals_month") or latest_window
         lines.append(
             f"### US S&P 500 — Top 3 (`{us_elig}` eligible of {us_cnt} · {latest_window} · "
-            f"Fundamentals {us_fund_m})"
+            f"Accounts to {us_fund_m})"
         )
         lines.append("")
         lines.append(
@@ -1898,12 +1902,11 @@ def rebuild_public_reports(
     latest_ranking_result = std_res.rankings_by_window[-1]
     latest_ranking_path = data_dir / "rankings" / "latest.csv"
 
-    us_fund_month, us_fund = load_fundamentals_for_window(
-        [data_dir / "fundamentals_snapshots.csv"],
-        target_month=latest_pt.window_month,
+    us_fund_month, us_fund = load_annual_accounts(
+        data_dir / ANNUAL_ACCOUNTS_FILE, latest_pt.signal_month
     )
     us_qm: QualityMomentumRanking | None = None
-    if us_fund_month is not None and us_fund:
+    if us_fund:
         active_us_tickers = set(dataset.snapshots_by_month.get(latest_pt.window_month) or ())
         if not active_us_tickers:
             sig_dt = dataset.month_dates.get(latest_pt.signal_month)
