@@ -1,4 +1,4 @@
-"""Tests for the monthly sell check and the 25% cap."""
+"""Tests for the sell check, its timetable and the 25% cap."""
 
 from __future__ import annotations
 
@@ -16,14 +16,16 @@ from monthly_momentum.sell_check import (
     SellCheck,
     Verdict,
     choose_buys,
+    is_sell_month,
+    next_sell_month,
     plan_sales,
     read_sell_check_csv,
     write_sell_check_csv,
 )
 
 
-def _check(*stocks: ListedStock) -> SellCheck:
-    return SellCheck("2027-01", cutoff_1y=20, cutoff_3y=10, stocks={s.ticker: s for s in stocks})
+def _check(*stocks: ListedStock, month: str = "2027-01") -> SellCheck:
+    return SellCheck(month, cutoff_1y=20, cutoff_3y=10, stocks={s.ticker: s for s in stocks})
 
 
 def test_sells_only_when_outside_the_cutoff_on_both_scores() -> None:
@@ -35,7 +37,7 @@ def test_sells_only_when_outside_the_cutoff_on_both_scores() -> None:
         ListedStock("OUT", "Out", 21, 11),
         ListedStock("BLANK", "No Accounts", None, None),
     )
-    verdicts = {t: check.check(t).verdict for t in check.stocks}
+    verdicts = {t: check.check(t, first_bought="2026-01").verdict for t in check.stocks}
     assert verdicts == {
         "BOTH": Verdict.KEEP,
         "YEAR1": Verdict.KEEP,
@@ -44,12 +46,48 @@ def test_sells_only_when_outside_the_cutoff_on_both_scores() -> None:
         "OUT": Verdict.SELL,
         "BLANK": Verdict.REVIEW,  # missing data is never a reason to sell
     }
-    gone = check.check("LEFT", "Left The Index")
+    gone = check.check("LEFT", "Left The Index", "2026-01")
     assert (gone.verdict, gone.reason, gone.listed_as) == (
         Verdict.SELL,
         "no longer on the list",
         None,
     )
+
+
+def test_the_next_date_a_share_can_be_sold() -> None:
+    assert [m for m in range(1, 13) if is_sell_month(f"2027-{m:02d}")] == [1, 7]
+    assert next_sell_month("2027-01") == "2027-01"
+    assert next_sell_month("2027-02") == "2027-07"
+    assert next_sell_month("2027-08") == "2028-01"
+    # Six months count from the month it was first bought.
+    assert next_sell_month("2027-01", "2026-07") == "2027-01"
+    assert next_sell_month("2027-01", "2026-08") == "2027-07"
+    assert next_sell_month("2027-02", "2027-02") == "2028-01"
+
+
+@pytest.mark.parametrize(
+    ("month", "first_bought", "verdict", "ending"),
+    [
+        ("2027-01", "2026-07", Verdict.SELL, ""),
+        ("2027-01", "2026-12", Verdict.HOLD, ", but can't be sold before July 2027"),
+        ("2027-06", "2020-01", Verdict.HOLD, ", but can't be sold before July 2027"),
+        ("2027-06", None, Verdict.HOLD, ", but can't be sold before July 2027"),
+        # It may still be in its first six months, so a person decides.
+        ("2027-01", None, Verdict.REVIEW, ", so sell it if you've had it for 6 months"),
+        ("2027-01", "", Verdict.REVIEW, ", so sell it if you've had it for 6 months"),
+    ],
+)
+def test_a_share_that_fails_waits_until_it_can_be_sold(
+    month: str, first_bought: str | None, verdict: Verdict, ending: str
+) -> None:
+    check = _check(ListedStock("OUT", "Out", 21, 11), ListedStock("IN", "In", 1, 1), month=month)
+    failed = check.check("OUT", first_bought=first_bought)
+    assert (failed.verdict, failed.reason) == (
+        verdict,
+        f"outside the top 20% on both scores{ending}",
+    )
+    assert check.check("LEFT", first_bought=first_bought).verdict is verdict
+    assert check.check("IN", first_bought=first_bought).verdict is Verdict.KEEP
 
 
 def test_finds_a_holding_under_another_ticker() -> None:

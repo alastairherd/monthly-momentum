@@ -242,21 +242,34 @@ def _load_sell_check(universe: Universe, month: str) -> SellCheck:
     return check
 
 
-def _load_holdings(holdings_path: Path, pies: list[Path] | None) -> list[Holding]:
-    if pies:
-        return merge_holdings([h for path in pies for h in read_pie_csv(path)])
-    return read_holdings_csv(holdings_path)
+def _load_holdings(
+    holdings_path: Path, pies: list[Path] | None, check: SellCheck | None
+) -> tuple[list[Holding], str]:
+    """Load your holdings, and the date of your first buy ("" if nothing says).
 
-
-def _months_invested(holdings: list[Holding], started: str | None, month: str) -> int | None:
-    """Months since the first buy: as given, else from the holdings, else the live tracker."""
-    first = started or min(
-        (h.first_bought_date for h in holdings if h.first_bought_date), default=""
+    Pie exports have no dates, so those come from the live portfolio's record.
+    """
+    holdings = (
+        merge_holdings([h for path in pies for h in read_pie_csv(path)])
+        if pies
+        else read_holdings_csv(holdings_path)
     )
+    first = min((h.first_bought_date for h in holdings if h.first_bought_date), default="")
     tracker_path = LIVE_DIR / TRACKER_JSON
     if not first and tracker_path.exists():
-        first = load_tracker(tracker_path).inception.isoformat()
-    return months_between(normalize_month(first), month) if first else None
+        tracker = load_tracker(tracker_path)
+        first = tracker.inception.isoformat()
+        if check is not None:
+            # It may have made this month's sales already, so look at what it held before them.
+            bought = tracker.first_bought(before=check.month)
+            for h in holdings:
+                listed = check.find(h.ticker, h.name)
+                h.first_bought_date = bought.get(listed.ticker if listed else h.ticker, "")
+    return holdings, first
+
+
+def _months_invested(first_buy: str, month: str) -> int | None:
+    return months_between(normalize_month(first_buy), month) if first_buy else None
 
 
 def _sell_check_rows(
@@ -307,6 +320,8 @@ def _print_sell_check(
             action, reason = f"[red]SELL {part}[/red]", sale.reason
         elif c.verdict is Verdict.REVIEW:
             action, reason = "[yellow]LOOK[/yellow]", c.reason
+        elif c.verdict is Verdict.HOLD:
+            action, reason = "[yellow]Hold[/yellow]", c.reason
         else:
             action, reason = "Keep", c.reason
         table.add_row(
@@ -841,8 +856,8 @@ def run(
 ) -> None:
     """Plan the month: what to sell, then what to buy with the deposit and sale money.
 
-    Uses the current rule for this repo's lists. A screener export without quality scores falls
-    back to the old 3-year rule and its staged exits.
+    Uses the current rule for this repo's lists, which only sells in January and July. A screener
+    export without quality scores falls back to the old 3-year rule and its staged exits.
     """
     eff_top_n = _resolve_top_n(variant, top_n)
     eff_month = normalize_month(month or _current_month())
@@ -874,7 +889,7 @@ def run(
     if ranking_output is not None:
         write_ranking_csv(ranking, ranking_output, limit=max(10, eff_top_n))
 
-    holdings = _load_holdings(holdings_path, pies)
+    holdings, first_buy = _load_holdings(holdings_path, pies, sell_check)
     plan = build_monthly_plan(
         ranking=ranking,
         holdings=holdings,
@@ -886,7 +901,7 @@ def run(
         fee_pct=fee_pct,
         rule6_enabled=rule6,
         sell_check=sell_check,
-        months_invested=_months_invested(holdings, started, eff_month),
+        months_invested=_months_invested(started or first_buy, eff_month),
         skip={*(skip or ()), *NOT_ON_TRADING_212},
     )
 
@@ -1076,12 +1091,12 @@ def holdings_check(
     json_out: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
     """Check which holdings to sell this month."""
-    holdings = _load_holdings(holdings_path, pies)
     eff_month = normalize_month(month or _current_month())
-    if not old_rule:
-        check = _load_sell_check(universe, eff_month)
+    check = None if old_rule else _load_sell_check(universe, eff_month)
+    holdings, first_buy = _load_holdings(holdings_path, pies, check)
+    if check is not None:
         selling = plan_holding_sales(
-            holdings, check, _months_invested(holdings, started, eff_month)
+            holdings, check, _months_invested(started or first_buy, eff_month)
         )
         if json_out:
             checked = _sell_check_rows(holdings, selling.checks, selling.sales)
@@ -1424,7 +1439,7 @@ def study(
     """Rebuild the 60-year US backtest from the licensed CRSP and Compustat files.
 
     Checks it against the saved results, then shows how far the answer moves when small choices
-    in the rule change. Takes about a minute and 2 GB of memory.
+    in the rule change. Takes about two minutes and 2 GB of memory.
     """
     if not archive.exists():
         raise typer.BadParameter(
@@ -1450,7 +1465,7 @@ def study(
         rows = list(run_versions(panel))
         write_versions_csv(rows, Path(RULE_VERSIONS_DATA))
         typer.echo("\n".join(["", *versions_table(rows, published)]))
-        typer.echo(f"\nSaved {len(rows)} versions to {RULE_VERSIONS_DATA}")
+        typer.echo(f"\nSaved every version to {RULE_VERSIONS_DATA}")
 
 
 @app.command()

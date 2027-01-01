@@ -182,6 +182,11 @@ def normalize_month(raw: str) -> str:
     return f"{year:04d}-{month:02d}"
 
 
+def month_label(month: str) -> str:
+    """Write ``2027-07`` as ``July 2027``."""
+    return f"{calendar.month_name[int(month[5:7])]} {month[:4]}"
+
+
 def months_between(start_month: str, end_month: str) -> int:
     """Return signed integer number of calendar months from ``start_month`` to ``end_month``."""
     s_norm = normalize_month(start_month)

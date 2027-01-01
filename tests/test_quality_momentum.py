@@ -423,14 +423,22 @@ def test_rebuild_public_reports_with_fundamentals_switches_recommendations(
         f"# Monthly Momentum\n\n{README_START_MARKER}\nOLD\n{README_END_MARKER}\n",
         encoding="utf-8",
     )
-    buy = {"window": "2025-12", "date": "2025-12-01", "benchmark_amount": 100.0}
+    buy = {"benchmark_amount": 100.0}
     (data_dir / "live").mkdir()
     (data_dir / "live" / "tracker.json").write_text(
         json.dumps(
             {
-                "inception": "2025-12-01",
-                "names": {"QM1": "QM1 Corp", "GONE": "Gone Corp"},
-                "buys": [{**buy, "amounts": {"QM1": 50.0, "GONE": 50.0}}],
+                "inception": "2025-07-01",
+                "names": {"QM1": "QM1 Corp", "GONE": "Gone Corp", "LATE": "Late Corp"},
+                "buys": [
+                    {
+                        **buy,
+                        "window": "2025-07",
+                        "date": "2025-07-01",
+                        "amounts": {"QM1": 50.0, "GONE": 50.0},
+                    },
+                    {**buy, "window": "2025-12", "date": "2025-12-01", "amounts": {"LATE": 100.0}},
+                ],
             }
         ),
         encoding="utf-8",
@@ -453,12 +461,15 @@ def test_rebuild_public_reports_with_fundamentals_switches_recommendations(
     assert "annual accounts for years ending by 2025-06" in readme_text
     assert "50% smooth 1-year momentum" in readme_text
     assert "- **Sell GONE** (Gone Corp): no longer on the list." in readme_text
+    too_new = "no longer on the list, but can't be sold before July 2026"
+    assert f"- **Hold LATE** (Late Corp): {too_new}." in readme_text
     assert "- Keep QM1." in readme_text
     assert "Rule 6" not in readme_text
 
     report_text = (tmp_path / "docs" / "report.md").read_text(encoding="utf-8")
     assert "12–1m Return" in report_text
     assert "| **GONE** | Gone Corp | — | — | **Sell**: no longer on the list |" in report_text
+    assert f"| **LATE** | Late Corp | — | — | Hold: {too_new} |" in report_text
     for name in ("rankings/sell_check.csv", "global/rankings/sell_check_ftse100.csv"):
         assert (data_dir / name).exists()
     saved = read_sell_check_csv(global_dir / "rankings" / "sell_check_acwi_uk_accessible.csv")

@@ -1,253 +1,514 @@
-stock_list,size,check_every_months,check_offset_months,keep,skip_at_cap,since_1966_pct,since_2006_pct,since_1966_worst_fall_pct,since_2006_worst_fall_pct
-US companies,450,1,0,top 20%,no,15.27,17.17,-63.29,-33.90
-US companies,450,1,0,top 20%,yes,15.50,17.09,-64.17,-36.51
-US companies,450,1,0,top 90,no,15.36,17.26,-58.91,-35.37
-US companies,450,1,0,top 90,yes,15.19,17.20,-59.21,-38.10
-US companies,450,6,0,top 20%,no,16.97,25.83,-60.72,-43.43
-US companies,450,6,0,top 20%,yes,16.71,25.38,-58.23,-42.86
-US companies,450,6,0,top 90,no,16.52,24.99,-61.29,-42.90
-US companies,450,6,0,top 90,yes,16.44,24.43,-58.77,-42.34
-US companies,450,6,1,top 20%,no,16.97,21.85,-63.82,-43.63
-US companies,450,6,1,top 20%,yes,17.42,23.67,-59.26,-43.64
-US companies,450,6,1,top 90,no,16.91,21.39,-62.60,-42.58
-US companies,450,6,1,top 90,yes,17.32,23.14,-57.89,-42.61
-US companies,450,6,2,top 20%,no,17.19,20.06,-59.23,-34.39
-US companies,450,6,2,top 20%,yes,16.69,19.13,-57.61,-35.03
-US companies,450,6,2,top 90,no,17.22,20.29,-59.33,-34.74
-US companies,450,6,2,top 90,yes,16.86,19.36,-58.77,-35.05
-US companies,450,6,3,top 20%,no,15.37,17.56,-62.31,-33.63
-US companies,450,6,3,top 20%,yes,14.70,17.31,-62.40,-34.68
-US companies,450,6,3,top 90,no,15.83,17.57,-59.51,-34.15
-US companies,450,6,3,top 90,yes,15.61,17.31,-59.44,-35.15
-US companies,450,6,4,top 20%,no,17.69,18.37,-56.34,-35.28
-US companies,450,6,4,top 20%,yes,17.25,18.39,-57.00,-36.25
-US companies,450,6,4,top 90,no,17.13,18.36,-57.31,-35.28
-US companies,450,6,4,top 90,yes,17.10,18.39,-56.48,-36.25
-US companies,450,6,5,top 20%,no,14.51,16.55,-68.69,-37.70
-US companies,450,6,5,top 20%,yes,14.21,16.53,-65.64,-37.78
-US companies,450,6,5,top 90,no,14.69,16.65,-61.58,-35.61
-US companies,450,6,5,top 90,yes,14.45,16.61,-57.39,-36.23
-US companies,500,1,0,top 20%,no,15.54,16.62,-61.86,-34.54
-US companies,500,1,0,top 20%,yes,15.49,16.54,-65.94,-35.49
-US companies,500,1,0,top 100,no,17.71,22.77,-59.34,-38.41
-US companies,500,1,0,top 100,yes,17.67,22.66,-60.25,-38.12
-US companies,500,6,0,top 20%,no,17.71,25.07,-59.87,-42.69
-US companies,500,6,0,top 20%,yes,17.80,25.11,-59.63,-42.31
-US companies,500,6,0,top 100,no,17.20,24.38,-61.44,-42.05
-US companies,500,6,0,top 100,yes,17.18,24.45,-61.98,-41.78
-US companies,500,6,1,top 20%,no,17.15,21.87,-63.87,-44.66
-US companies,500,6,1,top 20%,yes,16.63,21.51,-62.76,-44.81
-US companies,500,6,1,top 100,no,17.29,22.39,-64.24,-46.26
-US companies,500,6,1,top 100,yes,16.93,22.06,-62.98,-46.21
-US companies,500,6,2,top 20%,no,17.62,20.29,-59.75,-34.56
-US companies,500,6,2,top 20%,yes,16.90,19.94,-58.45,-35.13
-US companies,500,6,2,top 100,no,17.43,19.52,-60.73,-42.33
-US companies,500,6,2,top 100,yes,16.73,19.15,-59.82,-41.08
-US companies,500,6,3,top 20%,no,14.86,16.63,-70.84,-36.13
-US companies,500,6,3,top 20%,yes,14.65,16.95,-70.82,-36.93
-US companies,500,6,3,top 100,no,15.32,16.64,-68.07,-36.13
-US companies,500,6,3,top 100,yes,15.13,16.95,-66.35,-36.93
-US companies,500,6,4,top 20%,no,16.30,17.44,-63.85,-36.44
-US companies,500,6,4,top 20%,yes,16.32,17.76,-63.36,-37.35
-US companies,500,6,4,top 100,no,16.41,17.35,-63.40,-36.44
-US companies,500,6,4,top 100,yes,16.50,17.73,-62.97,-37.35
-US companies,500,6,5,top 20%,no,13.19,15.31,-63.00,-35.74
-US companies,500,6,5,top 20%,yes,13.35,15.30,-59.31,-36.65
-US companies,500,6,5,top 100,no,14.54,21.37,-61.75,-39.56
-US companies,500,6,5,top 100,yes,14.76,21.37,-58.52,-39.69
-US companies,550,1,0,top 20%,no,16.47,20.68,-71.41,-35.63
-US companies,550,1,0,top 20%,yes,16.77,20.40,-71.08,-35.87
-US companies,550,1,0,top 110,no,16.38,20.69,-71.58,-36.04
-US companies,550,1,0,top 110,yes,16.27,20.47,-71.28,-36.26
-US companies,550,6,0,top 20%,no,15.13,18.01,-63.01,-35.40
-US companies,550,6,0,top 20%,yes,15.24,17.96,-61.52,-37.57
-US companies,550,6,0,top 110,no,14.94,17.88,-63.04,-35.40
-US companies,550,6,0,top 110,yes,15.17,17.86,-63.18,-37.57
-US companies,550,6,1,top 20%,no,16.54,21.71,-64.71,-44.05
-US companies,550,6,1,top 20%,yes,15.99,21.33,-63.49,-44.35
-US companies,550,6,1,top 110,no,16.58,21.87,-65.89,-44.56
-US companies,550,6,1,top 110,yes,16.04,21.47,-65.27,-44.79
-US companies,550,6,2,top 20%,no,16.68,18.78,-63.99,-41.95
-US companies,550,6,2,top 20%,yes,15.99,18.75,-64.52,-40.17
-US companies,550,6,2,top 110,no,16.76,18.75,-63.93,-42.29
-US companies,550,6,2,top 110,yes,16.17,18.65,-64.57,-40.42
-US companies,550,6,3,top 20%,no,14.63,16.11,-66.13,-36.87
-US companies,550,6,3,top 20%,yes,14.32,15.84,-63.65,-37.34
-US companies,550,6,3,top 110,no,14.98,16.19,-66.61,-36.87
-US companies,550,6,3,top 110,yes,14.57,15.93,-64.05,-37.34
-US companies,550,6,4,top 20%,no,16.19,16.33,-63.13,-36.62
-US companies,550,6,4,top 20%,yes,16.36,16.69,-63.36,-37.14
-US companies,550,6,4,top 110,no,15.69,16.08,-65.75,-36.62
-US companies,550,6,4,top 110,yes,15.86,16.50,-65.51,-37.31
-US companies,550,6,5,top 20%,no,13.31,15.00,-66.77,-36.34
-US companies,550,6,5,top 20%,yes,13.66,15.09,-60.66,-36.32
-US companies,550,6,5,top 110,no,12.73,15.05,-66.31,-36.27
-US companies,550,6,5,top 110,yes,13.10,15.10,-59.79,-36.32
-"US companies, no REITs",450,1,0,top 20%,no,15.45,17.93,-63.29,-35.83
-"US companies, no REITs",450,1,0,top 20%,yes,15.64,17.79,-64.36,-38.45
-"US companies, no REITs",450,1,0,top 90,no,15.30,17.68,-58.62,-35.87
-"US companies, no REITs",450,1,0,top 90,yes,15.07,17.65,-58.92,-38.57
-"US companies, no REITs",450,6,0,top 20%,no,17.06,26.03,-60.72,-43.48
-"US companies, no REITs",450,6,0,top 20%,yes,16.92,25.86,-58.61,-42.91
-"US companies, no REITs",450,6,0,top 90,no,16.74,25.28,-61.49,-42.87
-"US companies, no REITs",450,6,0,top 90,yes,16.78,25.09,-58.97,-42.39
-"US companies, no REITs",450,6,1,top 20%,no,17.43,22.54,-63.83,-41.92
-"US companies, no REITs",450,6,1,top 20%,yes,17.91,24.48,-59.27,-41.94
-"US companies, no REITs",450,6,1,top 90,no,17.08,21.59,-62.60,-44.66
-"US companies, no REITs",450,6,1,top 90,yes,17.70,23.44,-57.86,-44.67
-"US companies, no REITs",450,6,2,top 20%,no,17.17,19.62,-59.24,-37.69
-"US companies, no REITs",450,6,2,top 20%,yes,17.01,20.25,-57.61,-35.83
-"US companies, no REITs",450,6,2,top 90,no,17.21,19.64,-59.33,-36.78
-"US companies, no REITs",450,6,2,top 90,yes,16.95,19.58,-58.77,-34.92
-"US companies, no REITs",450,6,3,top 20%,no,15.33,17.07,-62.31,-34.90
-"US companies, no REITs",450,6,3,top 20%,yes,15.07,17.37,-62.40,-35.87
-"US companies, no REITs",450,6,3,top 90,no,15.66,17.05,-59.51,-34.45
-"US companies, no REITs",450,6,3,top 90,yes,15.60,17.37,-59.44,-35.26
-"US companies, no REITs",450,6,4,top 20%,no,17.75,18.71,-56.34,-36.15
-"US companies, no REITs",450,6,4,top 20%,yes,17.12,18.77,-57.00,-37.07
-"US companies, no REITs",450,6,4,top 90,no,17.16,18.41,-57.31,-36.15
-"US companies, no REITs",450,6,4,top 90,yes,16.92,18.49,-56.48,-37.07
-"US companies, no REITs",450,6,5,top 20%,no,14.03,15.83,-69.41,-36.25
-"US companies, no REITs",450,6,5,top 20%,yes,13.72,15.64,-66.24,-37.17
-"US companies, no REITs",450,6,5,top 90,no,14.29,15.95,-61.58,-36.47
-"US companies, no REITs",450,6,5,top 90,yes,13.97,15.96,-57.39,-37.18
-"US companies, no REITs",500,1,0,top 20%,no,16.63,20.29,-61.54,-37.15
-"US companies, no REITs",500,1,0,top 20%,yes,16.22,20.12,-65.91,-36.87
-"US companies, no REITs",500,1,0,top 100,no,16.81,20.31,-59.34,-37.21
-"US companies, no REITs",500,1,0,top 100,yes,16.55,20.13,-60.25,-36.93
-"US companies, no REITs",500,6,0,top 20%,no,15.37,17.50,-59.87,-37.81
-"US companies, no REITs",500,6,0,top 20%,yes,15.25,17.41,-59.63,-38.20
-"US companies, no REITs",500,6,0,top 100,no,15.21,17.48,-61.44,-37.81
-"US companies, no REITs",500,6,0,top 100,yes,14.90,17.39,-61.98,-38.20
-"US companies, no REITs",500,6,1,top 20%,no,16.96,21.96,-63.87,-45.65
-"US companies, no REITs",500,6,1,top 20%,yes,16.59,21.64,-62.76,-45.77
-"US companies, no REITs",500,6,1,top 100,no,17.19,21.40,-64.24,-44.33
-"US companies, no REITs",500,6,1,top 100,yes,16.86,21.09,-62.98,-44.46
-"US companies, no REITs",500,6,2,top 20%,no,17.29,19.16,-59.75,-35.69
-"US companies, no REITs",500,6,2,top 20%,yes,16.71,19.02,-58.45,-34.62
-"US companies, no REITs",500,6,2,top 100,no,17.28,19.01,-60.73,-41.90
-"US companies, no REITs",500,6,2,top 100,yes,16.64,18.80,-59.82,-40.01
-"US companies, no REITs",500,6,3,top 20%,no,14.92,16.23,-70.84,-36.92
-"US companies, no REITs",500,6,3,top 20%,yes,14.62,16.27,-70.82,-37.37
-"US companies, no REITs",500,6,3,top 100,no,15.27,16.22,-68.07,-36.92
-"US companies, no REITs",500,6,3,top 100,yes,15.04,16.40,-66.35,-37.37
-"US companies, no REITs",500,6,4,top 20%,no,15.88,16.59,-63.95,-37.22
-"US companies, no REITs",500,6,4,top 20%,yes,16.00,16.70,-63.41,-37.74
-"US companies, no REITs",500,6,4,top 100,no,15.93,16.56,-64.56,-37.22
-"US companies, no REITs",500,6,4,top 100,yes,16.33,16.68,-63.94,-37.74
-"US companies, no REITs",500,6,5,top 20%,no,13.12,15.10,-63.00,-36.79
-"US companies, no REITs",500,6,5,top 20%,yes,13.18,14.98,-59.31,-37.25
-"US companies, no REITs",500,6,5,top 100,no,12.65,15.19,-61.75,-37.37
-"US companies, no REITs",500,6,5,top 100,yes,12.85,15.25,-58.52,-37.85
-"US companies, no REITs",550,1,0,top 20%,no,16.23,20.35,-71.25,-34.86
-"US companies, no REITs",550,1,0,top 20%,yes,16.27,20.36,-70.96,-35.12
-"US companies, no REITs",550,1,0,top 110,no,15.76,19.68,-71.64,-34.97
-"US companies, no REITs",550,1,0,top 110,yes,15.81,19.54,-71.39,-35.27
-"US companies, no REITs",550,6,0,top 20%,no,15.06,17.68,-63.01,-35.32
-"US companies, no REITs",550,6,0,top 20%,yes,14.65,17.86,-61.52,-37.47
-"US companies, no REITs",550,6,0,top 110,no,14.91,17.28,-63.04,-36.80
-"US companies, no REITs",550,6,0,top 110,yes,14.88,17.42,-63.18,-37.47
-"US companies, no REITs",550,6,1,top 20%,no,16.49,21.24,-64.71,-44.34
-"US companies, no REITs",550,6,1,top 20%,yes,15.81,20.76,-63.49,-44.29
-"US companies, no REITs",550,6,1,top 110,no,16.59,21.34,-65.89,-44.32
-"US companies, no REITs",550,6,1,top 110,yes,15.91,20.93,-65.27,-44.37
-"US companies, no REITs",550,6,2,top 20%,no,16.45,18.15,-64.09,-34.09
-"US companies, no REITs",550,6,2,top 20%,yes,15.87,18.23,-64.62,-34.25
-"US companies, no REITs",550,6,2,top 110,no,16.31,17.90,-63.94,-41.78
-"US companies, no REITs",550,6,2,top 110,yes,15.64,18.00,-64.58,-41.61
-"US companies, no REITs",550,6,3,top 20%,no,14.54,15.35,-66.05,-37.58
-"US companies, no REITs",550,6,3,top 20%,yes,14.17,15.08,-63.60,-38.05
-"US companies, no REITs",550,6,3,top 110,no,14.77,15.47,-66.56,-37.58
-"US companies, no REITs",550,6,3,top 110,yes,14.34,15.34,-63.99,-38.05
-"US companies, no REITs",550,6,4,top 20%,no,15.87,15.87,-63.13,-35.91
-"US companies, no REITs",550,6,4,top 20%,yes,15.46,15.87,-63.36,-36.45
-"US companies, no REITs",550,6,4,top 110,no,15.36,15.63,-65.75,-35.91
-"US companies, no REITs",550,6,4,top 110,yes,14.91,15.68,-65.51,-36.45
-"US companies, no REITs",550,6,5,top 20%,no,13.09,14.29,-66.57,-35.93
-"US companies, no REITs",550,6,5,top 20%,yes,13.48,14.33,-62.95,-36.42
-"US companies, no REITs",550,6,5,top 110,no,12.46,14.08,-65.99,-35.93
-"US companies, no REITs",550,6,5,top 110,yes,12.93,14.11,-60.74,-36.42
-"US-listed, including foreign-registered",450,1,0,top 20%,no,16.00,18.70,-60.73,-37.43
-"US-listed, including foreign-registered",450,1,0,top 20%,yes,16.03,18.54,-61.40,-38.07
-"US-listed, including foreign-registered",450,1,0,top 90,no,15.96,18.01,-60.87,-37.48
-"US-listed, including foreign-registered",450,1,0,top 90,yes,16.13,18.44,-59.83,-38.11
-"US-listed, including foreign-registered",450,6,0,top 20%,no,16.66,24.63,-61.41,-42.27
-"US-listed, including foreign-registered",450,6,0,top 20%,yes,16.59,24.73,-59.35,-42.04
-"US-listed, including foreign-registered",450,6,0,top 90,no,16.59,24.62,-63.09,-42.27
-"US-listed, including foreign-registered",450,6,0,top 90,yes,16.56,24.72,-59.69,-42.05
-"US-listed, including foreign-registered",450,6,1,top 20%,no,17.42,22.74,-63.98,-41.11
-"US-listed, including foreign-registered",450,6,1,top 20%,yes,17.57,24.66,-60.66,-40.90
-"US-listed, including foreign-registered",450,6,1,top 90,no,17.56,22.19,-61.10,-43.23
-"US-listed, including foreign-registered",450,6,1,top 90,yes,17.85,24.12,-56.56,-42.90
-"US-listed, including foreign-registered",450,6,2,top 20%,no,17.00,21.13,-59.92,-36.61
-"US-listed, including foreign-registered",450,6,2,top 20%,yes,16.48,20.64,-59.33,-38.00
-"US-listed, including foreign-registered",450,6,2,top 90,no,17.13,21.15,-61.24,-36.61
-"US-listed, including foreign-registered",450,6,2,top 90,yes,16.38,20.67,-60.74,-38.00
-"US-listed, including foreign-registered",450,6,3,top 20%,no,14.22,16.90,-62.13,-39.43
-"US-listed, including foreign-registered",450,6,3,top 20%,yes,15.47,16.64,-63.46,-39.57
-"US-listed, including foreign-registered",450,6,3,top 90,no,14.69,16.93,-59.79,-39.43
-"US-listed, including foreign-registered",450,6,3,top 90,yes,14.45,16.67,-59.95,-39.57
-"US-listed, including foreign-registered",450,6,4,top 20%,no,18.59,24.13,-57.29,-38.97
-"US-listed, including foreign-registered",450,6,4,top 20%,yes,18.65,24.07,-56.24,-39.12
-"US-listed, including foreign-registered",450,6,4,top 90,no,18.21,24.58,-57.45,-38.97
-"US-listed, including foreign-registered",450,6,4,top 90,yes,18.35,24.43,-57.48,-39.12
-"US-listed, including foreign-registered",450,6,5,top 20%,no,13.42,16.71,-72.29,-38.72
-"US-listed, including foreign-registered",450,6,5,top 20%,yes,13.80,16.71,-65.01,-38.93
-"US-listed, including foreign-registered",450,6,5,top 90,no,13.23,16.62,-71.32,-38.72
-"US-listed, including foreign-registered",450,6,5,top 90,yes,13.73,16.72,-62.69,-38.93
-"US-listed, including foreign-registered",500,1,0,top 20%,no,15.78,19.16,-56.56,-35.58
-"US-listed, including foreign-registered",500,1,0,top 20%,yes,15.87,19.78,-61.42,-36.32
-"US-listed, including foreign-registered",500,1,0,top 100,no,17.01,23.66,-55.91,-38.10
-"US-listed, including foreign-registered",500,1,0,top 100,yes,16.99,24.18,-57.91,-38.03
-"US-listed, including foreign-registered",500,6,0,top 20%,no,16.32,24.30,-65.29,-43.32
-"US-listed, including foreign-registered",500,6,0,top 20%,yes,16.17,24.36,-64.90,-42.76
-"US-listed, including foreign-registered",500,6,0,top 100,no,16.29,24.21,-65.94,-43.29
-"US-listed, including foreign-registered",500,6,0,top 100,yes,16.15,24.59,-65.78,-43.20
-"US-listed, including foreign-registered",500,6,1,top 20%,no,17.20,22.28,-60.57,-44.09
-"US-listed, including foreign-registered",500,6,1,top 20%,yes,17.50,24.23,-57.64,-44.11
-"US-listed, including foreign-registered",500,6,1,top 100,no,17.24,22.16,-57.81,-44.52
-"US-listed, including foreign-registered",500,6,1,top 100,yes,17.61,24.22,-57.09,-44.54
-"US-listed, including foreign-registered",500,6,2,top 20%,no,17.05,20.56,-59.64,-34.00
-"US-listed, including foreign-registered",500,6,2,top 20%,yes,17.07,20.44,-58.76,-35.33
-"US-listed, including foreign-registered",500,6,2,top 100,no,16.86,20.51,-60.53,-34.60
-"US-listed, including foreign-registered",500,6,2,top 100,yes,16.69,20.37,-60.26,-36.29
-"US-listed, including foreign-registered",500,6,3,top 20%,no,14.53,16.89,-63.61,-36.07
-"US-listed, including foreign-registered",500,6,3,top 20%,yes,14.29,16.52,-62.95,-36.25
-"US-listed, including foreign-registered",500,6,3,top 100,no,14.85,16.90,-59.23,-36.07
-"US-listed, including foreign-registered",500,6,3,top 100,yes,14.82,16.52,-59.47,-36.25
-"US-listed, including foreign-registered",500,6,4,top 20%,no,16.62,17.92,-54.40,-36.44
-"US-listed, including foreign-registered",500,6,4,top 20%,yes,16.80,18.41,-56.55,-37.26
-"US-listed, including foreign-registered",500,6,4,top 100,no,16.35,17.93,-56.74,-36.44
-"US-listed, including foreign-registered",500,6,4,top 100,yes,16.35,18.44,-60.46,-37.26
-"US-listed, including foreign-registered",500,6,5,top 20%,no,14.37,16.62,-68.15,-36.67
-"US-listed, including foreign-registered",500,6,5,top 20%,yes,14.32,16.66,-62.06,-37.11
-"US-listed, including foreign-registered",500,6,5,top 100,no,15.88,22.27,-63.13,-39.29
-"US-listed, including foreign-registered",500,6,5,top 100,yes,15.81,21.79,-57.13,-39.67
-"US-listed, including foreign-registered",550,1,0,top 20%,no,15.67,18.31,-67.62,-36.40
-"US-listed, including foreign-registered",550,1,0,top 20%,yes,15.38,18.21,-68.36,-37.00
-"US-listed, including foreign-registered",550,1,0,top 110,no,16.89,22.88,-66.70,-38.49
-"US-listed, including foreign-registered",550,1,0,top 110,yes,16.97,23.38,-67.18,-38.59
-"US-listed, including foreign-registered",550,6,0,top 20%,no,17.69,24.94,-62.61,-43.28
-"US-listed, including foreign-registered",550,6,0,top 20%,yes,17.51,25.14,-62.36,-42.79
-"US-listed, including foreign-registered",550,6,0,top 110,no,17.20,23.92,-60.91,-43.44
-"US-listed, including foreign-registered",550,6,0,top 110,yes,17.06,24.06,-60.80,-43.16
-"US-listed, including foreign-registered",550,6,1,top 20%,no,16.84,22.00,-62.00,-44.99
-"US-listed, including foreign-registered",550,6,1,top 20%,yes,17.07,24.06,-61.67,-45.00
-"US-listed, including foreign-registered",550,6,1,top 110,no,16.89,22.05,-61.67,-45.18
-"US-listed, including foreign-registered",550,6,1,top 110,yes,16.99,24.08,-61.12,-45.18
-"US-listed, including foreign-registered",550,6,2,top 20%,no,16.58,19.92,-59.67,-34.84
-"US-listed, including foreign-registered",550,6,2,top 20%,yes,16.29,19.16,-59.71,-35.04
-"US-listed, including foreign-registered",550,6,2,top 110,no,16.47,19.60,-60.28,-37.61
-"US-listed, including foreign-registered",550,6,2,top 110,yes,16.83,19.57,-60.33,-37.70
-"US-listed, including foreign-registered",550,6,3,top 20%,no,14.50,16.72,-68.97,-36.38
-"US-listed, including foreign-registered",550,6,3,top 20%,yes,13.95,16.41,-68.82,-37.88
-"US-listed, including foreign-registered",550,6,3,top 110,no,14.79,16.72,-64.61,-36.38
-"US-listed, including foreign-registered",550,6,3,top 110,yes,14.37,16.41,-63.92,-37.88
-"US-listed, including foreign-registered",550,6,4,top 20%,no,15.46,17.73,-65.14,-39.26
-"US-listed, including foreign-registered",550,6,4,top 20%,yes,15.67,17.53,-64.23,-40.13
-"US-listed, including foreign-registered",550,6,4,top 110,no,15.14,17.40,-66.94,-39.26
-"US-listed, including foreign-registered",550,6,4,top 110,yes,15.52,17.19,-64.89,-40.13
-"US-listed, including foreign-registered",550,6,5,top 20%,no,13.87,15.76,-65.87,-37.58
-"US-listed, including foreign-registered",550,6,5,top 20%,yes,13.72,15.70,-63.54,-38.45
-"US-listed, including foreign-registered",550,6,5,top 110,no,15.23,21.49,-62.39,-37.98
-"US-listed, including foreign-registered",550,6,5,top 110,yes,15.15,21.84,-61.38,-39.01
+stock_list,size,check_every_months,check_offset_months,hold_months,keep,skip_at_cap,since_1966_pct,since_2006_pct,since_1966_worst_fall_pct,since_2006_worst_fall_pct
+US companies,450,1,0,0,top 20%,no,15.27,17.17,-63.29,-33.90
+US companies,450,1,0,0,top 20%,yes,15.50,17.09,-64.17,-36.51
+US companies,450,1,0,0,top 90,no,15.36,17.26,-58.91,-35.37
+US companies,450,1,0,0,top 90,yes,15.19,17.20,-59.21,-38.10
+US companies,450,1,0,6,top 20%,no,15.36,17.27,-62.64,-33.98
+US companies,450,1,0,6,top 20%,yes,15.54,17.28,-62.77,-34.66
+US companies,450,1,0,6,top 90,no,15.32,17.38,-59.02,-35.30
+US companies,450,1,0,6,top 90,yes,15.08,17.42,-59.34,-37.71
+US companies,450,6,0,0,top 20%,no,16.97,25.83,-60.72,-43.43
+US companies,450,6,0,0,top 20%,yes,16.71,25.38,-58.23,-42.86
+US companies,450,6,0,0,top 90,no,16.52,24.99,-61.29,-42.90
+US companies,450,6,0,0,top 90,yes,16.44,24.43,-58.77,-42.34
+US companies,450,6,0,6,top 20%,no,16.97,25.80,-60.73,-43.42
+US companies,450,6,0,6,top 20%,yes,16.71,25.38,-58.23,-42.87
+US companies,450,6,0,6,top 90,no,16.52,24.96,-61.30,-42.90
+US companies,450,6,0,6,top 90,yes,16.45,24.42,-58.78,-42.34
+US companies,450,6,1,0,top 20%,no,16.97,21.85,-63.82,-43.63
+US companies,450,6,1,0,top 20%,yes,17.42,23.67,-59.26,-43.64
+US companies,450,6,1,0,top 90,no,16.91,21.39,-62.60,-42.58
+US companies,450,6,1,0,top 90,yes,17.32,23.14,-57.89,-42.61
+US companies,450,6,1,6,top 20%,no,17.03,22.00,-63.82,-43.68
+US companies,450,6,1,6,top 20%,yes,17.50,23.81,-59.24,-43.74
+US companies,450,6,1,6,top 90,no,16.98,21.56,-62.59,-42.66
+US companies,450,6,1,6,top 90,yes,17.40,23.31,-57.87,-42.74
+US companies,450,6,2,0,top 20%,no,17.19,20.06,-59.23,-34.39
+US companies,450,6,2,0,top 20%,yes,16.69,19.13,-57.61,-35.03
+US companies,450,6,2,0,top 90,no,17.22,20.29,-59.33,-34.74
+US companies,450,6,2,0,top 90,yes,16.86,19.36,-58.77,-35.05
+US companies,450,6,2,6,top 20%,no,17.20,20.15,-59.21,-34.60
+US companies,450,6,2,6,top 20%,yes,16.73,19.16,-57.52,-34.79
+US companies,450,6,2,6,top 90,no,17.23,20.38,-59.32,-34.93
+US companies,450,6,2,6,top 90,yes,16.87,19.41,-58.80,-35.06
+US companies,450,6,3,0,top 20%,no,15.37,17.56,-62.31,-33.63
+US companies,450,6,3,0,top 20%,yes,14.70,17.31,-62.40,-34.68
+US companies,450,6,3,0,top 90,no,15.83,17.57,-59.51,-34.15
+US companies,450,6,3,0,top 90,yes,15.61,17.31,-59.44,-35.15
+US companies,450,6,3,6,top 20%,no,15.38,17.56,-62.32,-33.40
+US companies,450,6,3,6,top 20%,yes,15.07,17.34,-62.38,-34.81
+US companies,450,6,3,6,top 90,no,15.83,17.58,-59.31,-33.91
+US companies,450,6,3,6,top 90,yes,15.92,17.39,-59.35,-34.72
+US companies,450,6,4,0,top 20%,no,17.69,18.37,-56.34,-35.28
+US companies,450,6,4,0,top 20%,yes,17.25,18.39,-57.00,-36.25
+US companies,450,6,4,0,top 90,no,17.13,18.36,-57.31,-35.28
+US companies,450,6,4,0,top 90,yes,17.10,18.39,-56.48,-36.25
+US companies,450,6,4,6,top 20%,no,17.65,18.33,-56.32,-35.09
+US companies,450,6,4,6,top 20%,yes,17.26,18.43,-56.98,-36.09
+US companies,450,6,4,6,top 90,no,17.09,18.33,-57.29,-35.09
+US companies,450,6,4,6,top 90,yes,17.11,18.43,-56.45,-36.09
+US companies,450,6,5,0,top 20%,no,14.51,16.55,-68.69,-37.70
+US companies,450,6,5,0,top 20%,yes,14.21,16.53,-65.64,-37.78
+US companies,450,6,5,0,top 90,no,14.69,16.65,-61.58,-35.61
+US companies,450,6,5,0,top 90,yes,14.45,16.61,-57.39,-36.23
+US companies,450,6,5,6,top 20%,no,14.53,16.57,-68.70,-37.79
+US companies,450,6,5,6,top 20%,yes,14.23,16.69,-65.66,-38.01
+US companies,450,6,5,6,top 90,no,14.71,16.67,-61.57,-35.73
+US companies,450,6,5,6,top 90,yes,14.48,16.80,-57.32,-36.18
+US companies,450,never,,,everything,no,12.87,14.90,-55.37,-36.97
+US companies,500,1,0,0,top 20%,no,15.54,16.62,-61.86,-34.54
+US companies,500,1,0,0,top 20%,yes,15.49,16.54,-65.94,-35.49
+US companies,500,1,0,0,top 100,no,17.71,22.77,-59.34,-38.41
+US companies,500,1,0,0,top 100,yes,17.67,22.66,-60.25,-38.12
+US companies,500,1,0,6,top 20%,no,15.34,16.30,-68.39,-34.75
+US companies,500,1,0,6,top 20%,yes,15.24,16.26,-69.74,-35.56
+US companies,500,1,0,6,top 100,no,17.42,22.34,-66.77,-37.99
+US companies,500,1,0,6,top 100,yes,17.42,22.26,-66.96,-37.81
+US companies,500,6,0,0,top 20%,no,17.71,25.07,-59.87,-42.69
+US companies,500,6,0,0,top 20%,yes,17.80,25.11,-59.63,-42.31
+US companies,500,6,0,0,top 100,no,17.20,24.38,-61.44,-42.05
+US companies,500,6,0,0,top 100,yes,17.18,24.45,-61.98,-41.78
+US companies,500,6,0,6,top 20%,no,17.72,25.04,-59.87,-42.70
+US companies,500,6,0,6,top 20%,yes,17.82,25.09,-59.64,-42.31
+US companies,500,6,0,6,top 100,no,17.22,24.35,-61.46,-42.05
+US companies,500,6,0,6,top 100,yes,17.20,24.42,-61.99,-41.78
+US companies,500,6,1,0,top 20%,no,17.15,21.87,-63.87,-44.66
+US companies,500,6,1,0,top 20%,yes,16.63,21.51,-62.76,-44.81
+US companies,500,6,1,0,top 100,no,17.29,22.39,-64.24,-46.26
+US companies,500,6,1,0,top 100,yes,16.93,22.06,-62.98,-46.21
+US companies,500,6,1,6,top 20%,no,17.16,21.83,-63.86,-44.49
+US companies,500,6,1,6,top 20%,yes,16.63,21.47,-62.73,-44.64
+US companies,500,6,1,6,top 100,no,17.30,22.37,-64.23,-46.24
+US companies,500,6,1,6,top 100,yes,16.94,22.03,-62.94,-46.19
+US companies,500,6,2,0,top 20%,no,17.62,20.29,-59.75,-34.56
+US companies,500,6,2,0,top 20%,yes,16.90,19.94,-58.45,-35.13
+US companies,500,6,2,0,top 100,no,17.43,19.52,-60.73,-42.33
+US companies,500,6,2,0,top 100,yes,16.73,19.15,-59.82,-41.08
+US companies,500,6,2,6,top 20%,no,17.62,20.26,-59.97,-34.55
+US companies,500,6,2,6,top 20%,yes,16.89,19.91,-58.68,-35.63
+US companies,500,6,2,6,top 100,no,17.43,19.49,-60.95,-42.32
+US companies,500,6,2,6,top 100,yes,16.73,19.08,-60.03,-41.04
+US companies,500,6,3,0,top 20%,no,14.86,16.63,-70.84,-36.13
+US companies,500,6,3,0,top 20%,yes,14.65,16.95,-70.82,-36.93
+US companies,500,6,3,0,top 100,no,15.32,16.64,-68.07,-36.13
+US companies,500,6,3,0,top 100,yes,15.13,16.95,-66.35,-36.93
+US companies,500,6,3,6,top 20%,no,14.87,16.67,-70.86,-36.13
+US companies,500,6,3,6,top 20%,yes,14.72,16.91,-71.15,-36.93
+US companies,500,6,3,6,top 100,no,15.34,16.68,-68.08,-36.13
+US companies,500,6,3,6,top 100,yes,15.24,16.86,-66.53,-36.93
+US companies,500,6,4,0,top 20%,no,16.30,17.44,-63.85,-36.44
+US companies,500,6,4,0,top 20%,yes,16.32,17.76,-63.36,-37.35
+US companies,500,6,4,0,top 100,no,16.41,17.35,-63.40,-36.44
+US companies,500,6,4,0,top 100,yes,16.50,17.73,-62.97,-37.35
+US companies,500,6,4,6,top 20%,no,16.29,17.43,-63.81,-36.44
+US companies,500,6,4,6,top 20%,yes,16.37,17.78,-63.36,-37.35
+US companies,500,6,4,6,top 100,no,16.40,17.35,-63.35,-36.44
+US companies,500,6,4,6,top 100,yes,16.53,17.75,-62.95,-37.35
+US companies,500,6,5,0,top 20%,no,13.19,15.31,-63.00,-35.74
+US companies,500,6,5,0,top 20%,yes,13.35,15.30,-59.31,-36.65
+US companies,500,6,5,0,top 100,no,14.54,21.37,-61.75,-39.56
+US companies,500,6,5,0,top 100,yes,14.76,21.37,-58.52,-39.69
+US companies,500,6,5,6,top 20%,no,13.17,15.27,-63.01,-36.09
+US companies,500,6,5,6,top 20%,yes,13.36,15.27,-59.31,-37.00
+US companies,500,6,5,6,top 100,no,14.53,21.33,-61.68,-39.66
+US companies,500,6,5,6,top 100,yes,14.76,21.33,-58.52,-39.79
+US companies,500,never,,,everything,no,12.93,15.03,-55.39,-36.95
+US companies,550,1,0,0,top 20%,no,16.47,20.68,-71.41,-35.63
+US companies,550,1,0,0,top 20%,yes,16.77,20.40,-71.08,-35.87
+US companies,550,1,0,0,top 110,no,16.38,20.69,-71.58,-36.04
+US companies,550,1,0,0,top 110,yes,16.27,20.47,-71.28,-36.26
+US companies,550,1,0,6,top 20%,no,16.20,20.54,-70.98,-35.12
+US companies,550,1,0,6,top 20%,yes,16.28,20.22,-71.82,-35.65
+US companies,550,1,0,6,top 110,no,16.21,20.55,-70.92,-35.48
+US companies,550,1,0,6,top 110,yes,15.97,20.27,-71.85,-35.89
+US companies,550,6,0,0,top 20%,no,15.13,18.01,-63.01,-35.40
+US companies,550,6,0,0,top 20%,yes,15.24,17.96,-61.52,-37.57
+US companies,550,6,0,0,top 110,no,14.94,17.88,-63.04,-35.40
+US companies,550,6,0,0,top 110,yes,15.17,17.86,-63.18,-37.57
+US companies,550,6,0,6,top 20%,no,15.11,17.97,-63.01,-36.64
+US companies,550,6,0,6,top 20%,yes,15.06,17.92,-61.51,-38.79
+US companies,550,6,0,6,top 110,no,14.92,17.84,-63.04,-36.64
+US companies,550,6,0,6,top 110,yes,15.15,17.82,-63.19,-38.79
+US companies,550,6,1,0,top 20%,no,16.54,21.71,-64.71,-44.05
+US companies,550,6,1,0,top 20%,yes,15.99,21.33,-63.49,-44.35
+US companies,550,6,1,0,top 110,no,16.58,21.87,-65.89,-44.56
+US companies,550,6,1,0,top 110,yes,16.04,21.47,-65.27,-44.79
+US companies,550,6,1,6,top 20%,no,16.54,21.68,-64.72,-44.00
+US companies,550,6,1,6,top 20%,yes,15.99,21.31,-63.50,-44.30
+US companies,550,6,1,6,top 110,no,16.58,21.84,-65.88,-44.51
+US companies,550,6,1,6,top 110,yes,16.04,21.44,-65.26,-44.75
+US companies,550,6,2,0,top 20%,no,16.68,18.78,-63.99,-41.95
+US companies,550,6,2,0,top 20%,yes,15.99,18.75,-64.52,-40.17
+US companies,550,6,2,0,top 110,no,16.76,18.75,-63.93,-42.29
+US companies,550,6,2,0,top 110,yes,16.17,18.65,-64.57,-40.42
+US companies,550,6,2,6,top 20%,no,16.68,18.78,-63.98,-41.95
+US companies,550,6,2,6,top 20%,yes,15.99,18.74,-64.51,-40.20
+US companies,550,6,2,6,top 110,no,16.76,18.74,-63.92,-42.29
+US companies,550,6,2,6,top 110,yes,16.17,18.63,-64.57,-40.44
+US companies,550,6,3,0,top 20%,no,14.63,16.11,-66.13,-36.87
+US companies,550,6,3,0,top 20%,yes,14.32,15.84,-63.65,-37.34
+US companies,550,6,3,0,top 110,no,14.98,16.19,-66.61,-36.87
+US companies,550,6,3,0,top 110,yes,14.57,15.93,-64.05,-37.34
+US companies,550,6,3,6,top 20%,no,14.63,16.17,-66.18,-36.63
+US companies,550,6,3,6,top 20%,yes,14.31,15.88,-63.76,-37.10
+US companies,550,6,3,6,top 110,no,14.98,16.25,-66.67,-36.63
+US companies,550,6,3,6,top 110,yes,14.57,15.98,-64.15,-37.10
+US companies,550,6,4,0,top 20%,no,16.19,16.33,-63.13,-36.62
+US companies,550,6,4,0,top 20%,yes,16.36,16.69,-63.36,-37.14
+US companies,550,6,4,0,top 110,no,15.69,16.08,-65.75,-36.62
+US companies,550,6,4,0,top 110,yes,15.86,16.50,-65.51,-37.31
+US companies,550,6,4,6,top 20%,no,16.17,16.31,-63.13,-36.66
+US companies,550,6,4,6,top 20%,yes,16.35,16.60,-63.36,-37.19
+US companies,550,6,4,6,top 110,no,15.67,16.06,-65.76,-36.66
+US companies,550,6,4,6,top 110,yes,15.85,16.40,-65.51,-37.19
+US companies,550,6,5,0,top 20%,no,13.31,15.00,-66.77,-36.34
+US companies,550,6,5,0,top 20%,yes,13.66,15.09,-60.66,-36.32
+US companies,550,6,5,0,top 110,no,12.73,15.05,-66.31,-36.27
+US companies,550,6,5,0,top 110,yes,13.10,15.10,-59.79,-36.32
+US companies,550,6,5,6,top 20%,no,13.30,14.97,-66.77,-36.78
+US companies,550,6,5,6,top 20%,yes,13.66,15.05,-60.63,-37.24
+US companies,550,6,5,6,top 110,no,12.73,15.01,-66.32,-36.78
+US companies,550,6,5,6,top 110,yes,13.09,15.07,-59.71,-37.24
+US companies,550,never,,,everything,no,12.93,14.07,-56.28,-38.27
+"US companies, no REITs",450,1,0,0,top 20%,no,15.45,17.93,-63.29,-35.83
+"US companies, no REITs",450,1,0,0,top 20%,yes,15.64,17.79,-64.36,-38.45
+"US companies, no REITs",450,1,0,0,top 90,no,15.30,17.68,-58.62,-35.87
+"US companies, no REITs",450,1,0,0,top 90,yes,15.07,17.65,-58.92,-38.57
+"US companies, no REITs",450,1,0,6,top 20%,no,15.26,17.44,-62.95,-36.21
+"US companies, no REITs",450,1,0,6,top 20%,yes,15.56,17.40,-62.83,-38.76
+"US companies, no REITs",450,1,0,6,top 90,no,14.98,17.20,-58.73,-36.25
+"US companies, no REITs",450,1,0,6,top 90,yes,14.80,17.23,-59.18,-38.89
+"US companies, no REITs",450,6,0,0,top 20%,no,17.06,26.03,-60.72,-43.48
+"US companies, no REITs",450,6,0,0,top 20%,yes,16.92,25.86,-58.61,-42.91
+"US companies, no REITs",450,6,0,0,top 90,no,16.74,25.28,-61.49,-42.87
+"US companies, no REITs",450,6,0,0,top 90,yes,16.78,25.09,-58.97,-42.39
+"US companies, no REITs",450,6,0,6,top 20%,no,17.06,26.00,-60.73,-43.49
+"US companies, no REITs",450,6,0,6,top 20%,yes,16.92,25.83,-58.62,-42.91
+"US companies, no REITs",450,6,0,6,top 90,no,16.74,25.24,-61.50,-42.88
+"US companies, no REITs",450,6,0,6,top 90,yes,16.79,25.06,-58.98,-42.39
+"US companies, no REITs",450,6,1,0,top 20%,no,17.43,22.54,-63.83,-41.92
+"US companies, no REITs",450,6,1,0,top 20%,yes,17.91,24.48,-59.27,-41.94
+"US companies, no REITs",450,6,1,0,top 90,no,17.08,21.59,-62.60,-44.66
+"US companies, no REITs",450,6,1,0,top 90,yes,17.70,23.44,-57.86,-44.67
+"US companies, no REITs",450,6,1,6,top 20%,no,17.43,22.56,-63.83,-41.92
+"US companies, no REITs",450,6,1,6,top 20%,yes,17.91,24.50,-59.26,-41.94
+"US companies, no REITs",450,6,1,6,top 90,no,17.08,21.62,-62.59,-44.70
+"US companies, no REITs",450,6,1,6,top 90,yes,17.70,23.48,-57.84,-44.72
+"US companies, no REITs",450,6,2,0,top 20%,no,17.17,19.62,-59.24,-37.69
+"US companies, no REITs",450,6,2,0,top 20%,yes,17.01,20.25,-57.61,-35.83
+"US companies, no REITs",450,6,2,0,top 90,no,17.21,19.64,-59.33,-36.78
+"US companies, no REITs",450,6,2,0,top 90,yes,16.95,19.58,-58.77,-34.92
+"US companies, no REITs",450,6,2,6,top 20%,no,17.17,19.71,-59.22,-37.86
+"US companies, no REITs",450,6,2,6,top 20%,yes,17.04,20.29,-57.52,-35.85
+"US companies, no REITs",450,6,2,6,top 90,no,17.23,19.71,-59.32,-36.97
+"US companies, no REITs",450,6,2,6,top 90,yes,16.99,19.63,-58.80,-34.93
+"US companies, no REITs",450,6,3,0,top 20%,no,15.33,17.07,-62.31,-34.90
+"US companies, no REITs",450,6,3,0,top 20%,yes,15.07,17.37,-62.40,-35.87
+"US companies, no REITs",450,6,3,0,top 90,no,15.66,17.05,-59.51,-34.45
+"US companies, no REITs",450,6,3,0,top 90,yes,15.60,17.37,-59.44,-35.26
+"US companies, no REITs",450,6,3,6,top 20%,no,15.33,17.09,-62.32,-34.56
+"US companies, no REITs",450,6,3,6,top 20%,yes,15.25,17.43,-62.38,-36.13
+"US companies, no REITs",450,6,3,6,top 90,no,15.66,17.07,-59.31,-34.32
+"US companies, no REITs",450,6,3,6,top 90,yes,15.78,17.47,-59.35,-35.09
+"US companies, no REITs",450,6,4,0,top 20%,no,17.75,18.71,-56.34,-36.15
+"US companies, no REITs",450,6,4,0,top 20%,yes,17.12,18.77,-57.00,-37.07
+"US companies, no REITs",450,6,4,0,top 90,no,17.16,18.41,-57.31,-36.15
+"US companies, no REITs",450,6,4,0,top 90,yes,16.92,18.49,-56.48,-37.07
+"US companies, no REITs",450,6,4,6,top 20%,no,17.72,18.69,-56.32,-35.90
+"US companies, no REITs",450,6,4,6,top 20%,yes,17.14,18.79,-56.98,-36.83
+"US companies, no REITs",450,6,4,6,top 90,no,17.13,18.39,-57.29,-35.90
+"US companies, no REITs",450,6,4,6,top 90,yes,16.94,18.56,-56.45,-36.83
+"US companies, no REITs",450,6,5,0,top 20%,no,14.03,15.83,-69.41,-36.25
+"US companies, no REITs",450,6,5,0,top 20%,yes,13.72,15.64,-66.24,-37.17
+"US companies, no REITs",450,6,5,0,top 90,no,14.29,15.95,-61.58,-36.47
+"US companies, no REITs",450,6,5,0,top 90,yes,13.97,15.96,-57.39,-37.18
+"US companies, no REITs",450,6,5,6,top 20%,no,14.05,15.86,-69.42,-36.34
+"US companies, no REITs",450,6,5,6,top 20%,yes,13.74,15.91,-66.26,-37.02
+"US companies, no REITs",450,6,5,6,top 90,no,14.30,15.98,-61.57,-36.55
+"US companies, no REITs",450,6,5,6,top 90,yes,13.98,15.99,-57.32,-37.26
+"US companies, no REITs",450,never,,,everything,no,12.84,14.96,-55.37,-36.40
+"US companies, no REITs",500,1,0,0,top 20%,no,16.63,20.29,-61.54,-37.15
+"US companies, no REITs",500,1,0,0,top 20%,yes,16.22,20.12,-65.91,-36.87
+"US companies, no REITs",500,1,0,0,top 100,no,16.81,20.31,-59.34,-37.21
+"US companies, no REITs",500,1,0,0,top 100,yes,16.55,20.13,-60.25,-36.93
+"US companies, no REITs",500,1,0,6,top 20%,no,16.54,20.22,-68.05,-37.12
+"US companies, no REITs",500,1,0,6,top 20%,yes,16.12,20.12,-69.38,-36.87
+"US companies, no REITs",500,1,0,6,top 100,no,16.61,20.24,-66.76,-37.16
+"US companies, no REITs",500,1,0,6,top 100,yes,16.48,20.13,-66.96,-37.14
+"US companies, no REITs",500,6,0,0,top 20%,no,15.37,17.50,-59.87,-37.81
+"US companies, no REITs",500,6,0,0,top 20%,yes,15.25,17.41,-59.63,-38.20
+"US companies, no REITs",500,6,0,0,top 100,no,15.21,17.48,-61.44,-37.81
+"US companies, no REITs",500,6,0,0,top 100,yes,14.90,17.39,-61.98,-38.20
+"US companies, no REITs",500,6,0,6,top 20%,no,15.39,17.45,-59.87,-37.79
+"US companies, no REITs",500,6,0,6,top 20%,yes,15.27,17.36,-59.64,-39.00
+"US companies, no REITs",500,6,0,6,top 100,no,15.22,17.44,-61.46,-37.80
+"US companies, no REITs",500,6,0,6,top 100,yes,14.92,17.35,-61.99,-39.00
+"US companies, no REITs",500,6,1,0,top 20%,no,16.96,21.96,-63.87,-45.65
+"US companies, no REITs",500,6,1,0,top 20%,yes,16.59,21.64,-62.76,-45.77
+"US companies, no REITs",500,6,1,0,top 100,no,17.19,21.40,-64.24,-44.33
+"US companies, no REITs",500,6,1,0,top 100,yes,16.86,21.09,-62.98,-44.46
+"US companies, no REITs",500,6,1,6,top 20%,no,16.96,21.94,-63.86,-45.64
+"US companies, no REITs",500,6,1,6,top 20%,yes,16.59,21.62,-62.73,-45.75
+"US companies, no REITs",500,6,1,6,top 100,no,17.19,21.38,-64.23,-44.33
+"US companies, no REITs",500,6,1,6,top 100,yes,16.87,21.07,-62.94,-44.45
+"US companies, no REITs",500,6,2,0,top 20%,no,17.29,19.16,-59.75,-35.69
+"US companies, no REITs",500,6,2,0,top 20%,yes,16.71,19.02,-58.45,-34.62
+"US companies, no REITs",500,6,2,0,top 100,no,17.28,19.01,-60.73,-41.90
+"US companies, no REITs",500,6,2,0,top 100,yes,16.64,18.80,-59.82,-40.01
+"US companies, no REITs",500,6,2,6,top 20%,no,17.29,19.15,-59.97,-35.70
+"US companies, no REITs",500,6,2,6,top 20%,yes,16.70,19.02,-58.68,-35.07
+"US companies, no REITs",500,6,2,6,top 100,no,17.28,18.99,-60.95,-41.91
+"US companies, no REITs",500,6,2,6,top 100,yes,16.64,18.85,-60.03,-40.11
+"US companies, no REITs",500,6,3,0,top 20%,no,14.92,16.23,-70.84,-36.92
+"US companies, no REITs",500,6,3,0,top 20%,yes,14.62,16.27,-70.82,-37.37
+"US companies, no REITs",500,6,3,0,top 100,no,15.27,16.22,-68.07,-36.92
+"US companies, no REITs",500,6,3,0,top 100,yes,15.04,16.40,-66.35,-37.37
+"US companies, no REITs",500,6,3,6,top 20%,no,14.94,16.28,-70.86,-37.43
+"US companies, no REITs",500,6,3,6,top 20%,yes,14.71,16.37,-71.15,-37.87
+"US companies, no REITs",500,6,3,6,top 100,no,15.29,16.27,-68.08,-37.43
+"US companies, no REITs",500,6,3,6,top 100,yes,15.15,16.32,-66.53,-37.87
+"US companies, no REITs",500,6,4,0,top 20%,no,15.88,16.59,-63.95,-37.22
+"US companies, no REITs",500,6,4,0,top 20%,yes,16.00,16.70,-63.41,-37.74
+"US companies, no REITs",500,6,4,0,top 100,no,15.93,16.56,-64.56,-37.22
+"US companies, no REITs",500,6,4,0,top 100,yes,16.33,16.68,-63.94,-37.74
+"US companies, no REITs",500,6,4,6,top 20%,no,15.90,16.56,-63.91,-37.42
+"US companies, no REITs",500,6,4,6,top 20%,yes,16.10,16.79,-63.41,-37.94
+"US companies, no REITs",500,6,4,6,top 100,no,15.95,16.53,-64.55,-37.42
+"US companies, no REITs",500,6,4,6,top 100,yes,16.44,16.77,-63.96,-37.94
+"US companies, no REITs",500,6,5,0,top 20%,no,13.12,15.10,-63.00,-36.79
+"US companies, no REITs",500,6,5,0,top 20%,yes,13.18,14.98,-59.31,-37.25
+"US companies, no REITs",500,6,5,0,top 100,no,12.65,15.19,-61.75,-37.37
+"US companies, no REITs",500,6,5,0,top 100,yes,12.85,15.25,-58.52,-37.85
+"US companies, no REITs",500,6,5,6,top 20%,no,13.14,15.06,-63.01,-37.00
+"US companies, no REITs",500,6,5,6,top 20%,yes,13.20,15.09,-59.31,-37.46
+"US companies, no REITs",500,6,5,6,top 100,no,12.62,15.16,-61.68,-37.52
+"US companies, no REITs",500,6,5,6,top 100,yes,12.87,15.22,-58.52,-37.99
+"US companies, no REITs",500,never,,,everything,no,12.94,14.14,-55.39,-37.76
+"US companies, no REITs",550,1,0,0,top 20%,no,16.23,20.35,-71.25,-34.86
+"US companies, no REITs",550,1,0,0,top 20%,yes,16.27,20.36,-70.96,-35.12
+"US companies, no REITs",550,1,0,0,top 110,no,15.76,19.68,-71.64,-34.97
+"US companies, no REITs",550,1,0,0,top 110,yes,15.81,19.54,-71.39,-35.27
+"US companies, no REITs",550,1,0,6,top 20%,no,15.91,20.09,-70.78,-34.80
+"US companies, no REITs",550,1,0,6,top 20%,yes,15.85,20.14,-71.64,-35.14
+"US companies, no REITs",550,1,0,6,top 110,no,15.51,19.40,-70.91,-35.07
+"US companies, no REITs",550,1,0,6,top 110,yes,15.48,19.35,-71.72,-35.35
+"US companies, no REITs",550,6,0,0,top 20%,no,15.06,17.68,-63.01,-35.32
+"US companies, no REITs",550,6,0,0,top 20%,yes,14.65,17.86,-61.52,-37.47
+"US companies, no REITs",550,6,0,0,top 110,no,14.91,17.28,-63.04,-36.80
+"US companies, no REITs",550,6,0,0,top 110,yes,14.88,17.42,-63.18,-37.47
+"US companies, no REITs",550,6,0,6,top 20%,no,15.04,17.62,-63.01,-36.56
+"US companies, no REITs",550,6,0,6,top 20%,yes,14.62,17.81,-61.51,-38.69
+"US companies, no REITs",550,6,0,6,top 110,no,14.89,17.24,-63.04,-36.78
+"US companies, no REITs",550,6,0,6,top 110,yes,14.86,17.38,-63.19,-38.69
+"US companies, no REITs",550,6,1,0,top 20%,no,16.49,21.24,-64.71,-44.34
+"US companies, no REITs",550,6,1,0,top 20%,yes,15.81,20.76,-63.49,-44.29
+"US companies, no REITs",550,6,1,0,top 110,no,16.59,21.34,-65.89,-44.32
+"US companies, no REITs",550,6,1,0,top 110,yes,15.91,20.93,-65.27,-44.37
+"US companies, no REITs",550,6,1,6,top 20%,no,16.49,21.19,-64.72,-44.31
+"US companies, no REITs",550,6,1,6,top 20%,yes,15.81,20.71,-63.50,-44.31
+"US companies, no REITs",550,6,1,6,top 110,no,16.59,21.29,-65.88,-44.32
+"US companies, no REITs",550,6,1,6,top 110,yes,15.90,20.87,-65.26,-44.38
+"US companies, no REITs",550,6,2,0,top 20%,no,16.45,18.15,-64.09,-34.09
+"US companies, no REITs",550,6,2,0,top 20%,yes,15.87,18.23,-64.62,-34.25
+"US companies, no REITs",550,6,2,0,top 110,no,16.31,17.90,-63.94,-41.78
+"US companies, no REITs",550,6,2,0,top 110,yes,15.64,18.00,-64.58,-41.61
+"US companies, no REITs",550,6,2,6,top 20%,no,16.45,18.16,-64.08,-34.15
+"US companies, no REITs",550,6,2,6,top 20%,yes,15.87,18.22,-64.62,-34.32
+"US companies, no REITs",550,6,2,6,top 110,no,16.31,17.90,-63.93,-41.85
+"US companies, no REITs",550,6,2,6,top 110,yes,15.65,18.00,-64.58,-41.70
+"US companies, no REITs",550,6,3,0,top 20%,no,14.54,15.35,-66.05,-37.58
+"US companies, no REITs",550,6,3,0,top 20%,yes,14.17,15.08,-63.60,-38.05
+"US companies, no REITs",550,6,3,0,top 110,no,14.77,15.47,-66.56,-37.58
+"US companies, no REITs",550,6,3,0,top 110,yes,14.34,15.34,-63.99,-38.05
+"US companies, no REITs",550,6,3,6,top 20%,no,14.54,15.39,-66.11,-36.90
+"US companies, no REITs",550,6,3,6,top 20%,yes,14.17,15.10,-63.70,-37.36
+"US companies, no REITs",550,6,3,6,top 110,no,14.77,15.51,-66.62,-36.90
+"US companies, no REITs",550,6,3,6,top 110,yes,14.33,15.16,-64.09,-37.36
+"US companies, no REITs",550,6,4,0,top 20%,no,15.87,15.87,-63.13,-35.91
+"US companies, no REITs",550,6,4,0,top 20%,yes,15.46,15.87,-63.36,-36.45
+"US companies, no REITs",550,6,4,0,top 110,no,15.36,15.63,-65.75,-35.91
+"US companies, no REITs",550,6,4,0,top 110,yes,14.91,15.68,-65.51,-36.45
+"US companies, no REITs",550,6,4,6,top 20%,no,15.87,15.85,-63.13,-36.55
+"US companies, no REITs",550,6,4,6,top 20%,yes,15.48,15.81,-63.36,-37.09
+"US companies, no REITs",550,6,4,6,top 110,no,15.36,15.60,-65.76,-36.55
+"US companies, no REITs",550,6,4,6,top 110,yes,14.92,15.69,-65.51,-37.09
+"US companies, no REITs",550,6,5,0,top 20%,no,13.09,14.29,-66.57,-35.93
+"US companies, no REITs",550,6,5,0,top 20%,yes,13.48,14.33,-62.95,-36.42
+"US companies, no REITs",550,6,5,0,top 110,no,12.46,14.08,-65.99,-35.93
+"US companies, no REITs",550,6,5,0,top 110,yes,12.93,14.11,-60.74,-36.42
+"US companies, no REITs",550,6,5,6,top 20%,no,13.10,14.26,-66.58,-36.86
+"US companies, no REITs",550,6,5,6,top 20%,yes,13.49,14.22,-62.93,-37.34
+"US companies, no REITs",550,6,5,6,top 110,no,12.48,14.04,-66.00,-36.86
+"US companies, no REITs",550,6,5,6,top 110,yes,12.92,14.00,-60.62,-37.34
+"US companies, no REITs",550,never,,,everything,no,12.87,14.11,-56.28,-38.94
+"US-listed, including foreign-registered",450,1,0,0,top 20%,no,16.00,18.70,-60.73,-37.43
+"US-listed, including foreign-registered",450,1,0,0,top 20%,yes,16.03,18.54,-61.40,-38.07
+"US-listed, including foreign-registered",450,1,0,0,top 90,no,15.96,18.01,-60.87,-37.48
+"US-listed, including foreign-registered",450,1,0,0,top 90,yes,16.13,18.44,-59.83,-38.11
+"US-listed, including foreign-registered",450,1,0,6,top 20%,no,15.58,18.31,-61.93,-37.56
+"US-listed, including foreign-registered",450,1,0,6,top 20%,yes,15.80,18.60,-62.62,-38.75
+"US-listed, including foreign-registered",450,1,0,6,top 90,no,15.58,17.76,-61.04,-37.60
+"US-listed, including foreign-registered",450,1,0,6,top 90,yes,15.89,18.34,-60.27,-38.83
+"US-listed, including foreign-registered",450,6,0,0,top 20%,no,16.66,24.63,-61.41,-42.27
+"US-listed, including foreign-registered",450,6,0,0,top 20%,yes,16.59,24.73,-59.35,-42.04
+"US-listed, including foreign-registered",450,6,0,0,top 90,no,16.59,24.62,-63.09,-42.27
+"US-listed, including foreign-registered",450,6,0,0,top 90,yes,16.56,24.72,-59.69,-42.05
+"US-listed, including foreign-registered",450,6,0,6,top 20%,no,16.66,24.49,-61.42,-42.26
+"US-listed, including foreign-registered",450,6,0,6,top 20%,yes,16.55,24.60,-58.53,-42.03
+"US-listed, including foreign-registered",450,6,0,6,top 90,no,16.57,24.48,-63.08,-42.26
+"US-listed, including foreign-registered",450,6,0,6,top 90,yes,16.52,24.59,-59.70,-42.03
+"US-listed, including foreign-registered",450,6,1,0,top 20%,no,17.42,22.74,-63.98,-41.11
+"US-listed, including foreign-registered",450,6,1,0,top 20%,yes,17.57,24.66,-60.66,-40.90
+"US-listed, including foreign-registered",450,6,1,0,top 90,no,17.56,22.19,-61.10,-43.23
+"US-listed, including foreign-registered",450,6,1,0,top 90,yes,17.85,24.12,-56.56,-42.90
+"US-listed, including foreign-registered",450,6,1,6,top 20%,no,17.45,22.82,-63.98,-41.16
+"US-listed, including foreign-registered",450,6,1,6,top 20%,yes,17.58,24.71,-60.67,-40.96
+"US-listed, including foreign-registered",450,6,1,6,top 90,no,17.61,22.29,-61.11,-43.51
+"US-listed, including foreign-registered",450,6,1,6,top 90,yes,17.88,24.19,-56.56,-43.18
+"US-listed, including foreign-registered",450,6,2,0,top 20%,no,17.00,21.13,-59.92,-36.61
+"US-listed, including foreign-registered",450,6,2,0,top 20%,yes,16.48,20.64,-59.33,-38.00
+"US-listed, including foreign-registered",450,6,2,0,top 90,no,17.13,21.15,-61.24,-36.61
+"US-listed, including foreign-registered",450,6,2,0,top 90,yes,16.38,20.67,-60.74,-38.00
+"US-listed, including foreign-registered",450,6,2,6,top 20%,no,17.04,21.15,-59.74,-36.30
+"US-listed, including foreign-registered",450,6,2,6,top 20%,yes,16.50,20.67,-59.12,-37.36
+"US-listed, including foreign-registered",450,6,2,6,top 90,no,17.14,21.15,-61.06,-36.30
+"US-listed, including foreign-registered",450,6,2,6,top 90,yes,16.39,20.68,-60.57,-37.36
+"US-listed, including foreign-registered",450,6,3,0,top 20%,no,14.22,16.90,-62.13,-39.43
+"US-listed, including foreign-registered",450,6,3,0,top 20%,yes,15.47,16.64,-63.46,-39.57
+"US-listed, including foreign-registered",450,6,3,0,top 90,no,14.69,16.93,-59.79,-39.43
+"US-listed, including foreign-registered",450,6,3,0,top 90,yes,14.45,16.67,-59.95,-39.57
+"US-listed, including foreign-registered",450,6,3,6,top 20%,no,14.21,16.86,-62.13,-39.43
+"US-listed, including foreign-registered",450,6,3,6,top 20%,yes,15.46,16.60,-63.48,-39.65
+"US-listed, including foreign-registered",450,6,3,6,top 90,no,14.69,16.91,-59.80,-39.43
+"US-listed, including foreign-registered",450,6,3,6,top 90,yes,14.44,16.63,-59.97,-39.65
+"US-listed, including foreign-registered",450,6,4,0,top 20%,no,18.59,24.13,-57.29,-38.97
+"US-listed, including foreign-registered",450,6,4,0,top 20%,yes,18.65,24.07,-56.24,-39.12
+"US-listed, including foreign-registered",450,6,4,0,top 90,no,18.21,24.58,-57.45,-38.97
+"US-listed, including foreign-registered",450,6,4,0,top 90,yes,18.35,24.43,-57.48,-39.12
+"US-listed, including foreign-registered",450,6,4,6,top 20%,no,18.59,24.20,-57.25,-38.51
+"US-listed, including foreign-registered",450,6,4,6,top 20%,yes,18.65,24.13,-56.21,-38.82
+"US-listed, including foreign-registered",450,6,4,6,top 90,no,18.21,24.63,-57.41,-38.51
+"US-listed, including foreign-registered",450,6,4,6,top 90,yes,18.35,24.49,-57.44,-38.66
+"US-listed, including foreign-registered",450,6,5,0,top 20%,no,13.42,16.71,-72.29,-38.72
+"US-listed, including foreign-registered",450,6,5,0,top 20%,yes,13.80,16.71,-65.01,-38.93
+"US-listed, including foreign-registered",450,6,5,0,top 90,no,13.23,16.62,-71.32,-38.72
+"US-listed, including foreign-registered",450,6,5,0,top 90,yes,13.73,16.72,-62.69,-38.93
+"US-listed, including foreign-registered",450,6,5,6,top 20%,no,13.36,16.72,-72.39,-38.76
+"US-listed, including foreign-registered",450,6,5,6,top 20%,yes,13.75,16.72,-65.02,-38.95
+"US-listed, including foreign-registered",450,6,5,6,top 90,no,13.19,16.64,-71.44,-38.57
+"US-listed, including foreign-registered",450,6,5,6,top 90,yes,13.69,16.73,-62.70,-38.76
+"US-listed, including foreign-registered",450,never,,,everything,no,12.94,15.86,-55.59,-39.19
+"US-listed, including foreign-registered",500,1,0,0,top 20%,no,15.78,19.16,-56.56,-35.58
+"US-listed, including foreign-registered",500,1,0,0,top 20%,yes,15.87,19.78,-61.42,-36.32
+"US-listed, including foreign-registered",500,1,0,0,top 100,no,17.01,23.66,-55.91,-38.10
+"US-listed, including foreign-registered",500,1,0,0,top 100,yes,16.99,24.18,-57.91,-38.03
+"US-listed, including foreign-registered",500,1,0,6,top 20%,no,15.85,18.94,-56.19,-35.15
+"US-listed, including foreign-registered",500,1,0,6,top 20%,yes,15.87,19.70,-61.90,-35.71
+"US-listed, including foreign-registered",500,1,0,6,top 100,no,16.90,23.42,-57.76,-38.16
+"US-listed, including foreign-registered",500,1,0,6,top 100,yes,16.88,24.02,-58.76,-37.93
+"US-listed, including foreign-registered",500,6,0,0,top 20%,no,16.32,24.30,-65.29,-43.32
+"US-listed, including foreign-registered",500,6,0,0,top 20%,yes,16.17,24.36,-64.90,-42.76
+"US-listed, including foreign-registered",500,6,0,0,top 100,no,16.29,24.21,-65.94,-43.29
+"US-listed, including foreign-registered",500,6,0,0,top 100,yes,16.15,24.59,-65.78,-43.20
+"US-listed, including foreign-registered",500,6,0,6,top 20%,no,16.30,24.23,-65.29,-43.34
+"US-listed, including foreign-registered",500,6,0,6,top 20%,yes,16.14,24.29,-64.89,-42.77
+"US-listed, including foreign-registered",500,6,0,6,top 100,no,16.27,24.14,-65.94,-43.30
+"US-listed, including foreign-registered",500,6,0,6,top 100,yes,16.11,24.52,-65.79,-43.21
+"US-listed, including foreign-registered",500,6,1,0,top 20%,no,17.20,22.28,-60.57,-44.09
+"US-listed, including foreign-registered",500,6,1,0,top 20%,yes,17.50,24.23,-57.64,-44.11
+"US-listed, including foreign-registered",500,6,1,0,top 100,no,17.24,22.16,-57.81,-44.52
+"US-listed, including foreign-registered",500,6,1,0,top 100,yes,17.61,24.22,-57.09,-44.54
+"US-listed, including foreign-registered",500,6,1,6,top 20%,no,17.26,22.67,-60.58,-44.02
+"US-listed, including foreign-registered",500,6,1,6,top 20%,yes,17.56,24.57,-57.64,-44.03
+"US-listed, including foreign-registered",500,6,1,6,top 100,no,17.37,22.56,-57.80,-44.45
+"US-listed, including foreign-registered",500,6,1,6,top 100,yes,17.71,24.55,-57.22,-44.47
+"US-listed, including foreign-registered",500,6,2,0,top 20%,no,17.05,20.56,-59.64,-34.00
+"US-listed, including foreign-registered",500,6,2,0,top 20%,yes,17.07,20.44,-58.76,-35.33
+"US-listed, including foreign-registered",500,6,2,0,top 100,no,16.86,20.51,-60.53,-34.60
+"US-listed, including foreign-registered",500,6,2,0,top 100,yes,16.69,20.37,-60.26,-36.29
+"US-listed, including foreign-registered",500,6,2,6,top 20%,no,17.06,20.70,-59.76,-33.43
+"US-listed, including foreign-registered",500,6,2,6,top 20%,yes,17.02,20.61,-58.90,-34.58
+"US-listed, including foreign-registered",500,6,2,6,top 100,no,16.85,20.65,-60.65,-34.37
+"US-listed, including foreign-registered",500,6,2,6,top 100,yes,16.78,20.56,-60.30,-35.11
+"US-listed, including foreign-registered",500,6,3,0,top 20%,no,14.53,16.89,-63.61,-36.07
+"US-listed, including foreign-registered",500,6,3,0,top 20%,yes,14.29,16.52,-62.95,-36.25
+"US-listed, including foreign-registered",500,6,3,0,top 100,no,14.85,16.90,-59.23,-36.07
+"US-listed, including foreign-registered",500,6,3,0,top 100,yes,14.82,16.52,-59.47,-36.25
+"US-listed, including foreign-registered",500,6,3,6,top 20%,no,14.54,16.89,-63.59,-36.07
+"US-listed, including foreign-registered",500,6,3,6,top 20%,yes,14.29,16.51,-62.96,-36.25
+"US-listed, including foreign-registered",500,6,3,6,top 100,no,14.85,16.89,-59.13,-36.07
+"US-listed, including foreign-registered",500,6,3,6,top 100,yes,14.82,16.51,-59.40,-36.25
+"US-listed, including foreign-registered",500,6,4,0,top 20%,no,16.62,17.92,-54.40,-36.44
+"US-listed, including foreign-registered",500,6,4,0,top 20%,yes,16.80,18.41,-56.55,-37.26
+"US-listed, including foreign-registered",500,6,4,0,top 100,no,16.35,17.93,-56.74,-36.44
+"US-listed, including foreign-registered",500,6,4,0,top 100,yes,16.35,18.44,-60.46,-37.26
+"US-listed, including foreign-registered",500,6,4,6,top 20%,no,16.61,17.89,-54.43,-36.44
+"US-listed, including foreign-registered",500,6,4,6,top 20%,yes,16.79,18.41,-56.55,-37.26
+"US-listed, including foreign-registered",500,6,4,6,top 100,no,16.34,17.91,-56.73,-36.44
+"US-listed, including foreign-registered",500,6,4,6,top 100,yes,16.34,18.44,-60.45,-37.26
+"US-listed, including foreign-registered",500,6,5,0,top 20%,no,14.37,16.62,-68.15,-36.67
+"US-listed, including foreign-registered",500,6,5,0,top 20%,yes,14.32,16.66,-62.06,-37.11
+"US-listed, including foreign-registered",500,6,5,0,top 100,no,15.88,22.27,-63.13,-39.29
+"US-listed, including foreign-registered",500,6,5,0,top 100,yes,15.81,21.79,-57.13,-39.67
+"US-listed, including foreign-registered",500,6,5,6,top 20%,no,14.23,16.43,-68.15,-36.28
+"US-listed, including foreign-registered",500,6,5,6,top 20%,yes,14.31,16.49,-62.05,-36.73
+"US-listed, including foreign-registered",500,6,5,6,top 100,no,15.71,21.92,-63.13,-39.33
+"US-listed, including foreign-registered",500,6,5,6,top 100,yes,15.70,21.74,-57.11,-39.57
+"US-listed, including foreign-registered",500,never,,,everything,no,12.81,14.72,-54.93,-37.49
+"US-listed, including foreign-registered",550,1,0,0,top 20%,no,15.67,18.31,-67.62,-36.40
+"US-listed, including foreign-registered",550,1,0,0,top 20%,yes,15.38,18.21,-68.36,-37.00
+"US-listed, including foreign-registered",550,1,0,0,top 110,no,16.89,22.88,-66.70,-38.49
+"US-listed, including foreign-registered",550,1,0,0,top 110,yes,16.97,23.38,-67.18,-38.59
+"US-listed, including foreign-registered",550,1,0,6,top 20%,no,15.32,17.79,-68.86,-36.14
+"US-listed, including foreign-registered",550,1,0,6,top 20%,yes,15.00,18.03,-70.62,-37.74
+"US-listed, including foreign-registered",550,1,0,6,top 110,no,16.63,22.46,-67.31,-38.65
+"US-listed, including foreign-registered",550,1,0,6,top 110,yes,16.70,22.94,-68.50,-38.75
+"US-listed, including foreign-registered",550,6,0,0,top 20%,no,17.69,24.94,-62.61,-43.28
+"US-listed, including foreign-registered",550,6,0,0,top 20%,yes,17.51,25.14,-62.36,-42.79
+"US-listed, including foreign-registered",550,6,0,0,top 110,no,17.20,23.92,-60.91,-43.44
+"US-listed, including foreign-registered",550,6,0,0,top 110,yes,17.06,24.06,-60.80,-43.16
+"US-listed, including foreign-registered",550,6,0,6,top 20%,no,17.55,24.79,-62.61,-43.28
+"US-listed, including foreign-registered",550,6,0,6,top 20%,yes,17.41,24.99,-62.34,-42.80
+"US-listed, including foreign-registered",550,6,0,6,top 110,no,17.11,23.84,-60.91,-43.63
+"US-listed, including foreign-registered",550,6,0,6,top 110,yes,16.96,23.98,-60.81,-43.36
+"US-listed, including foreign-registered",550,6,1,0,top 20%,no,16.84,22.00,-62.00,-44.99
+"US-listed, including foreign-registered",550,6,1,0,top 20%,yes,17.07,24.06,-61.67,-45.00
+"US-listed, including foreign-registered",550,6,1,0,top 110,no,16.89,22.05,-61.67,-45.18
+"US-listed, including foreign-registered",550,6,1,0,top 110,yes,16.99,24.08,-61.12,-45.18
+"US-listed, including foreign-registered",550,6,1,6,top 20%,no,16.83,22.07,-62.01,-44.83
+"US-listed, including foreign-registered",550,6,1,6,top 20%,yes,17.08,24.12,-61.68,-44.85
+"US-listed, including foreign-registered",550,6,1,6,top 110,no,16.89,22.12,-61.67,-45.06
+"US-listed, including foreign-registered",550,6,1,6,top 110,yes,16.99,24.13,-61.12,-45.07
+"US-listed, including foreign-registered",550,6,2,0,top 20%,no,16.58,19.92,-59.67,-34.84
+"US-listed, including foreign-registered",550,6,2,0,top 20%,yes,16.29,19.16,-59.71,-35.04
+"US-listed, including foreign-registered",550,6,2,0,top 110,no,16.47,19.60,-60.28,-37.61
+"US-listed, including foreign-registered",550,6,2,0,top 110,yes,16.83,19.57,-60.33,-37.70
+"US-listed, including foreign-registered",550,6,2,6,top 20%,no,16.59,20.04,-59.59,-35.30
+"US-listed, including foreign-registered",550,6,2,6,top 20%,yes,17.03,20.00,-59.64,-35.36
+"US-listed, including foreign-registered",550,6,2,6,top 110,no,16.47,19.74,-60.21,-37.88
+"US-listed, including foreign-registered",550,6,2,6,top 110,yes,16.10,19.68,-60.25,-37.94
+"US-listed, including foreign-registered",550,6,3,0,top 20%,no,14.50,16.72,-68.97,-36.38
+"US-listed, including foreign-registered",550,6,3,0,top 20%,yes,13.95,16.41,-68.82,-37.88
+"US-listed, including foreign-registered",550,6,3,0,top 110,no,14.79,16.72,-64.61,-36.38
+"US-listed, including foreign-registered",550,6,3,0,top 110,yes,14.37,16.41,-63.92,-37.88
+"US-listed, including foreign-registered",550,6,3,6,top 20%,no,14.51,16.83,-68.94,-36.51
+"US-listed, including foreign-registered",550,6,3,6,top 20%,yes,13.93,16.53,-69.42,-38.05
+"US-listed, including foreign-registered",550,6,3,6,top 110,no,14.80,16.83,-64.65,-36.51
+"US-listed, including foreign-registered",550,6,3,6,top 110,yes,14.34,16.53,-64.20,-38.05
+"US-listed, including foreign-registered",550,6,4,0,top 20%,no,15.46,17.73,-65.14,-39.26
+"US-listed, including foreign-registered",550,6,4,0,top 20%,yes,15.67,17.53,-64.23,-40.13
+"US-listed, including foreign-registered",550,6,4,0,top 110,no,15.14,17.40,-66.94,-39.26
+"US-listed, including foreign-registered",550,6,4,0,top 110,yes,15.52,17.19,-64.89,-40.13
+"US-listed, including foreign-registered",550,6,4,6,top 20%,no,15.48,17.66,-65.17,-38.28
+"US-listed, including foreign-registered",550,6,4,6,top 20%,yes,15.72,17.49,-64.41,-39.54
+"US-listed, including foreign-registered",550,6,4,6,top 110,no,15.15,17.34,-67.10,-38.28
+"US-listed, including foreign-registered",550,6,4,6,top 110,yes,15.56,16.99,-65.15,-39.54
+"US-listed, including foreign-registered",550,6,5,0,top 20%,no,13.87,15.76,-65.87,-37.58
+"US-listed, including foreign-registered",550,6,5,0,top 20%,yes,13.72,15.70,-63.54,-38.45
+"US-listed, including foreign-registered",550,6,5,0,top 110,no,15.23,21.49,-62.39,-37.98
+"US-listed, including foreign-registered",550,6,5,0,top 110,yes,15.15,21.84,-61.38,-39.01
+"US-listed, including foreign-registered",550,6,5,6,top 20%,no,13.68,15.32,-65.88,-38.64
+"US-listed, including foreign-registered",550,6,5,6,top 20%,yes,13.55,15.33,-63.57,-40.07
+"US-listed, including foreign-registered",550,6,5,6,top 110,no,15.08,21.25,-62.40,-38.44
+"US-listed, including foreign-registered",550,6,5,6,top 110,yes,15.05,21.54,-61.40,-39.87
+"US-listed, including foreign-registered",550,never,,,everything,no,12.82,14.57,-55.82,-36.68

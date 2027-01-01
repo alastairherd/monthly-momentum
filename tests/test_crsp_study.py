@@ -98,7 +98,7 @@ def test_sells_what_fails_both_scores_and_rebuys_with_the_money() -> None:
     panel = _panel(np.zeros((4, 4)))
     keep_all = np.array([0, 1, 2, 3])
     without_first = np.array([1, 2, 3])
-    rule = Rule(keep_top=3)
+    rule = Rule(check_every=1, hold_months=0, keep_top=3)
     ranks = [keep_all, without_first, without_first, without_first]
     result = simulate(panel, ranks, ranks, rule, start=202002, end=202003)
 
@@ -122,10 +122,13 @@ def test_when_the_sell_checks_fall() -> None:
         result = simulate(panel, ranks, ranks, rule, start=202002, end=202009)
         return int((result.growth > 0.0).sum())
 
-    assert months_held(Rule()) == 1
-    assert months_held(Rule(check_every=6)) == 6
-    assert months_held(Rule(check_every=6, check_offset=2)) == 2
+    assert months_held(Rule(check_every=1, hold_months=0)) == 1
+    assert months_held(Rule(hold_months=0, check_offset=2)) == 2
     assert months_held(Rule(sells=False)) == 8
+    # Nothing goes in its first six months, so a check after two has to wait for the next one.
+    assert months_held(Rule(check_every=1)) == 6
+    assert months_held(Rule()) == 6
+    assert months_held(Rule(check_offset=2)) == 8
 
 
 def test_takeover_cash_waits_for_next_months_buys() -> None:
@@ -231,7 +234,8 @@ def test_build_panel_reads_the_raw_files(tmp_path: Path) -> None:
 def test_saved_versions_include_the_charted_result() -> None:
     rows = read_versions_csv(ROOT / RULE_VERSIONS_DATA)
     published = read_published(ROOT / NEW_RULE_DATA)
-    assert len(rows) == 252
+    selling = [r for r in rows if r["check_every_months"] != "never"]
+    assert (len(selling), len(rows) - len(selling)) == (504, 9)
     assert all(float(r["since_1966_pct"]) > 11.2 for r in rows)  # every version beat the tracker
     assert all(float(r["since_2006_pct"]) > 13.4 for r in rows)
 

@@ -1,12 +1,12 @@
 """Live tracker: the real $100/month All World — UK-accessible portfolio since inception.
 
 Unlike the backtests, this follows the strategy forward from the day the repository
-started (``inception``). Once a month, at the first close on/after the buy date, it sells
-whatever fails the sell check (``sell_check.py``), then splits ``monthly_amount`` plus the
-sale money equally across that month's Top 3. The benchmark puts ``monthly_amount`` into the
-ACWI ETF. Values are marked in US dollars at daily dividend-adjusted closes; once the record
-is older than ``DAILY_MONTHS`` months, the chart keeps daily detail for the opening stretch
-and month-end points after it.
+started (``inception``). Once a month, at the first close on/after the buy date, it splits
+``monthly_amount`` equally across that month's Top 3. In January and July it first sells
+whatever fails the sell check (``sell_check.py``), and that money joins the buys. The benchmark
+puts ``monthly_amount`` into the ACWI ETF. Values are marked in US dollars at daily
+dividend-adjusted closes; once the record is older than ``DAILY_MONTHS`` months, the chart keeps
+daily detail for the opening stretch and month-end points after it.
 
 State lives in ``data/live``:
 
@@ -22,7 +22,7 @@ from __future__ import annotations
 import csv
 import json
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -32,7 +32,9 @@ from monthly_momentum.normalize import months_between
 from monthly_momentum.sell_check import (
     CAP_FROM_MONTH,
     SellCheck,
+    Verdict,
     choose_buys,
+    is_sell_month,
     plan_sales,
     read_sell_check_csv,
 )
@@ -44,6 +46,8 @@ LIVE_CHART_ASSET = Path("assets") / "live_tracker.png"
 LIVE_SELL_CHECK = Path("data") / "global" / "rankings" / "sell_check_acwi_uk_accessible.csv"
 DAILY_MONTHS = 6
 PICKS_PER_MONTH = 3
+# Longer than any market holiday, so a share that has left the list by then has been bought out.
+STOPPED_AFTER_DAYS = 5
 
 PriceFetcher = Callable[[Sequence[str], date, date], list[dict[str, str]]]
 
@@ -132,6 +136,17 @@ class LiveTracker:
             else:
                 cost[trade.ticker] *= 1.0 - trade.fraction
         return cost
+
+    def first_bought(self, before: str | None = None) -> dict[str, str]:
+        """The window in which each share still held was first bought."""
+        first: dict[str, str] = {}
+        for trade in self.trades(before):
+            if isinstance(trade, LiveBuy):
+                for ticker in trade.amounts:
+                    first.setdefault(ticker, trade.window)
+            elif trade.fraction >= 1.0:
+                del first[trade.ticker]
+        return first
 
 
 @dataclass(slots=True)
@@ -317,9 +332,14 @@ def _month_number(tracker: LiveTracker, window: str) -> int:
     return months_between(tracker.inception.strftime("%Y-%m"), window)
 
 
+def _last_traded(series: Mapping[date, float], day: date) -> date:
+    """The latest day with a close, up to ``day``."""
+    return max(d for d in series if d <= day)
+
+
 def _close_on(series: Mapping[date, float], day: date) -> float:
     """The latest close up to ``day``, for a holding whose exchange was shut or that stopped."""
-    return series[max(d for d in series if d <= day)]
+    return series[_last_traded(series, day)]
 
 
 def _apply_trade(
@@ -346,8 +366,10 @@ def settle_pending(
 ) -> bool:
     """Make the queued month's trades at the first close where every pick has traded.
 
-    Sells what fails ``check`` or sits above the cap, then splits the monthly amount plus the
-    sale money equally across the picks. Without a ``check`` nothing is sold for its rank.
+    In January and July, sells what fails ``check`` or sits above the cap. A share that has been
+    bought out is cashed in whatever the month, because its holders were paid. Then splits the
+    monthly amount plus that money equally across the picks. Without a ``check`` nothing is sold
+    for its rank.
     """
     pending = tracker.pending
     if not pending:
@@ -356,7 +378,11 @@ def settle_pending(
     month_no = _month_number(tracker, window)
     candidates = [*pending["tickers"], *pending.get("backups", [])]
     cost = tracker.cost_basis()
-    checks = [check.check(t, tracker.names.get(t, "")) for t in cost] if check else []
+    checks = (
+        [check.check(t, tracker.names.get(t, ""), m) for t, m in tracker.first_bought().items()]
+        if check
+        else []
+    )
     units: dict[str, float] = {}
     for trade in tracker.trades():
         _apply_trade(units, trade, closes)
@@ -364,7 +390,14 @@ def settle_pending(
     on_or_after = date.fromisoformat(pending["on_or_after"])
     for day in sorted(d for d in closes.get(tracker.benchmark, {}) if d >= on_or_after):
         values = {t: n * _close_on(closes[t], day) for t, n in units.items()}
-        sales = plan_sales(checks, values, month_no)
+        decisions = [
+            replace(c, verdict=Verdict.SELL, reason="bought out, so cashed in at its last price")
+            if c.listed_as is None
+            and (day - _last_traded(closes[c.ticker], day)).days > STOPPED_AFTER_DAYS
+            else c
+            for c in checks
+        ]
+        sales = plan_sales(decisions, values, month_no if is_sell_month(window) else None)
         proceeds = {s.ticker: values[s.ticker] * s.fraction for s in sales}
         cash = tracker.monthly_amount + sum(proceeds.values())
         picks = choose_buys(

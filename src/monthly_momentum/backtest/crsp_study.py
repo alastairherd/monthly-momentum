@@ -1,6 +1,6 @@
 """The 60-year US backtest behind the current rule, rebuilt from CRSP and Compustat.
 
-``monthly-momentum study`` runs it in three steps, in about a minute:
+``monthly-momentum study`` runs it in three steps, in about two minutes:
 
 1. ``build_panel`` turns the raw files into month-by-stock tables. Both sources are licensed, so
    the tables are never saved and only yearly returns are published.
@@ -39,7 +39,13 @@ from monthly_momentum.quality_momentum import (
     ACCOUNTS_MAX_AGE_MONTHS,
     DEFAULT_VOL_FLOOR,
 )
-from monthly_momentum.sell_check import HoldingCheck, Verdict, choose_buys, plan_sales
+from monthly_momentum.sell_check import (
+    HOLD_MONTHS,
+    HoldingCheck,
+    Verdict,
+    choose_buys,
+    plan_sales,
+)
 
 Floats = npt.NDArray[np.float64]
 Ints = npt.NDArray[np.int64]
@@ -346,9 +352,12 @@ class Rule:
     """How the portfolio is run. The defaults are the live rule."""
 
     picks: int = 3
-    check_every: int = 1
+    check_every: int = 6
     # How many months after the start the cycle of checks begins, to see what that timing was worth.
+    # The paths start in January, so 0 checks in January and July.
     check_offset: int = 0
+    # Nothing is sold for its rank until it has been held this long.
+    hold_months: int = HOLD_MONTHS
     # Keep a fixed number on each score instead of the top 20%.
     keep_top: int | None = None
     sells: bool = True
@@ -356,10 +365,11 @@ class Rule:
 
 
 LIVE_RULE = Rule()
-# The published backtest checked twice a year, kept a fixed top 100 and bought a pick even if that
-# took it above 25% until the next check.
-PUBLISHED_RULE = Rule(check_every=6, keep_top=100, skip_at_cap=False)
-OLD_RULE = Rule(sells=False, skip_at_cap=False)
+# The published backtest had no hold, kept a fixed top 100 and bought a pick even if that took it
+# above 25% until the next check.
+PUBLISHED_RULE = Rule(hold_months=0, keep_top=100, skip_at_cap=False)
+# The old rule ran this way, on its own ranking.
+NEVER_SELL = Rule(sells=False, skip_at_cap=False)
 
 
 @dataclass(slots=True)
@@ -414,6 +424,7 @@ def simulate(
     names = panel.stocks.astype(str)
     column = {name: i for i, name in enumerate(names)}
     held: dict[str, float] = {}
+    bought: dict[str, int] = {}  # the month each holding was first bought, counted from the start
     waiting = 0.0  # cash from takeovers and delistings, for next month's buys
     values = np.empty(last - first + 1)
     for age, t in enumerate(range(first, last + 1)):
@@ -427,7 +438,7 @@ def simulate(
             failed = [
                 HoldingCheck(name, name, Verdict.SELL, "")
                 for name in held
-                if column[name] not in keep
+                if column[name] not in keep and age - bought[name] >= rule.hold_months
             ]
             for sale in plan_sales(failed, held, age):
                 cash += held[sale.ticker] * sale.fraction * (1.0 - TRADE_FEE)
@@ -445,6 +456,7 @@ def simulate(
             held[name] = held.get(name, 0.0) + cash / len(buys) * (1.0 - TRADE_FEE)
         if not buys:
             waiting = cash
+        bought = {name: bought.get(name, age) for name in held}
         for name in list(held):
             i = column[name]
             if np.isfinite(panel.ret[t, i]):
@@ -513,7 +525,7 @@ def compare_with_published(
     for years, start in START_MONTHS.items():
         results = {
             "rule": simulate(panel, *ranks, PUBLISHED_RULE, start=start),
-            "old_rule": simulate(panel, old_ranks, old_ranks, OLD_RULE, start=start),
+            "old_rule": simulate(panel, old_ranks, old_ranks, NEVER_SELL, start=start),
             "tracker": simulate_tracker(panel, members, start=start),
         }
         for strategy, result in results.items():
@@ -538,6 +550,7 @@ VERSION_COLUMNS = [
     "size",
     "check_every_months",
     "check_offset_months",
+    "hold_months",
     "keep",
     "skip_at_cap",
     "since_1966_pct",
@@ -547,34 +560,49 @@ VERSION_COLUMNS = [
 ]
 
 
+def _describe(stock_list: StockList, rule: Rule) -> dict[str, str]:
+    """The columns that say which version a row is."""
+    keep = f"top {rule.keep_top}" if rule.keep_top else "top 20%"
+    return {
+        "stock_list": stock_list.label,
+        "size": str(stock_list.size),
+        "check_every_months": str(rule.check_every) if rule.sells else "never",
+        "check_offset_months": str(rule.check_offset) if rule.sells else "",
+        "hold_months": str(rule.hold_months) if rule.sells else "",
+        "keep": keep if rule.sells else "everything",
+        "skip_at_cap": "yes" if rule.skip_at_cap else "no",
+    }
+
+
 def run_versions(panel: Panel) -> Iterator[dict[str, str]]:
     """Run each version of the rule that someone could reasonably have written down.
 
-    They differ in which companies count, how many, which months the sell check falls on, and
-    small print about what to keep and when to skip a buy. Yields one row per version.
+    They differ in which companies count, how many, which months the sell check falls on, whether
+    new shares are held for six months first, and small print about what to keep and when to skip a
+    buy. Each list of companies also gets one run that never sells, to compare with. Yields one
+    row per version.
     """
     one_year, three_year = smooth_momentum(panel.ret)
     lists = [StockList(), StockList(reits=False), StockList(foreign=True)]
+    timings = [(1, 0), *((6, offset) for offset in range(6))]
     for base, size in product(lists, (450, 500, 550)):
         stock_list = replace(base, size=size)
         members = list_members(panel, stock_list)
         ranks = rank_members(panel, members, one_year), rank_members(panel, members, three_year)
-        timings = [(1, 0), *((6, offset) for offset in range(6))]
-        for (every, offset), fixed, skip in product(timings, (False, True), (False, True)):
-            rule = Rule(
+        rules = [
+            Rule(
                 check_every=every,
                 check_offset=offset,
-                keep_top=size // 5 if fixed else None,
+                hold_months=hold,
+                keep_top=keep_top,
                 skip_at_cap=skip,
             )
-            row = {
-                "stock_list": stock_list.label,
-                "size": str(size),
-                "check_every_months": str(every),
-                "check_offset_months": str(offset),
-                "keep": f"top {size // 5}" if fixed else "top 20%",
-                "skip_at_cap": "yes" if skip else "no",
-            }
+            for (every, offset), hold, keep_top, skip in product(
+                timings, (0, HOLD_MONTHS), (None, size // 5), (False, True)
+            )
+        ]
+        for rule in (*rules, NEVER_SELL):
+            row = _describe(stock_list, rule)
             for start in START_MONTHS.values():
                 result = simulate(panel, *ranks, rule, start=start)
                 row[f"since_{start // 100}_pct"] = f"{result.yearly_return * 100:.2f}"
@@ -587,14 +615,15 @@ def versions_table(
 ) -> list[str]:
     """Show the published version and the live rule against the spread of every version."""
 
-    def version(every: str, keep: str, skip: str) -> Mapping[str, str]:
-        wanted = (StockList().label, "500", every, "0", keep, skip)
-        return next(r for r in rows if tuple(r[c] for c in VERSION_COLUMNS[:6]) == wanted)
+    def version(rule: Rule) -> Mapping[str, str]:
+        wanted = _describe(StockList(), rule).items()
+        return next(row for row in rows if wanted <= row.items())
 
-    charted, live = version("6", "top 100", "no"), version("1", "top 20%", "yes")
+    charted, live = version(PUBLISHED_RULE), version(LIVE_RULE)
+    selling = [row for row in rows if row["check_every_months"] != "never"]
     table = [
         f"| Per year, to December {LAST_MONTH // 100} | Charted | Live rule | "
-        f"All {len(rows)} versions | US tracker |",
+        f"All {len(selling)} versions | US tracker |",
         "| :--- | ---: | ---: | ---: | ---: |",
     ]
     for label, column, digits, tracker in (
@@ -607,7 +636,7 @@ def versions_table(
             published["tracker", "60y"].worst_fall,
         ),
     ):
-        results = [float(r[column]) for r in rows]
+        results = [float(row[column]) for row in selling]
         shown = [float(charted[column]), float(live[column]), min(results), max(results)]
         shown += [float(np.median(results)), tracker * 100.0]
         chart, now, low, high, middle, index = (f"{value:.{digits}f}%" for value in shown)

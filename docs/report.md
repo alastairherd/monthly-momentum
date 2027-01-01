@@ -48,7 +48,7 @@ A holding stays while it ranks in the top 190 on the 1-year score or the top 187
 | **MU** | MICRON TECHNOLOGY | #65 | #32 | Keep: top 20% on both scores |
 | **CVNA** | CARVANA CLASS A | #822 | #105 | Keep: top 20% on the 3-year score |
 | **APP** | APPLOVIN CLASS A | #333 | #1 | Keep: top 20% on the 3-year score |
-| **ECHO** | ECHOSTAR CLASS A | #925 | #352 | **Sell**: outside the top 20% on both scores |
+| **ECHO** | ECHOSTAR CLASS A | #925 | #352 | Hold: outside the top 20% on both scores, but can't be sold before July 2027 |
 | **INSM** | INSMED | #443 | #48 | Keep: top 20% on the 3-year score |
 
 ### US S&P 500 — Top 3 (`500` eligible of 503 · 2027-01 · Accounts to 2026-06)
@@ -100,7 +100,7 @@ Retention zone (Top 20%): 1-Yr Q+M rank <= `100` or 3-Yr Q+M rank <= `99`.
 | 2026, to 18 Dec | -7.0% | -38.4% | **3.3%** |
 | Worst drop, 1966–2026 | -61% | -80% | **-50%** |
 
-Prices and accounts come from CRSP and Compustat up to December 2025 (26,957 US stocks, including delisted ones) and from Yahoo Finance for 2026. In 2026, `$100` a month from January (`$1,200`) became `$1,157` (new rule), `$949` (old rule) and `$1,220` (tracker). The biggest drag on the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the year, which fell 27%. The live picks use the same formula and accounting delay, but choose from index lists (S&P 500, MSCI ACWI) rather than the 500 largest US companies, so they can still differ. The live rule also checks for sells every month, where this test checked every 6 months ([what that changes](research.md#8-how-much-the-result-depends-on-small-choices)).
+Prices and accounts come from CRSP and Compustat up to December 2025 (26,957 US stocks, including delisted ones) and from Yahoo Finance for 2026. In 2026, `$100` a month from January (`$1,200`) became `$1,157` (new rule), `$949` (old rule) and `$1,220` (tracker). The biggest drag on the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the year, which fell 27%. The live picks use the same formula and accounting delay, but choose from index lists (S&P 500, MSCI ACWI) rather than the 500 largest US companies, so they can still differ. Both sell only in January and July, but the live rule holds new shares for 6 months first, keeps the top 20% on each score instead of a fixed top 100, and skips a pick that would go above 25% instead of buying it and trimming later ([what choices like these change](research.md#8-how-much-the-result-depends-on-small-choices)).
 
 ### Old rule, by market
 

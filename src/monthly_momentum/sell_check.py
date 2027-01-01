@@ -1,13 +1,14 @@
-"""Monthly sell check: keep the top 20% on either score, and cap any one share at 25%.
+"""Sell check: keep the top 20% on either score, and cap any one share at 25%.
 
 The live tracker and ``run`` both use this, so they always sell for the same reasons:
 
-* Sell a holding once it is outside the top 20% on both its 1-year and 3-year score, or has
-  left the list.
+* Only sell in January and July, and never in a share's first six months.
+* Sell a holding that is outside the top 20% on both its 1-year and 3-year score, or has left
+  the list.
 * Hold it, and flag it, while it is on the list without a score. Missing data is not a reason
   to sell.
-* From month 24, trim anything above 25% of the portfolio, and pass over a pick when buying it
-  would take it above 25%.
+* From month 24, also trim anything above 25% of the portfolio in those two months. Every month,
+  pass over a pick when buying it would take it above 25%.
 """
 
 from __future__ import annotations
@@ -20,11 +21,18 @@ from enum import StrEnum
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from monthly_momentum.normalize import EXCHANGE_SUFFIXES, ticker_match_key
+from monthly_momentum.normalize import (
+    EXCHANGE_SUFFIXES,
+    add_months,
+    month_label,
+    ticker_match_key,
+)
 
 if TYPE_CHECKING:
     from monthly_momentum.quality_momentum import QualityMomentumRanking
 
+SELL_MONTHS = (1, 7)
+HOLD_MONTHS = 6
 CAP_WEIGHT = 0.25
 CAP_FROM_MONTH = 24
 SELL_CHECK_COLUMNS: list[str] = [
@@ -43,6 +51,9 @@ class Verdict(StrEnum):
 
     KEEP = "keep"
     SELL = "sell"
+    # Fails the check, but it isn't January or July or the share is too new to sell.
+    HOLD = "hold"
+    # Something is missing, so it needs a person to decide.
     REVIEW = "review"
 
 
@@ -76,6 +87,24 @@ class Sale:
     ticker: str
     fraction: float
     reason: str
+
+
+def is_sell_month(month: str) -> bool:
+    """Whether anything is sold in ``month`` (``YYYY-MM``)."""
+    return int(month[5:7]) in SELL_MONTHS
+
+
+def next_sell_month(month: str, first_bought: str | None = None) -> str:
+    """The first January or July, from ``month`` on, when a share can be sold.
+
+    Pass the month it was ``first_bought`` to allow for the six-month hold. Both are counted in
+    whole months, so a January buy can first be sold in July.
+    """
+    if first_bought:
+        month = max(month, add_months(first_bought, HOLD_MONTHS))
+    while not is_sell_month(month):
+        month = add_months(month, 1)
+    return month
 
 
 def _base_symbol(ticker: str) -> str:
@@ -139,11 +168,16 @@ class SellCheck:
         ]
         return fits[0] if len(fits) == 1 else None
 
-    def check(self, ticker: str, name: str = "") -> HoldingCheck:
-        """Decide whether to keep one holding."""
+    def check(self, ticker: str, name: str = "", first_bought: str | None = None) -> HoldingCheck:
+        """Decide what to do with one holding this month.
+
+        ``first_bought`` is the month you first bought it. Without that, a share that fails is
+        left for you to decide, because it may still be in its first six months.
+        """
         stock = self.find(ticker, name)
         if stock is None:
-            return HoldingCheck(ticker, name or ticker, Verdict.SELL, "no longer on the list")
+            verdict, reason = self._when_to_sell("no longer on the list", first_bought)
+            return HoldingCheck(ticker, name or ticker, verdict, reason)
         in_1y = stock.rank_1y is not None and stock.rank_1y <= self.cutoff_1y
         in_3y = stock.rank_3y is not None and stock.rank_3y <= self.cutoff_3y
         if stock.rank_1y is None and stock.rank_3y is None:
@@ -155,7 +189,7 @@ class SellCheck:
         elif in_3y:
             verdict, reason = Verdict.KEEP, "top 20% on the 3-year score"
         else:
-            verdict, reason = Verdict.SELL, "outside the top 20% on both scores"
+            verdict, reason = self._when_to_sell("outside the top 20% on both scores", first_bought)
         return HoldingCheck(
             ticker=ticker,
             name=name or stock.name,
@@ -165,6 +199,15 @@ class SellCheck:
             rank_3y=stock.rank_3y,
             listed_as=stock.ticker,
         )
+
+    def _when_to_sell(self, reason: str, first_bought: str | None) -> tuple[Verdict, str]:
+        """Sell a share that failed for ``reason``, unless the timetable says to wait."""
+        earliest = next_sell_month(self.month, first_bought)
+        if earliest != self.month:
+            return Verdict.HOLD, f"{reason}, but can't be sold before {month_label(earliest)}"
+        if not first_bought:
+            return Verdict.REVIEW, f"{reason}, so sell it if you've had it for 6 months"
+        return Verdict.SELL, reason
 
 
 def plan_sales(
@@ -176,7 +219,8 @@ def plan_sales(
 
     ``values`` are what each holding is worth before the month's deposit. The cap is measured
     against all of them, including any about to be sold, because that money stays invested.
-    ``months_invested`` counts from the first buy; ``None`` leaves the cap out.
+    ``months_invested`` counts from the first buy. Pass ``None`` to leave the cap out, as in any
+    month that isn't a sell month.
     """
     sales = [Sale(c.ticker, 1.0, c.reason) for c in checks if c.verdict is Verdict.SELL]
     if months_invested is None or months_invested < CAP_FROM_MONTH:

@@ -15,6 +15,7 @@ from monthly_momentum.sell_check import ListedStock, SellCheck, write_sell_check
 from monthly_momentum.tracker import (
     LIVE_SELL_CHECK,
     LiveBuy,
+    LiveSell,
     LiveTracker,
     Pick,
     build_live_series,
@@ -25,11 +26,13 @@ from monthly_momentum.tracker import (
 )
 
 
-def _seed_repo(root: Path, window: str = "2026-11", picks: Sequence[str] = ("A", "B", "C")) -> None:
+def _seed_repo(root: Path, inception: date = date(2026, 11, 25)) -> None:
+    """Start a tracker with A, B and C as its first month's picks."""
     live = root / "data" / "live"
     live.mkdir(parents=True)
     (live / "tracker.json").write_text(
-        json.dumps({"inception": "2026-11-25", "buys": [], "pending": None}), encoding="utf-8"
+        json.dumps({"inception": inception.isoformat(), "buys": [], "pending": None}),
+        encoding="utf-8",
     )
     glob = root / "data" / "global"
     glob.mkdir(parents=True)
@@ -37,8 +40,8 @@ def _seed_repo(root: Path, window: str = "2026-11", picks: Sequence[str] = ("A",
         json.dumps(
             {
                 "acwi_uk_accessible": {
-                    "latest_window": window,
-                    "top3": [{"ticker": t, "name": f"{t} Corp"} for t in picks],
+                    "latest_window": inception.strftime("%Y-%m"),
+                    "top3": [{"ticker": t, "name": f"{t} Corp"} for t in "ABC"],
                 }
             }
         ),
@@ -147,37 +150,39 @@ def test_long_record_switches_to_month_end_after_daily_stretch() -> None:
     assert series.points[-1].date == days[-1]
 
 
-def _two_month_prices() -> dict[str, dict[str, float]]:
-    """A halves, B doubles and C is flat between the two buying days."""
-    nov, dec, late = "2026-11-25", "2026-12-01", "2026-12-02"
+# A buy, the first day it can be sold, and the day after.
+JUL, JAN, JAN_LATE = date(2026, 7, 24), date(2027, 1, 4), date(2027, 1, 5)
+
+
+def _prices_to_january() -> dict[str, dict[str, float]]:
+    """A halves, B doubles and C is flat between the July and January buys."""
+    jul, jan, late = JUL.isoformat(), JAN.isoformat(), JAN_LATE.isoformat()
     return {
-        "A": {nov: 10.0, dec: 5.0, late: 50.0},
-        "B": {nov: 10.0, dec: 20.0, late: 20.0},
-        "C": {nov: 10.0, dec: 10.0, late: 10.0},
-        "D": {nov: 7.0, dec: 8.0, late: 8.0},
-        "E": {nov: 7.0, dec: 9.0, late: 9.0},
-        "ACWI": {nov: 100.0, dec: 100.0, late: 100.0},
+        "A": {jul: 10.0, jan: 5.0, late: 50.0},
+        "B": {jul: 10.0, jan: 20.0, late: 20.0},
+        "C": {jul: 10.0, jan: 10.0, late: 10.0},
+        "D": {jul: 7.0, jan: 8.0, late: 8.0},
+        "E": {jul: 7.0, jan: 9.0, late: 9.0},
+        "ACWI": {jul: 100.0, jan: 100.0, late: 100.0},
     }
 
 
 def test_sells_a_failed_holding_and_reinvests_the_money(tmp_path: Path) -> None:
-    _seed_repo(tmp_path)
-    prices = _two_month_prices()
-    run_live_tracker(tmp_path, today=date(2026, 11, 25), fetcher=_fetcher(prices), render=False)
+    _seed_repo(tmp_path, JUL)
+    prices = _prices_to_january()
+    run_live_tracker(tmp_path, today=JUL, fetcher=_fetcher(prices), render=False)
 
     summary_path = tmp_path / "data" / "global" / "summary.json"
-    section = {"latest_window": "2026-12", "top10": [{"ticker": t} for t in ("B", "D", "E", "C")]}
+    section = {"latest_window": "2027-01", "top10": [{"ticker": t} for t in ("B", "D", "E", "C")]}
     summary_path.write_text(json.dumps({"acwi_uk_accessible": section}), encoding="utf-8")
     write_sell_check_csv(
-        _sell_check("2026-12", keep=("B", "C", "D", "E"), sell=("A",)), tmp_path / LIVE_SELL_CHECK
+        _sell_check("2027-01", keep=("B", "C", "D", "E"), sell=("A",)), tmp_path / LIVE_SELL_CHECK
     )
-    res = run_live_tracker(
-        tmp_path, today=date(2026, 12, 2), fetcher=_fetcher(prices), render=False
-    )
+    res = run_live_tracker(tmp_path, today=JAN_LATE, fetcher=_fetcher(prices), render=False)
 
     third = 100.0 / 3
     (sale,) = res.sold
-    assert (sale.ticker, sale.date, sale.fraction) == ("A", date(2026, 12, 1), 1.0)
+    assert (sale.ticker, sale.date, sale.fraction) == ("A", JAN, 1.0)
     assert sale.proceeds == pytest.approx(third / 2, abs=1e-3)
     assert sale.return_pct == pytest.approx(-50.0, abs=0.01)
     assert res.had_sell_check
@@ -189,7 +194,7 @@ def test_sells_a_failed_holding_and_reinvests_the_money(tmp_path: Path) -> None:
     assert buy.benchmark_amount == 100.0
 
     assert res.series is not None
-    sale_day = next(p for p in res.series.points if p.date == date(2026, 12, 1))
+    sale_day = next(p for p in res.series.points if p.date == JAN)
     # Selling and rebuying at the same close moves money without changing the total.
     assert sale_day.total == pytest.approx(third * (0.5 + 2 + 1) + 100.0, abs=1e-3)
     # A's later jump belongs to someone else.
@@ -206,9 +211,7 @@ def test_sells_a_failed_holding_and_reinvests_the_money(tmp_path: Path) -> None:
 
     # The next run keeps A's saved prices, doesn't fetch it, and trades nothing twice.
     del prices["A"]
-    again = run_live_tracker(
-        tmp_path, today=date(2026, 12, 2), fetcher=_fetcher(prices), render=False
-    )
+    again = run_live_tracker(tmp_path, today=JAN_LATE, fetcher=_fetcher(prices), render=False)
     assert again.missing == [] and again.sold == [] and again.bought_window is None
     assert again.series is not None
     assert [p.total for p in again.series.points] == pytest.approx(
@@ -217,32 +220,33 @@ def test_sells_a_failed_holding_and_reinvests_the_money(tmp_path: Path) -> None:
 
 
 def test_without_this_months_check_it_buys_but_sells_nothing(tmp_path: Path) -> None:
-    _seed_repo(tmp_path)
-    prices = _two_month_prices()
-    run_live_tracker(tmp_path, today=date(2026, 11, 25), fetcher=_fetcher(prices), render=False)
-    section = {"latest_window": "2026-12", "top10": [{"ticker": t} for t in ("B", "D", "E")]}
+    _seed_repo(tmp_path, JUL)
+    prices = _prices_to_january()
+    run_live_tracker(tmp_path, today=JUL, fetcher=_fetcher(prices), render=False)
+    section = {"latest_window": "2027-01", "top10": [{"ticker": t} for t in ("B", "D", "E")]}
     (tmp_path / "data" / "global" / "summary.json").write_text(
         json.dumps({"acwi_uk_accessible": section}), encoding="utf-8"
     )
     write_sell_check_csv(
-        _sell_check("2026-11", keep=("B",), sell=("A",)), tmp_path / LIVE_SELL_CHECK
+        _sell_check("2026-12", keep=("B",), sell=("A",)), tmp_path / LIVE_SELL_CHECK
     )
-    res = run_live_tracker(
-        tmp_path, today=date(2026, 12, 1), fetcher=_fetcher(prices), render=False
-    )
-    assert res.bought_window == "2026-12"
+    res = run_live_tracker(tmp_path, today=JAN, fetcher=_fetcher(prices), render=False)
+    assert res.bought_window == "2027-01"
     assert res.tracker.sells == []
     assert not res.had_sell_check
 
 
 def test_dividend_adjusted_history_does_not_change_past_results() -> None:
-    days = [date(2026, 11, 25), date(2026, 12, 1), date(2026, 12, 2)]
-    closes = {t: {d: px[d.isoformat()] for d in days} for t, px in _two_month_prices().items()}
-    tracker = LiveTracker(inception=days[0])
-    queue_window_picks(tracker, "2026-11", _picks("A", "B", "C"))
+    closes = {
+        t: {date.fromisoformat(d): px for d, px in series.items()}
+        for t, series in _prices_to_january().items()
+    }
+    tracker = LiveTracker(inception=JUL)
+    queue_window_picks(tracker, "2026-07", _picks("A", "B", "C"))
     settle_pending(tracker, closes)
-    queue_window_picks(tracker, "2026-12", _picks("B", "D", "E"))
-    settle_pending(tracker, closes, _sell_check("2026-12", keep=("B", "C"), sell=("A",)))
+    queue_window_picks(tracker, "2027-01", _picks("B", "D", "E"))
+    settle_pending(tracker, closes, _sell_check("2027-01", keep=("B", "C"), sell=("A",)))
+    assert [s.ticker for s in tracker.sells] == ["A"]
     before = [p.total for p in build_live_series(tracker, closes).points]
 
     # A later dividend scales every earlier close down by the same factor.
@@ -251,43 +255,87 @@ def test_dividend_adjusted_history_does_not_change_past_results() -> None:
     assert [p.total for p in build_live_series(tracker, closes).points] == pytest.approx(before)
 
 
-def test_sells_a_stopped_stock_at_its_last_close() -> None:
-    nov, dec = date(2026, 11, 25), date(2026, 12, 1)
-    tracker = LiveTracker(inception=nov, names={"A": "A Corp"})
-    tracker.buys.append(LiveBuy("2026-11", nov, {"A": 60.0, "B": 40.0}, 100.0))
+@pytest.mark.parametrize(
+    ("first_buy", "window", "sold"),
+    [
+        ("2026-07", "2027-01", ["A"]),
+        ("2026-08", "2027-01", []),  # only five months old
+        ("2026-07", "2027-02", []),  # old enough, but it isn't January or July
+        ("2026-08", "2027-07", ["A"]),
+    ],
+)
+def test_sells_only_in_january_and_july_after_six_months(
+    first_buy: str, window: str, sold: list[str]
+) -> None:
+    bought, later = date.fromisoformat(f"{first_buy}-28"), date.fromisoformat(f"{window}-04")
+    tracker = LiveTracker(inception=bought)
+    tracker.buys.append(LiveBuy(first_buy, bought, {"A": 100.0}, 100.0))
+    closes = {"A": {bought: 1.0, later: 1.0}, "B": {later: 1.0}, "ACWI": {bought: 1.0, later: 1.0}}
+    queue_window_picks(tracker, window, _picks("B"))
+    assert settle_pending(tracker, closes, _sell_check(window, keep=("B",), sell=("A",)))
+    assert [s.ticker for s in tracker.sells] == sold
+    assert tracker.buys[-1].amounts == {"B": 200.0 if sold else 100.0}
+
+
+def test_first_bought_counts_from_the_first_buy_since_it_was_last_sold() -> None:
+    def buy(window: str, *tickers: str) -> LiveBuy:
+        return LiveBuy(window, date.fromisoformat(f"{window}-02"), dict.fromkeys(tickers, 1.0), 1.0)
+
+    def sell(window: str, ticker: str, fraction: float) -> LiveSell:
+        day = date.fromisoformat(f"{window}-02")
+        return LiveSell(window, day, ticker, fraction, 1.0, 1.0, "")
+
+    tracker = LiveTracker(
+        inception=date(2026, 7, 2),
+        buys=[buy("2026-07", "A", "B"), buy("2026-10", "A", "B"), buy("2027-02", "A", "C")],
+        sells=[sell("2027-01", "A", 1.0), sell("2027-01", "B", 0.5)],
+    )
+    assert tracker.first_bought() == {"A": "2027-02", "B": "2026-07", "C": "2027-02"}
+    assert tracker.first_bought(before="2027-01") == {"A": "2026-07", "B": "2026-07"}
+
+
+def test_buyout_cash_is_reinvested_whatever_the_month() -> None:
+    nov, feb = date(2026, 11, 25), date(2027, 2, 1)
+    tracker = LiveTracker(inception=nov)
+    tracker.buys.append(LiveBuy("2026-11", nov, {"OUT": 60.0, "LEFT": 40.0}, 100.0))
     closes = {
-        "A": {nov: 10.0, date(2026, 11, 27): 15.0},  # taken over, so no December close
-        "B": {nov: 10.0, dec: 10.0},
-        "C": {dec: 1.0},
-        "ACWI": {nov: 1.0, dec: 1.0},
+        "OUT": {nov: 10.0, date(2027, 1, 20): 15.0},  # taken over, so nothing after that
+        "LEFT": {nov: 10.0, feb: 10.0},  # also off the list, but still trading
+        "NEW": {feb: 1.0},
+        "ACWI": {nov: 1.0, feb: 1.0},
     }
-    queue_window_picks(tracker, "2026-12", _picks("C"))
-    assert settle_pending(tracker, closes, _sell_check("2026-12", keep=("B", "C")))
+    queue_window_picks(tracker, "2027-02", _picks("NEW"))
+    assert settle_pending(tracker, closes, _sell_check("2027-02", keep=("NEW",)))
     (sale,) = tracker.sells
-    assert (sale.ticker, sale.reason) == ("A", "no longer on the list")
+    assert (sale.ticker, sale.reason) == ("OUT", "bought out, so cashed in at its last price")
     assert sale.proceeds == pytest.approx(90.0)
-    assert tracker.cost_basis() == pytest.approx({"B": 40.0, "C": 190.0})
-    assert list(tracker.cost_basis(before="2026-12")) == ["A", "B"]
+    assert tracker.cost_basis() == pytest.approx({"LEFT": 40.0, "NEW": 190.0})
+    assert list(tracker.cost_basis(before="2027-02")) == ["OUT", "LEFT"]
 
 
-def test_cap_trims_and_moves_on_to_the_next_pick_after_two_years() -> None:
-    first, later = date(2024, 12, 2), date(2026, 12, 1)
+@pytest.mark.parametrize(("window", "trimmed"), [("2027-01", 60.0), ("2027-02", 0.0)])
+def test_cap_trims_in_sell_months_and_always_moves_on_to_the_next_pick(
+    window: str, trimmed: float
+) -> None:
+    first, later = date(2025, 1, 2), date.fromisoformat(f"{window}-04")
     tracker = LiveTracker(inception=first)
     held = {t: 10.0 for t in "ABCDEFGHI"}
-    tracker.buys.append(LiveBuy("2024-12", first, {"WIN": 10.0, **held}, 100.0))
+    tracker.buys.append(LiveBuy("2025-01", first, {"WIN": 10.0, **held}, 100.0))
     closes = {t: {first: 1.0, later: 1.0} for t in [*held, "NEW", "NEXT", "LAST", "ACWI"]}
     closes["WIN"] = {first: 1.0, later: 11.0}  # 110 of 200, so 55%
-    queue_window_picks(tracker, "2026-12", _picks("WIN", "NEW", "NEXT", "LAST"))
+    queue_window_picks(tracker, window, _picks("WIN", "NEW", "NEXT", "LAST"))
     everything = [*held, "WIN", "NEW", "NEXT", "LAST"]
-    assert settle_pending(tracker, closes, _sell_check("2026-12", keep=everything))
+    assert settle_pending(tracker, closes, _sell_check(window, keep=everything))
 
-    (trim,) = tracker.sells
-    assert trim.ticker == "WIN" and trim.reason == "trimmed back to 25% of the portfolio"
-    assert trim.proceeds == pytest.approx(60.0, abs=1e-3)
-    # Buying more WIN would take it past 25% again, so the backup gets its share.
+    assert sum(s.proceeds for s in tracker.sells) == pytest.approx(trimmed, abs=1e-3)
+    assert all(
+        (s.ticker, s.reason) == ("WIN", "trimmed back to 25% of the portfolio")
+        for s in tracker.sells
+    )
+    # Buying more WIN would leave it above 25%, so the backup gets its share.
     assert list(tracker.buys[-1].amounts) == ["NEW", "NEXT", "LAST"]
     series = build_live_series(tracker, closes)
-    assert series.latest.holdings["WIN"] == pytest.approx(50.0, abs=1e-3)
+    assert series.latest.holdings["WIN"] == pytest.approx(110.0 - trimmed, abs=1e-3)
     assert series.latest.total == pytest.approx(300.0, abs=1e-3)
     win = next(h for h in series.holdings if h.ticker == "WIN")
     assert win.return_pct == pytest.approx(1000.0, abs=0.1)  # unchanged by selling part of it
