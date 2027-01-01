@@ -1,26 +1,26 @@
 month,rank,ticker,name,index,sector,score,return_12_1m_pct,volatility_12m_pct,gross_margin_pct,gp_to_assets_pct,rank_3y_qm,return_3y_pct,return_3m_pct,return_type,source,selected_for_buy
-2026-12,1,PSON.L,Pearson plc,FTSE 100,Media,84.8404,30.3445,4.8758,67.9620,37.6432,23,37.3632,4.2967,total_return,quality_momentum_1y,true
-2026-12,2,ITH.L,Ithaca Energy,FTSE 100,Non-Renewable Energy,81.6489,74.7585,12.5186,70.4633,24.5791,38,60.3201,-12.3457,total_return,quality_momentum_1y,true
-2026-12,3,BA.L,BAE Systems,FTSE 100,Aerospace and Defense,79.7872,25.4398,7.6445,65.1962,49.0300,5,83.4452,-5.8219,total_return,quality_momentum_1y,true
-2026-12,4,DPLM.L,Diploma,FTSE 100,Industrial Support Services,77.9255,31.6701,5.8473,46.3168,39.0240,8,104.1127,-6.7531,total_return,quality_momentum_1y,false
-2026-12,5,BT-A.L,BT Group,FTSE 100,Telecommunications Service Providers,75.2660,25.6681,8.3169,74.1223,29.1500,14,64.5206,-1.6561,total_return,quality_momentum_1y,false
-2026-12,6,UU.L,United Utilities,FTSE 100,"Gas, Water and Multi-utilities",75.0000,24.0616,6.1297,93.8730,13.5488,12,45.1080,10.4822,total_return,quality_momentum_1y,false
-2026-12,7,BNZL.L,Bunzl,FTSE 100,General Industrials,74.7340,32.3768,5.5609,28.8526,39.8696,79,-2.0513,5.2292,total_return,quality_momentum_1y,false
-2026-12,8,CRDA.L,Croda International,FTSE 100,Chemicals,74.2021,33.9188,5.9883,49.8411,24.8314,85,-13.4709,12.0555,total_return,quality_momentum_1y,false
-2026-12,9,SPX.L,Spirax Group,FTSE 100,Industrial Engineering,73.4043,11.5097,6.0648,76.8278,49.1639,52,-16.4103,8.6498,total_return,quality_momentum_1y,false
-2026-12,10,SVT.L,Severn Trent,FTSE 100,"Gas, Water and Multi-utilities",72.0745,17.3457,5.5361,96.9975,15.6280,33,26.3485,4.3229,total_return,quality_momentum_1y,false
-2026-12,11,IMI.L,IMI,FTSE 100,Electronic and Electrical Equipment,71.8085,18.2566,6.5765,52.3785,48.6593,6,82.8076,-8.2262,total_return,quality_momentum_1y,false
-2026-12,12,SGE.L,Sage Group,FTSE 100,Software and Computer Services,69.4149,8.3076,10.8224,96.2992,65.1764,31,1.6941,5.2198,total_return,quality_momentum_1y,false
-2026-12,13,IHG.L,IHG Hotels & Resorts,FTSE 100,Travel and Leisure,68.6170,25.2704,5.6778,32.7809,31.8241,9,120.0039,7.7774,total_return,quality_momentum_1y,false
-2026-12,14,JD.L,JD Sports,FTSE 100,Retailers,67.0213,19.0182,10.1785,54.0831,69.9418,75,-46.1254,-2.4452,total_return,quality_momentum_1y,false
-2026-12,15,NXT.L,Next plc,FTSE 100,Retailers,66.7553,8.7945,4.4396,48.9966,68.7934,2,100.1766,1.8299,total_return,quality_momentum_1y,false
-2026-12,16,VOD.L,Vodafone Group,FTSE 100,Telecommunications Service Providers,66.4894,26.7016,8.1082,62.2501,19.3868,34,46.4618,-11.9460,total_return,quality_momentum_1y,false
-2026-12,17,MKS.L,Marks & Spencer,FTSE 100,"Personal Care, Drug and Grocery Stores",66.4894,18.5026,7.1843,32.1404,54.8879,16,71.3848,9.1439,total_return,quality_momentum_1y,false
-2026-12,18,CCC.L,Computacenter,FTSE 100,Software and Computer Services,66.2234,66.2896,12.5739,13.3969,30.3083,53,61.6687,-23.0688,total_return,quality_momentum_1y,false
-2026-12,19,AAL.L,Anglo American plc,FTSE 100,Industrial Metals and Mining,65.1596,29.9295,9.7206,64.0677,21.2201,45,60.9537,-20.8245,total_return,quality_momentum_1y,false
-2026-12,20,CCH.L,Coca-Cola HBC,FTSE 100,Beverages,64.3617,24.2166,9.5041,40.4464,40.4645,13,94.8898,-6.4333,total_return,quality_momentum_1y,false
-2026-12,21,DCC.L,DCC Energy,FTSE 100,Industrial Support Services,63.0319,29.0862,7.6690,16.8979,31.5526,72,21.1465,1.4914,total_return,quality_momentum_1y,false
-2026-12,22,GSK.L,GSK plc,FTSE 100,"Pharmaceuticals, Biotechnology and Marijuana Producers",61.9681,3.6004,6.2379,79.4808,42.4818,15,37.2596,4.9906,total_return,quality_momentum_1y,false
-2026-12,23,KGF.L,Kingfisher plc,FTSE 100,Retailers,61.4362,15.1644,8.3568,43.2368,49.1051,20,67.8031,16.5452,total_return,quality_momentum_1y,false
-2026-12,24,SGRO.L,Segro,FTSE 100,Real Estate Investment Trusts,61.1702,27.7054,10.2312,79.0634,3.1571,74,13.4054,-4.2863,total_return,quality_momentum_1y,false
-2026-12,25,ADM.L,Admiral Group,FTSE 100,Non-life Insurance,60.9043,22.1859,6.9911,35.5996,20.0559,44,46.3232,-1.9384,total_return,quality_momentum_1y,false
+2027-01,1,PSON.L,Pearson plc,FTSE 100,Media,81.7204,22.5537,4.8107,67.9620,37.6432,17,38.2387,9.5395,total_return,quality_momentum_1y,true
+2027-01,2,UU.L,United Utilities,FTSE 100,"Gas, Water and Multi-utilities",79.3011,32.4478,6.2090,93.8730,13.5488,15,42.8019,6.9356,total_return,quality_momentum_1y,true
+2027-01,3,SPX.L,Spirax Group,FTSE 100,Industrial Engineering,79.3011,13.2960,6.0726,76.8278,49.1639,54,-24.5548,9.1661,total_return,quality_momentum_1y,true
+2027-01,4,NXT.L,Next plc,FTSE 100,Retailers,78.4946,15.9799,4.7046,48.9966,68.7934,2,84.1943,0.9801,total_return,quality_momentum_1y,false
+2027-01,5,DPLM.L,Diploma,FTSE 100,Industrial Support Services,77.4194,29.0978,5.9209,46.3168,39.0240,8,108.2085,-3.4951,total_return,quality_momentum_1y,false
+2027-01,6,ITH.L,Ithaca Energy,FTSE 100,Non-Renewable Energy,76.8817,45.7083,12.2877,70.4633,24.5791,27,73.6735,-9.1108,total_return,quality_momentum_1y,false
+2027-01,7,MKS.L,Marks & Spencer,FTSE 100,"Personal Care, Drug and Grocery Stores",76.0753,30.5905,6.9912,32.1404,54.8879,26,54.5997,9.1522,total_return,quality_momentum_1y,false
+2027-01,8,BNZL.L,Bunzl,FTSE 100,General Industrials,75.8065,41.5637,5.2269,28.8526,39.8696,79,-7.3218,13.0934,total_return,quality_momentum_1y,false
+2027-01,9,CRDA.L,Croda International,FTSE 100,Chemicals,75.5376,43.8720,5.8991,49.8411,24.8314,83,-18.4514,23.4323,total_return,quality_momentum_1y,false
+2027-01,10,DGE.L,Diageo,FTSE 100,Beverages,75.0000,19.6141,6.6665,72.0918,30.2295,74,-33.0405,17.6416,total_return,quality_momentum_1y,false
+2027-01,11,SVT.L,Severn Trent,FTSE 100,"Gas, Water and Multi-utilities",73.6559,17.7238,5.6304,96.9975,15.6280,30,23.6990,2.9070,total_return,quality_momentum_1y,false
+2027-01,12,IHG.L,IHG Hotels & Resorts,FTSE 100,Travel and Leisure,70.6989,25.7140,5.7350,32.7809,31.8241,20,87.1822,7.0257,total_return,quality_momentum_1y,false
+2027-01,13,IMI.L,IMI,FTSE 100,Electronic and Electrical Equipment,69.6237,14.8056,6.8895,52.3785,48.6593,7,84.8811,-0.7653,total_return,quality_momentum_1y,false
+2027-01,14,SGE.L,Sage Group,FTSE 100,Software and Computer Services,69.0860,6.1183,10.8298,96.2992,65.1764,35,0.6541,21.4227,total_return,quality_momentum_1y,false
+2027-01,15,DCC.L,DCC Energy,FTSE 100,Industrial Support Services,68.8172,39.6667,7.1356,16.8979,31.5526,75,12.2648,0.7776,total_return,quality_momentum_1y,false
+2027-01,16,BA.L,BAE Systems,FTSE 100,Aerospace and Defense,67.4731,12.3312,8.2084,65.1962,49.0300,5,95.0762,10.6003,total_return,quality_momentum_1y,false
+2027-01,17,KGF.L,Kingfisher plc,FTSE 100,Retailers,67.2043,17.6363,8.5638,43.2368,49.1051,29,43.9529,4.6366,total_return,quality_momentum_1y,false
+2027-01,18,BATS.L,British American Tobacco,FTSE 100,Tobacco,66.3978,9.4672,5.3632,83.4986,19.5663,3,99.3730,10.6079,total_return,quality_momentum_1y,false
+2027-01,19,GSK.L,GSK plc,FTSE 100,"Pharmaceuticals, Biotechnology and Marijuana Producers",66.1290,6.6968,6.2552,79.4808,42.4818,14,32.7220,4.9400,total_return,quality_momentum_1y,false
+2027-01,20,CPG.L,Compass Group,FTSE 100,Consumer Services,65.5914,13.5159,6.9538,33.4122,57.6193,18,41.1837,23.8806,total_return,quality_momentum_1y,false
+2027-01,21,CTEC.L,Convatec,FTSE 100,Medical Equipment and Services,65.3226,12.5262,8.3485,65.3957,42.1846,44,20.8770,35.9447,total_return,quality_momentum_1y,false
+2027-01,22,CCEP.L,Coca-Cola Europacific Partners,FTSE 100,Beverages,65.0538,29.7443,9.5452,37.6106,26.3156,36,53.3291,18.6077,total_return,quality_momentum_1y,false
+2027-01,23,ADM.L,Admiral Group,FTSE 100,Non-life Insurance,64.2473,24.3000,7.0536,35.5996,20.0559,32,56.5044,15.9845,total_return,quality_momentum_1y,false
+2027-01,24,SGRO.L,Segro,FTSE 100,Real Estate Investment Trusts,63.4409,27.7604,10.2393,79.0634,3.1571,67,9.4919,4.3039,total_return,quality_momentum_1y,false
+2027-01,25,CCC.L,Computacenter,FTSE 100,Software and Computer Services,62.6344,48.8979,13.2417,13.3969,30.3083,43,88.5274,-2.6827,total_return,quality_momentum_1y,false

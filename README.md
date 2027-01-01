@@ -8,14 +8,14 @@ Each month I put a slice of my Stocks & Shares ISA into three shares chosen by a
 
 ## This month's picks
 
-**Buying month:** 2026-12. **Last updated:** 2026-12-19 (UTC). Uses annual accounts for years ending by 2026-05.
+**Buying month:** 2027-01. **Last updated:** 2027-01-01 (UTC). Uses annual accounts for years ending by 2026-06.
 
 | Universe | Window | Top 3 |
 | :--- | :--- | :--- |
-| All World — UK-accessible | 2026-12 | **ORNBV.HE**, **DEMANT.CO**, **MRK** |
-| US S&P 500 | 2026-12 | **MRK**, **EBAY**, **GILD** |
-| UK FTSE 100 | 2026-12 | **PSON.L**, **ITH.L**, **BA.L** |
-| All World — Full ACWI | 2026-12 | **ALE.WA**, **4911.T**, **ORNBV.HE** |
+| All World — UK-accessible | 2027-01 | **VRSN**, **GILD**, **ORNBV.HE** |
+| US S&P 500 | 2027-01 | **VRSN**, **GILD**, **MRK** |
+| UK FTSE 100 | 2027-01 | **PSON.L**, **UU.L**, **SPX.L** |
+| All World — Full ACWI | 2027-01 | **ALE.WA**, **4911.T**, **6160.HK** |
 
 ### Buy list with backups (All World — UK-accessible)
 
@@ -23,16 +23,16 @@ Buy the first three you can hold as real shares in your ISA. Search by company n
 
 | Rank | Company | Ticker | Home exchange country | Role |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | ORION CLASS B | ORNBV.HE | Finland | **Buy** |
-| 2 | DEMANT | DEMANT.CO | Denmark | **Buy** |
-| 3 | MERCK & CO | MRK | United States | **Buy** |
-| 4 | EBAY | EBAY | United States | Backup 1 |
-| 5 | GILEAD SCIENCES | GILD | United States | Backup 2 |
-| 6 | EUROFINS SCIENTIFIC | ERF.PA | France | Backup 3 |
-| 7 | ALTRIA GROUP | MO | United States | Backup 4 |
+| 1 | VERISIGN | VRSN | United States | **Buy** |
+| 2 | GILEAD SCIENCES INC | GILD | United States | **Buy** |
+| 3 | ORION CLASS B | ORNBV.HE | Finland | **Buy** |
+| 4 | INCYTE CORP | INCY | United States | Backup 1 |
+| 5 | DEMANT | DEMANT.CO | Denmark | Backup 2 |
+| 6 | MERCK & CO | MRK | United States | Backup 3 |
+| 7 | AMGEN | AMGN | United States | Backup 4 |
 | 8 | ABBVIE | ABBV | United States | Backup 5 |
-| 9 | ILLUMINA | ILMN | United States | Backup 6 |
-| 10 | SHARKNINJA | SN | United States | Backup 7 |
+| 9 | ALTRIA GROUP | MO | United States | Backup 6 |
+| 10 | IPSEN SA | IPN.PA | France | Backup 7 |
 
 [Scores and returns](docs/report.md#latest-pick-details) · **Email alerts:** click **Watch → Custom → Releases** at the top of the repo page, or follow [releases.atom](https://github.com/alastairherd/monthly-momentum/releases.atom).
 

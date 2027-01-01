@@ -1,26 +1,26 @@
 month,rank,ticker,name,index,sector,location,exchange,currency,score,return_12_1m_usd_pct,volatility_12m_pct,gross_margin_pct,gp_to_assets_pct,rank_3y_qm,return_3y_usd_pct,return_3m_usd_pct,uk_accessible,uk_access_note,selected_for_buy
-2026-12,1,ALE.WA,ALLEGRO SA,Warsaw Stock Exchange/Equities/Main Market,Consumer Discretionary,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,96.7566,71.9385,9.4598,95.2994,55.3699,33,127.0191,36.3757,false,Non-UK ISA exchange (Warsaw Stock Exchange/Equities/Main Market),true
-2026-12,2,4911.T,SHISEIDO,Tokyo Stock Exchange,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,94.7400,74.1549,11.7610,83.9943,64.2915,718,3.2388,14.3836,false,Non-UK ISA exchange (Tokyo Stock Exchange),true
-2026-12,3,ORNBV.HE,ORION CLASS B,Nasdaq Omx Helsinki Ltd.,Health Care,Finland,Nasdaq Omx Helsinki Ltd.,EUR,93.9990,60.5342,7.0099,67.1977,63.1754,13,196.0558,17.9043,true,UK ISA (Europe),true
-2026-12,4,DEMANT.CO,DEMANT,Omx Nordic Exchange Copenhagen A/S,Health Care,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,93.4038,60.2900,9.1878,82.2341,48.3442,614,16.8585,11.6271,true,UK ISA (Europe),false
-2026-12,5,MRK,MERCK & CO,NYSE,Health Care,United States,NYSE,USD,92.8086,46.8191,6.6440,83.7812,39.7959,231,52.0082,-3.7899,true,UK ISA (US),false
-2026-12,6,IAG.AX,INSURANCE AUSTRALIA GROUP,Asx - All Markets,Financials,Australia,Asx - All Markets,AUD,92.5413,27.6844,5.5183,94.9414,56.6422,45,76.6279,9.5954,false,Non-UK ISA exchange (Asx - All Markets),false
-2026-12,7,EBAY,EBAY,NASDAQ,Consumer Discretionary,United States,NASDAQ,USD,92.4077,48.2753,7.0584,74.9009,47.2118,16,178.6112,5.6296,true,UK ISA (US),false
-2026-12,8,5274.TWO,ASPEED TECHNOLOGY,Gretai Securities Market,Information Technology,Taiwan,Gretai Securities Market,TWD,91.8246,132.1608,21.8182,71.5776,62.9277,41,279.1187,-36.9793,false,Non-UK ISA exchange (Gretai Securities Market),false
-2026-12,9,4578.T,OTSUKA HOLDINGS,Tokyo Stock Exchange,Health Care,Japan,Tokyo Stock Exchange,JPY,91.6667,36.8843,5.7700,76.3883,44.9295,27,118.7915,4.8572,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
-2026-12,10,402340.KS,SK SQUARE,Korea Exchange (Stock Market),Industrials,Korea (South),Korea Exchange (Stock Market),KRW,91.3387,233.6232,34.6259,96.1052,32.9405,5,1362.8253,-23.2021,false,Non-UK ISA exchange (Korea Exchange (Stock Market)),false
-2026-12,11,GILD,GILEAD SCIENCES,NASDAQ,Health Care,United States,NASDAQ,USD,91.1929,38.9846,7.3055,88.2005,43.9964,12,151.1938,19.6255,true,UK ISA (US),false
-2026-12,12,6098.T,RECRUIT HOLDINGS,Tokyo Stock Exchange,Industrials,Japan,Tokyo Stock Exchange,JPY,91.1565,138.2963,19.3465,59.1828,78.4575,73,190.2644,-5.2954,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
-2026-12,13,6446.TW,PHARMAESSENTIA,Taiwan Stock Exchange,Health Care,Taiwan,Taiwan Stock Exchange,TWD,90.8649,146.4417,26.0739,91.7765,38.3549,44,289.3223,-16.1533,false,Non-UK ISA exchange (Taiwan Stock Exchange),false
-2026-12,14,ERF.PA,EUROFINS SCIENTIFIC,Nyse Euronext - Euronext Paris,Health Care,France,Nyse Euronext - Euronext Paris,EUR,90.6098,46.2728,6.8495,68.1200,45.2428,264,67.7632,12.9202,true,UK ISA (Europe),false
-2026-12,15,MO,ALTRIA GROUP,NYSE,Consumer Staples,United States,NYSE,USD,90.4033,41.1748,6.5566,73.5290,42.2880,25,127.0607,11.6092,true,UK ISA (US),false
-2026-12,16,LENSKART.NS,LENSKART SOLUTIONS LTD,National Stock Exchange Of India,Consumer Discretionary,India,National Stock Exchange Of India,INR,90.3547,55.8818,7.9958,68.4170,41.7236,,,13.6832,false,Non-UK ISA exchange (National Stock Exchange Of India),false
-2026-12,17,SN,SHARKNINJA,NYSE,Consumer Discretionary,United States,NYSE,USD,90.3061,113.1803,10.2156,50.9474,60.9452,22,401.4894,22.4479,true,UK ISA (US),false
-2026-12,18,ILMN,ILLUMINA,NASDAQ,Health Care,United States,NASDAQ,USD,90.1846,79.5283,13.5123,72.3003,47.2607,211,114.7659,-0.2996,true,UK ISA (US),false
-2026-12,19,2330.TW,TAIWAN SEMICONDUCTOR MANUFACTURING,Taiwan Stock Exchange,Information Technology,Taiwan,Taiwan Stock Exchange,TWD,89.9538,60.3196,9.7946,77.9546,37.4309,11,290.1109,-9.1092,false,Non-UK ISA exchange (Taiwan Stock Exchange),false
-2026-12,20,ABBV,ABBVIE,NYSE,Health Care,United States,NYSE,USD,89.9174,33.3841,5.9953,83.5432,38.1420,24,125.8853,13.5247,true,UK ISA (US),false
-2026-12,21,000660.KS,SK HYNIX,Korea Exchange (Stock Market),Information Technology,Korea (South),Korea Exchange (Stock Market),KRW,89.6137,196.8122,32.8505,73.9521,40.7944,10,829.0239,-23.5722,false,Non-UK ISA exchange (Korea Exchange (Stock Market)),false
-2026-12,22,NTRA,NATERA,NASDAQ,Health Care,United States,NASDAQ,USD,89.5044,73.4852,13.7595,66.5598,64.0002,7,471.9214,-0.6119,true,UK ISA (US),false
-2026-12,23,JNJ,JOHNSON & JOHNSON,NYSE,Health Care,United States,NYSE,USD,89.3465,34.1554,5.3597,75.8443,35.8617,49,90.2165,1.9221,true,UK ISA (US),false
-2026-12,24,BBSE3.SA,BB SEGURIDADE SA,XBSP,Financials,Brazil,XBSP,BRL,89.1642,34.6843,4.9864,99.9644,26.5675,280,47.1119,-11.7718,false,Non-UK ISA exchange (XBSP),false
-2026-12,25,LAURUSLABS.NS,LAURUS LABS LTD,National Stock Exchange Of India,Health Care,India,National Stock Exchange Of India,INR,89.0914,120.2568,11.3281,58.8827,37.6517,21,508.8468,37.8545,false,Non-UK ISA exchange (National Stock Exchange Of India),false
+2027-01,1,ALE.WA,ALLEGRO SA,Warsaw Stock Exchange/Equities/Main Market,Consumer Discretionary,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,98.1229,92.4343,9.1994,95.2994,55.3699,37,113.0616,37.2431,false,Non-UK ISA exchange (Warsaw Stock Exchange/Equities/Main Market),true
+2027-01,2,4911.T,SHISEIDO,Tokyo Stock Exchange,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,96.7942,84.9129,12.3893,83.9943,64.2915,807,-15.6222,9.7822,false,Non-UK ISA exchange (Tokyo Stock Exchange),true
+2027-01,3,6160.HK,BEONE MEDICINES AG,Hong Kong Exchanges And Clearing Ltd,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,94.9902,44.7074,8.7612,90.1394,58.8159,40,151.8388,23.5831,false,Non-UK ISA exchange (Hong Kong Exchanges And Clearing Ltd),true
+2027-01,4,VRSN,VERISIGN,NASDAQ,Information Technology,United States,NASDAQ,USD,94.8074,34.6531,7.3233,90.0338,112.4896,56,73.4659,24.1020,true,UK ISA (US),false
+2027-01,5,GILD,GILEAD SCIENCES INC,NASDAQ,Health Care,United States,NASDAQ,USD,94.2711,45.1926,7.6243,88.2005,43.9964,16,121.4272,9.9228,true,UK ISA (US),false
+2027-01,6,6446.TW,PHARMAESSENTIA,Taiwan Stock Exchange,Health Care,Taiwan,Taiwan Stock Exchange,TWD,94.1248,173.0164,25.4630,91.7765,38.3549,18,378.5733,14.5536,false,Non-UK ISA exchange (Taiwan Stock Exchange),false
+2027-01,7,ORNBV.HE,ORION CLASS B,Nasdaq Omx Helsinki Ltd.,Health Care,Finland,Nasdaq Omx Helsinki Ltd.,EUR,93.5397,48.0413,7.0142,67.1977,63.1754,12,180.0261,17.8410,true,UK ISA (Europe),false
+2027-01,8,4578.T,OTSUKA HOLDINGS,Tokyo Stock Exchange,Health Care,Japan,Tokyo Stock Exchange,JPY,93.4910,42.7218,6.2632,76.3883,44.9295,29,110.4549,1.9265,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
+2027-01,9,MRK,MERCK & CO,NYSE,Health Care,United States,NYSE,USD,92.3208,37.8436,6.8227,83.7812,39.7959,272,37.9757,-5.4504,true,UK ISA (US),false
+2027-01,10,DEMANT.CO,DEMANT,Omx Nordic Exchange Copenhagen A/S,Health Care,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,92.0648,47.5608,9.9445,82.2341,48.3442,339,35.1004,25.8878,true,UK ISA (Europe),false
+2027-01,11,4503.T,ASTELLAS PHARMA,Tokyo Stock Exchange,Health Care,Japan,Tokyo Stock Exchange,JPY,91.8820,39.9291,8.7661,83.6478,50.1657,147,58.0585,13.2572,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
+2027-01,12,INCY,INCYTE CORP,NASDAQ,Health Care,United States,NASDAQ,USD,91.7114,22.1727,5.9010,94.5769,69.8828,46,79.5509,-7.0952,true,UK ISA (US),false
+2027-01,13,MO,ALTRIA GROUP,NYSE,Consumer Staples,United States,NYSE,USD,91.6992,38.9743,6.4884,73.5290,42.2880,19,135.0800,13.7660,true,UK ISA (US),false
+2027-01,14,7453.T,RYOHIN KEIKAKU,Tokyo Stock Exchange,Consumer Discretionary,Japan,Tokyo Stock Exchange,JPY,91.5773,77.8435,9.8998,55.4758,77.3487,22,256.7319,8.1888,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
+2027-01,15,LENSKART.NS,LENSKART SOLUTIONS LTD,National Stock Exchange Of India,Consumer Discretionary,India,National Stock Exchange Of India,INR,91.5651,57.2529,8.1232,68.4170,41.7236,,,7.9097,false,Non-UK ISA exchange (National Stock Exchange Of India),false
+2027-01,16,ABBV,ABBVIE,NYSE,Health Care,United States,NYSE,USD,91.4676,31.2146,6.0102,83.5432,38.1420,30,107.3206,11.1587,true,UK ISA (US),false
+2027-01,17,AMGN,AMGEN,NASDAQ,Health Care,United States,NASDAQ,USD,91.3701,46.2881,6.6782,81.3066,32.9863,122,78.2861,11.5822,true,UK ISA (US),false
+2027-01,18,IAG.AX,INSURANCE AUSTRALIA GROUP,Asx - All Markets,Financials,Australia,Asx - All Markets,AUD,91.2969,20.3842,5.4631,98.8347,58.3898,32,78.5527,10.3156,false,Non-UK ISA exchange (Asx - All Markets),false
+2027-01,19,DU.AE,EMIRATES INTEGRATED TELECOMMUNICAT,Dubai Financial Market,Communication,United Arab Emirates,Dubai Financial Market,AED,90.4924,60.1215,6.9517,58.1447,47.7307,14,258.2942,25.8649,false,Non-UK ISA exchange (Dubai Financial Market),false
+2027-01,20,RICHTER.BD,GEDEON RICHTER,Budapest Stock Exchange,Health Care,Hungary,Budapest Stock Exchange,HUF,90.4803,42.7398,8.4086,75.5008,41.3005,41,107.5242,17.7020,false,Non-UK ISA exchange (Budapest Stock Exchange),false
+2027-01,21,IPN.PA,IPSEN SA,Nyse Euronext - Euronext Paris,Health Care,France,Nyse Euronext - Euronext Paris,EUR,90.2852,35.8046,9.4412,90.0692,51.0104,109,60.4664,14.8117,true,UK ISA (Europe),false
+2027-01,22,JNJ,JOHNSON & JOHNSON,NYSE,Health Care,United States,NYSE,USD,90.2365,33.6995,5.7395,75.8443,35.8617,68,78.0846,-2.8896,true,UK ISA (US),false
+2027-01,23,SN,SHARKNINJA,NYSE,Consumer Discretionary,United States,NYSE,USD,90.1877,110.6345,10.1514,50.9474,60.9452,25,368.4581,33.0835,true,UK ISA (US),false
+2027-01,24,CRWD,CROWDSTRIKE HOLDINGS CLASS A,NASDAQ,Information Technology,United States,NASDAQ,USD,89.7001,100.7339,19.6674,80.5179,34.9476,31,322.3249,1.8206,true,UK ISA (US),false
+2027-01,25,FTNT,FORTINET INC,NASDAQ,Information Technology,United States,NASDAQ,USD,89.5783,81.8663,22.0985,82.6916,54.1206,20,265.0607,19.5290,true,UK ISA (US),false

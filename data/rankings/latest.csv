@@ -1,26 +1,26 @@
 month,rank,ticker,name,index,sector,score,return_12_1m_pct,volatility_12m_pct,gross_margin_pct,gp_to_assets_pct,rank_3y_qm,return_3y_pct,return_3m_pct,return_type,source,selected_for_buy
-2026-12,1,MRK,Merck & Co.,S&P 500,Health Care,91.7836,46.8191,6.6440,83.7812,39.7959,56,52.0082,-3.7899,total_return,quality_momentum_1y,true
-2026-12,2,EBAY,eBay Inc.,S&P 500,Consumer Discretionary,91.1323,48.2753,7.0584,74.9009,47.2118,7,178.6112,5.6296,total_return,quality_momentum_1y,true
-2026-12,3,GILD,Gilead Sciences,S&P 500,Health Care,90.5311,38.9846,7.3055,88.2005,43.9964,5,151.1938,19.6255,total_return,quality_momentum_1y,true
-2026-12,4,MO,Altria,S&P 500,Consumer Staples,88.8277,41.1748,6.5566,73.5290,42.2880,10,127.0607,11.6092,total_return,quality_momentum_1y,false
-2026-12,5,ABBV,AbbVie,S&P 500,Health Care,88.7776,33.3841,5.9953,83.5432,38.1420,9,125.8853,13.5247,total_return,quality_momentum_1y,false
-2026-12,6,ILMN,"Illumina, Inc.",S&P 500,Health Care,88.6774,79.5283,13.5123,72.3003,47.2607,50,114.7659,-0.2996,total_return,quality_momentum_1y,false
-2026-12,7,JNJ,Johnson & Johnson,S&P 500,Health Care,88.0762,34.1554,5.3597,75.8443,35.8617,18,90.2165,1.9221,total_return,quality_momentum_1y,false
-2026-12,8,ABNB,Airbnb,S&P 500,Consumer Discretionary,86.2224,40.5163,9.3644,82.9589,45.7268,88,40.9767,-2.7890,total_return,quality_momentum_1y,false
-2026-12,9,PM,Philip Morris International,S&P 500,Consumer Staples,86.0721,37.2718,7.0833,72.0281,42.3184,15,121.6343,-2.3171,total_return,quality_momentum_1y,false
-2026-12,10,AMGN,Amgen,S&P 500,Health Care,86.0721,37.6558,7.0807,81.3066,32.9863,25,88.8962,8.5233,total_return,quality_momentum_1y,false
-2026-12,11,VRSN,Verisign,S&P 500,Information Technology,85.9218,23.0528,7.4072,90.0338,112.4896,26,55.5108,12.1340,total_return,quality_momentum_1y,false
-2026-12,12,FAST,Fastenal,S&P 500,Industrials,85.6713,31.2642,3.7215,47.1971,76.5976,39,89.2446,7.1994,total_return,quality_momentum_1y,false
-2026-12,13,APA,APA Corporation,S&P 500,Energy,85.6212,117.5838,15.7578,66.3901,33.3427,189,45.5314,8.3893,total_return,quality_momentum_1y,false
-2026-12,14,BIIB,Biogen,S&P 500,Health Care,85.1703,39.2828,5.3666,78.3704,26.3296,258,11.4533,20.4200,total_return,quality_momentum_1y,false
-2026-12,15,NTAP,NetApp,S&P 500,Information Technology,85.1703,81.2865,18.2699,73.6318,47.4590,59,95.4323,-8.6837,total_return,quality_momentum_1y,false
-2026-12,16,OKTA,"Okta, Inc.",S&P 500,Information Technology,84.7194,159.2307,19.8905,80.6441,24.2430,40,222.4459,24.9422,total_return,quality_momentum_1y,false
-2026-12,17,CRWD,CrowdStrike,S&P 500,Information Technology,84.6192,96.7397,20.0888,80.5179,34.9476,14,297.0463,1.8355,total_return,quality_momentum_1y,false
-2026-12,18,FFIV,"F5, Inc.",S&P 500,Information Technology,84.5190,41.4701,10.2643,84.4052,41.2453,36,91.9738,-19.2789,total_return,quality_momentum_1y,false
-2026-12,19,VRTX,Vertex Pharmaceuticals,S&P 500,Health Care,84.4188,28.8900,7.2298,87.9888,41.1800,80,45.9175,-4.9199,total_return,quality_momentum_1y,false
-2026-12,20,FTNT,Fortinet,S&P 500,Information Technology,84.3687,67.7308,19.1821,82.6916,54.1206,16,174.7717,-15.5093,total_return,quality_momentum_1y,false
-2026-12,21,LLY,Lilly (Eli),S&P 500,Health Care,84.3186,32.4434,9.2737,86.1075,49.8986,11,140.6679,20.5398,total_return,quality_momentum_1y,false
-2026-12,22,BMY,Bristol Myers Squibb,S&P 500,Health Care,84.1182,32.6427,6.5067,72.5241,38.8203,104,44.9732,-6.9750,total_return,quality_momentum_1y,false
-2026-12,23,TXN,Texas Instruments,S&P 500,Information Technology,83.8176,82.6788,14.8865,68.3294,34.9342,69,102.0966,9.0184,total_return,quality_momentum_1y,false
-2026-12,24,PANW,Palo Alto Networks,S&P 500,Information Technology,82.9158,92.4315,17.9590,77.1391,30.1705,31,173.7877,5.7127,total_return,quality_momentum_1y,false
-2026-12,25,INCY,Incyte,S&P 500,Health Care,82.7655,15.2499,5.7835,94.5769,69.8828,6,122.0648,-2.0695,total_return,quality_momentum_1y,false
+2027-01,1,VRSN,Verisign,S&P 500,Information Technology,93.3367,34.6531,7.3233,90.0338,112.4896,14,73.4659,24.1020,total_return,quality_momentum_1y,true
+2027-01,2,GILD,Gilead Sciences,S&P 500,Health Care,92.0341,45.1926,7.6243,88.2005,43.9964,4,121.4272,9.9228,total_return,quality_momentum_1y,true
+2027-01,3,MRK,Merck & Co.,S&P 500,Health Care,89.7796,37.8436,6.8227,83.7812,39.7959,65,37.9757,-5.4504,total_return,quality_momentum_1y,true
+2027-01,4,INCY,Incyte,S&P 500,Health Care,89.4790,22.1727,5.9010,94.5769,69.8828,11,79.5509,-7.0952,total_return,quality_momentum_1y,false
+2027-01,5,AMGN,Amgen,S&P 500,Health Care,89.3287,46.2881,6.6782,81.3066,32.9863,33,78.2861,11.5822,total_return,quality_momentum_1y,false
+2027-01,6,ABBV,AbbVie,S&P 500,Health Care,88.5772,31.2146,6.0102,83.5432,38.1420,9,107.3206,11.1587,total_return,quality_momentum_1y,false
+2027-01,7,MO,Altria,S&P 500,Consumer Staples,88.5271,38.9743,6.4884,73.5290,42.2880,8,135.0800,13.7660,total_return,quality_momentum_1y,false
+2027-01,8,JNJ,Johnson & Johnson,S&P 500,Health Care,87.2745,33.6995,5.7395,75.8443,35.8617,26,78.0846,-2.8896,total_return,quality_momentum_1y,false
+2027-01,9,SN,SharkNinja,S&P 500,Consumer Discretionary,87.1743,110.6345,10.1514,50.9474,60.9452,15,368.4581,33.0835,total_return,quality_momentum_1y,false
+2027-01,10,CRWD,CrowdStrike,S&P 500,Information Technology,86.6733,100.7339,19.6674,80.5179,34.9476,12,322.3249,1.8206,total_return,quality_momentum_1y,false
+2027-01,11,PANW,Palo Alto Networks,S&P 500,Information Technology,86.5731,119.3051,18.3783,77.1391,30.1705,23,248.7317,29.4128,total_return,quality_momentum_1y,false
+2027-01,12,FTNT,Fortinet,S&P 500,Information Technology,86.2224,81.8663,22.0985,82.6916,54.1206,5,265.0607,19.5290,total_return,quality_momentum_1y,false
+2027-01,13,BIIB,Biogen,S&P 500,Health Care,85.7214,48.2414,6.0312,78.3704,26.3296,188,16.9726,34.0048,total_return,quality_momentum_1y,false
+2027-01,14,SNDK,Sandisk,S&P 500,Information Technology,85.5711,202.7382,51.0198,72.2096,64.9620,,,-61.4826,total_return,quality_momentum_1y,false
+2027-01,15,FAST,Fastenal,S&P 500,Industrials,85.5210,34.5658,4.0374,47.1971,76.5976,50,67.4408,2.6247,total_return,quality_momentum_1y,false
+2027-01,16,ILMN,"Illumina, Inc.",S&P 500,Health Care,85.3707,62.3894,13.4620,72.3003,47.2607,71,71.6680,-15.0395,total_return,quality_momentum_1y,false
+2027-01,17,OKTA,"Okta, Inc.",S&P 500,Information Technology,84.6693,150.0289,19.9207,80.6441,24.2430,42,175.0138,19.0617,total_return,quality_momentum_1y,false
+2027-01,18,APA,APA Corporation,S&P 500,Energy,84.0681,96.6787,16.1788,66.3901,33.3427,175,33.1239,2.6481,total_return,quality_momentum_1y,false
+2027-01,19,ABNB,Airbnb,S&P 500,Consumer Discretionary,83.9679,31.2334,8.6717,82.9589,45.7268,86,30.8212,10.8621,total_return,quality_momentum_1y,false
+2027-01,20,P,Everpure,S&P 500,Information Technology,83.8677,58.4092,16.3801,74.4167,58.3144,6,281.4358,4.0067,total_return,quality_momentum_1y,false
+2027-01,21,LLY,Lilly (Eli),S&P 500,Health Care,83.6673,30.5278,9.4817,86.1075,49.8986,10,132.1913,14.6619,total_return,quality_momentum_1y,false
+2027-01,22,KO,Coca-Cola Company (The),S&P 500,Consumer Staples,83.5671,39.8992,4.7028,63.7847,29.1740,35,72.0759,8.3178,total_return,quality_momentum_1y,false
+2027-01,23,GWW,W. W. Grainger,S&P 500,Industrials,82.3146,43.0399,5.5309,40.4804,81.0422,48,72.4357,11.9373,total_return,quality_momentum_1y,false
+2027-01,24,EW,Edwards Lifesciences,S&P 500,Health Care,82.1643,23.0968,6.1009,80.5920,35.7007,92,35.9082,20.0533,total_return,quality_momentum_1y,false
+2027-01,25,CL,Colgate-Palmolive,S&P 500,Consumer Staples,82.0641,27.9018,7.7455,62.8152,78.4017,85,26.4847,10.2438,total_return,quality_momentum_1y,false

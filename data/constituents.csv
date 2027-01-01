@@ -13,7 +13,6 @@ ADP,Automatic Data Processing,Industrials,Human Resource & Employment Services,1
 ADSK,Autodesk,Information Technology,Application Software,1989-12-01,S&P 500
 AEE,Ameren,Utilities,Multi-Utilities,1991-09-19,S&P 500
 AEP,American Electric Power,Utilities,Electric Utilities,1957-03-04,S&P 500
-AES,AES Corporation,Utilities,Independent Power Producers & Energy Traders,1998-10-02,S&P 500
 AFL,Aflac,Financials,Life & Health Insurance,1999-05-28,S&P 500
 AIG,American International Group,Financials,Multi-line Insurance,1980-03-31,S&P 500
 AIZ,Assurant,Financials,Multi-line Insurance,2007-04-10,S&P 500
@@ -40,7 +39,6 @@ APH,Amphenol,Information Technology,Electronic Components,2008-09-30,S&P 500
 APO,Apollo Global Management,Financials,Asset Management & Custody Banks,2024-12-23,S&P 500
 APP,AppLovin,Communication Services,Advertising,2025-09-22,S&P 500
 APTV,Aptiv,Consumer Discretionary,Automotive Parts & Equipment,2012-12-24,S&P 500
-ARE,Alexandria Real Estate Equities,Real Estate,Office REITs,2017-03-20,S&P 500
 ARES,Ares Management,Financials,Asset Management & Custody Banks,2025-12-11,S&P 500
 ATO,Atmos Energy,Utilities,Gas Utilities,2019-02-15,S&P 500
 AVGO,Broadcom,Information Technology,Semiconductors,2014-05-08,S&P 500
@@ -282,6 +280,7 @@ LIN,Linde plc,Materials,Industrial Gases,1992-07-01,S&P 500
 LITE,Lumentum,Information Technology,Communications Equipment,2026-03-23,S&P 500
 LLY,Lilly (Eli),Health Care,Pharmaceuticals,1970-12-31,S&P 500
 LMT,Lockheed Martin,Industrials,Aerospace & Defense,1957-03-04,S&P 500
+LNG,Cheniere Energy,Energy,Oil & Gas Storage & Transportation,2026-12-21,S&P 500
 LNT,Alliant Energy,Utilities,Electric Utilities,2016-07-01,S&P 500
 LOW,Lowe's,Consumer Discretionary,Home Improvement Retail,1984-02-29,S&P 500
 LRCX,Lam Research,Information Technology,Semiconductor Materials & Equipment,2012-06-29,S&P 500
@@ -308,7 +307,6 @@ MLM,Martin Marietta Materials,Materials,Construction Materials,2014-07-02,S&P 50
 MMM,3M,Industrials,Industrial Conglomerates,1957-03-04,S&P 500
 MNST,Monster Beverage,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,2012-06-28,S&P 500
 MO,Altria,Consumer Staples,Tobacco,1957-03-04,S&P 500
-MOS,Mosaic Company (The),Materials,Fertilizers & Agricultural Chemicals,2011-09-26,S&P 500
 MPC,Marathon Petroleum,Energy,Oil & Gas Refining & Marketing,2011-07-01,S&P 500
 MPWR,Monolithic Power Systems,Information Technology,Semiconductors,2021-02-12,S&P 500
 MRK,Merck & Co.,Health Care,Pharmaceuticals,1957-03-04,S&P 500
@@ -389,8 +387,10 @@ REG,Regency Centers,Real Estate,Retail REITs,2017-03-02,S&P 500
 REGN,Regeneron Pharmaceuticals,Health Care,Biotechnology,2013-05-01,S&P 500
 RF,Regions Financial Corporation,Financials,Regional Banks,1998-08-28,S&P 500
 RJF,Raymond James Financial,Financials,Investment Banking & Brokerage,2017-03-20,S&P 500
+RKT,Rocket Companies,Financials,Commercial & Residential Mortgage Finance,2026-12-04,S&P 500
 RL,Ralph Lauren Corporation,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",2007-02-02,S&P 500
 RMD,ResMed,Health Care,Health Care Equipment,2017-07-26,S&P 500
+ROIV,Roivant Sciences,Health Care,Biotechnology,2026-12-21,S&P 500
 ROK,Rockwell Automation,Industrials,Electrical Components & Equipment,2000-03-12,S&P 500
 ROL,"Rollins, Inc.",Industrials,Environmental & Facilities Services,2018-10-01,S&P 500
 ROP,Roper Technologies,Information Technology,Electronic Equipment & Instruments,2009-12-23,S&P 500
@@ -406,6 +406,7 @@ SJM,J.M. Smucker Company (The),Consumer Staples,Packaged Foods & Meats,2008-11-0
 SKYD,Skydance,Communication Services,Movies & Entertainment,1994-09-30,S&P 500
 SLB,Schlumberger,Energy,Oil & Gas Equipment & Services,1957-03-04,S&P 500
 SMCI,Supermicro,Information Technology,"Technology Hardware, Storage & Peripherals",2024-03-18,S&P 500
+SN,SharkNinja,Consumer Discretionary,Household Appliances,2026-12-02,S&P 500
 SNA,Snap-on,Industrials,Industrial Machinery & Supplies & Components,1982-09-30,S&P 500
 SNDK,Sandisk,Information Technology,"Technology Hardware, Storage & Peripherals",2025-11-28,S&P 500
 SNPS,Synopsys,Information Technology,Application Software,2017-03-16,S&P 500
@@ -428,7 +429,6 @@ SYY,Sysco,Consumer Staples,Food Distributors,1986-12-31,S&P 500
 T,AT&T,Communication Services,Integrated Telecommunication Services,1983-11-30,S&P 500
 TDG,TransDigm Group,Industrials,Aerospace & Defense,2016-06-03,S&P 500
 TDY,Teledyne Technologies,Information Technology,Electronic Equipment & Instruments,2020-06-22,S&P 500
-TECH,Bio-Techne,Health Care,Life Sciences Tools & Services,2021-08-30,S&P 500
 TEL,TE Connectivity,Information Technology,Electronic Manufacturing Services,2011-10-17,S&P 500
 TER,Teradyne,Information Technology,Semiconductor Materials & Equipment,2020-09-21,S&P 500
 TFC,Truist Financial,Financials,Diversified Banks,1997-12-04,S&P 500

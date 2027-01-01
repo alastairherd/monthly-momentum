@@ -31,7 +31,7 @@ ADSK,1996-01-02,,S&P 500,Autodesk,Information Technology
 ADT,2012-10-02,2016-05-02,S&P 500,ADT,
 AEE,1996-01-02,,S&P 500,Ameren,Utilities
 AEP,1996-01-02,,S&P 500,American Electric Power,Utilities
-AES,1998-10-02,,S&P 500,AES Corporation,Utilities
+AES,1998-10-02,2027-01-01,S&P 500,AES,
 AET,1996-01-02,2018-11-29,S&P 500,AET,
 AFL,1999-05-28,,S&P 500,Aflac,Financials
 AFS.A,1998-04-08,2000-12-01,S&P 500,AFS.A,
@@ -91,7 +91,7 @@ APP,2025-09-22,,S&P 500,AppLovin,Communication Services
 APTV,2012-12-24,,S&P 500,Aptiv,Consumer Discretionary
 AR,1996-01-02,1999-10-27,S&P 500,AR,
 ARC,1996-01-02,2000-04-18,S&P 500,ARC,
-ARE,2017-03-20,,S&P 500,Alexandria Real Estate Equities,Real Estate
+ARE,2017-03-20,2027-01-01,S&P 500,ARE,
 ARES,2025-12-11,,S&P 500,Ares Management,Financials
 ARG,2009-09-09,2016-05-23,S&P 500,ARG,
 ARNC,1996-01-02,2020-04-06,S&P 500,ARNC,
@@ -699,6 +699,7 @@ LLY,1996-01-02,,S&P 500,Lilly (Eli),Health Care
 LM,2006-04-24,2016-12-02,S&P 500,LM,
 LMT,1996-01-02,,S&P 500,Lockheed Martin,Industrials
 LNC,1996-01-02,2023-09-18,S&P 500,LNC,
+LNG,2026-12-21,,S&P 500,Cheniere Energy,Energy
 LNT,2016-07-01,,S&P 500,Alliant Energy,Utilities
 LO,2008-06-11,2015-06-12,S&P 500,LO,
 LOR,1996-01-02,1996-04-23,S&P 500,LOR,
@@ -770,7 +771,7 @@ MOB,1996-01-02,1999-12-01,S&P 500,MOB,
 MOH,2022-03-02,2026-03-23,S&P 500,MOH,
 MOLX,1999-12-01,2013-12-09,S&P 500,MOLX,
 MON,2002-08-14,2018-06-07,S&P 500,MON,
-MOS,2011-09-26,,S&P 500,Mosaic Company (The),Materials
+MOS,2011-09-26,2027-01-01,S&P 500,MOS,
 MPC,2011-07-01,,S&P 500,Marathon Petroleum,Energy
 MPWR,2021-02-12,,S&P 500,Monolithic Power Systems,Information Technology
 MRK,1996-01-02,,S&P 500,Merck & Co.,Health Care
@@ -977,12 +978,14 @@ RHT,2009-07-27,2019-07-15,S&P 500,RHT,
 RIG,1999-12-31,2008-12-19,S&P 500,RIG,
 RIG,2013-10-29,2017-07-26,S&P 500,RIG,
 RJF,2017-03-20,,S&P 500,Raymond James Financial,Financials
+RKT,2026-12-04,,S&P 500,Rocket Companies,Financials
 RL,2007-02-02,,S&P 500,Ralph Lauren Corporation,Consumer Discretionary
 RLM,1996-01-02,2000-05-04,S&P 500,RLM,
 RMD,2017-07-26,,S&P 500,ResMed,Health Care
 RML,1996-01-02,2000-12-12,S&P 500,RML,
 RNB,1996-01-02,2000-01-03,S&P 500,RNB,
 ROH,1996-01-02,2009-04-02,S&P 500,ROH,
+ROIV,2026-12-21,,S&P 500,Roivant Sciences,Health Care
 ROK,1996-01-02,,S&P 500,Rockwell Automation,Industrials
 ROL,2018-10-01,,S&P 500,"Rollins, Inc.",Industrials
 ROP,2009-12-23,,S&P 500,Roper Technologies,Information Technology
@@ -1039,6 +1042,7 @@ SLR,1998-12-31,2007-10-02,S&P 500,SLR,
 SMCI,2024-03-18,,S&P 500,Supermicro,Information Technology
 SMI,1996-01-02,2000-12-12,S&P 500,SMI,
 SMS,1996-01-02,2000-06-08,S&P 500,SMS,
+SN,2026-12-02,,S&P 500,SharkNinja,Consumer Discretionary
 SNA,1996-01-02,,S&P 500,Snap-on,Industrials
 SNDK,2006-04-20,2016-05-12,S&P 500,Sandisk,Information Technology
 SNDK,2025-11-28,,S&P 500,Sandisk,Information Technology
@@ -1090,7 +1094,7 @@ TDG,2016-06-03,,S&P 500,TransDigm Group,Industrials
 TDM,1996-01-02,1997-09-02,S&P 500,TDM,
 TDY,2020-06-22,,S&P 500,Teledyne Technologies,Information Technology
 TE,2001-10-10,2016-07-01,S&P 500,TE,
-TECH,2021-08-30,,S&P 500,Bio-Techne,Health Care
+TECH,2021-08-30,2027-01-01,S&P 500,TECH,
 TEG,2007-02-22,2015-06-30,S&P 500,TEG,
 TEK,1996-01-02,2007-11-16,S&P 500,TEK,
 TEL,2007-07-02,2009-06-26,S&P 500,TE Connectivity,Information Technology

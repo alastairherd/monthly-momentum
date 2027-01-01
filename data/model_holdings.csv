@@ -8,7 +8,7 @@ NUE,Nucor,S&P 500,2006-04-01,2009-01,sold,Bought in 2006-04 rank #3; Rule 6 sell
 WMB,Williams Companies,S&P 500,2006-08-01,2014-07,sold,Bought in 2006-08 rank #2; Rule 6 sell_third (2013-04); Rule 6 sell_half (2014-04); Returned to top 10 (2014-07); Rule 6 sell_third (2020-07); Rule 6 sell_half (2021-07); Rule 6 sell_remaining (2022-07)
 EOG,EOG Resources,S&P 500,2006-08-01,2010-07,sold,Bought in 2006-08 rank #3; Rule 6 sell_third (2016-07); Rule 6 sell_half (2017-07); Rule 6 sell_remaining (2018-07)
 HUM,Humana,S&P 500,2006-09-01,2022-07,holding,Bought in 2006-09 rank #2; Rule 6 sell_third (2022-04); Returned to top 10 (2022-07)
-AES,AES Corporation,S&P 500,2006-09-01,2006-10,sold,Bought in 2006-09 rank #3; Rule 6 sell_third (2012-10); Rule 6 sell_half (2013-10); Rule 6 sell_remaining (2014-10)
+AES,AES,S&P 500,2006-09-01,2006-10,sold,Bought in 2006-09 rank #3; Rule 6 sell_third (2012-10); Rule 6 sell_half (2013-10); Rule 6 sell_remaining (2014-10)
 ADSK,Autodesk,S&P 500,2006-10-01,2007-02,sold,Bought in 2006-10 rank #2; Rule 6 sell_third (2013-02); Rule 6 sell_half (2014-02); Rule 6 sell_remaining (2015-02)
 NVDA,Nvidia,S&P 500,2006-10-01,2007-11,sold,Bought in 2006-10 rank #3; Rule 6 sell_third (2013-11); Rule 6 sell_half (2014-11); Rule 6 sell_remaining (2015-11)
 CME,CME Group,S&P 500,2006-11-01,2008-01,sold,Bought in 2006-11 rank #2; Rule 6 sell_third (2014-01); Rule 6 sell_half (2015-01); Rule 6 sell_remaining (2016-01)
@@ -91,9 +91,9 @@ TTWO,Take-Two Interactive,S&P 500,2018-11-01,2019-10,rule6_stage2_sold,Bought in
 NRG,NRG Energy,S&P 500,2018-11-01,2026-03,holding,Bought in 2018-11 rank #3
 UNH,UnitedHealth Group,S&P 500,2018-12-01,2022-07,holding,Bought in 2018-12 rank #2
 BA,Boeing,S&P 500,2018-12-01,2019-10,rule6_stage2_sold,Bought in 2018-12 rank #3; Rule 6 sell_third (2025-10); Rule 6 sell_half (2026-10)
-CME,CME Group,S&P 500,2019-01-01,2019-01,rule6_stage2_sold,Bought in 2019-01 rank #2; Rule 6 sell_third (2025-01); Rule 6 sell_half (2026-01)
+CME,CME Group,S&P 500,2019-01-01,2019-01,sold,Bought in 2019-01 rank #2; Rule 6 sell_third (2025-01); Rule 6 sell_half (2026-01); Rule 6 sell_remaining (2027-01)
 NEM,Newmont,S&P 500,2019-01-01,2022-05,holding,Bought in 2019-01 rank #3
-ANET,Arista Networks,S&P 500,2019-03-01,2026-10,holding,Bought in 2019-03 rank #2
+ANET,Arista Networks,S&P 500,2019-03-01,2027-01,holding,Bought in 2019-03 rank #2
 CSX,CSX Corporation,S&P 500,2019-06-01,2019-07,rule6_stage2_sold,Bought in 2019-06 rank #3; Rule 6 sell_third (2025-07); Rule 6 sell_half (2026-07)
 MSCI,MSCI,S&P 500,2019-07-01,2021-11,holding,Bought in 2019-07 rank #3
 CPRT,Copart,S&P 500,2019-08-01,2020-11,rule6_stage1_sold,Bought in 2019-08 rank #3; Rule 6 sell_third (2026-11)
@@ -111,7 +111,7 @@ WST,West Pharmaceutical Services,S&P 500,2021-06-01,2021-10,holding,Bought in 20
 KLAC,KLA Corporation,S&P 500,2022-02-01,2024-07,holding,Bought in 2022-02 rank #2
 QCOM,Qualcomm,S&P 500,2022-02-01,2022-02,holding,Bought in 2022-02 rank #3
 FCX,Freeport-McMoRan,S&P 500,2022-03-01,2023-04,holding,Bought in 2022-03 rank #2
-HWM,Howmet Aerospace,S&P 500,2022-03-01,2026-08,holding,Bought in 2022-03 rank #3
+HWM,Howmet Aerospace,S&P 500,2022-03-01,2027-01,holding,Bought in 2022-03 rank #3
 SEDG,SEDG,S&P 500,2022-04-01,2023-02,holding,Bought in 2022-04 rank #3
 ALB,Albemarle Corporation,S&P 500,2022-06-01,2023-02,holding,Bought in 2022-06 rank #2
 LLY,Lilly (Eli),S&P 500,2022-07-01,2025-05,holding,Bought in 2022-07 rank #1
@@ -123,7 +123,7 @@ STLD,Steel Dynamics,S&P 500,2023-01-01,2024-04,holding,Bought in 2023-01 rank #3
 NUE,Nucor,S&P 500,2023-03-01,2024-03,holding,Bought in 2023-03 rank #3
 ON,ON Semiconductor,S&P 500,2023-04-01,2023-09,holding,Bought in 2023-04 rank #1
 MPC,Marathon Petroleum,S&P 500,2023-04-01,2024-09,holding,Bought in 2023-04 rank #2
-TRGP,Targa Resources,S&P 500,2023-05-01,2025-04,holding,Bought in 2023-05 rank #1
+TRGP,Targa Resources,S&P 500,2023-05-01,2027-01,holding,Bought in 2023-05 rank #1
 FSLR,First Solar,S&P 500,2023-05-01,2024-06,holding,Bought in 2023-05 rank #3
 OXY,Occidental Petroleum,S&P 500,2023-09-01,2023-10,holding,Bought in 2023-09 rank #3
 FANG,Diamondback Energy,S&P 500,2023-10-01,2024-08,holding,Bought in 2023-10 rank #3
@@ -132,15 +132,15 @@ SMCI,Supermicro,S&P 500,2024-04-01,2025-09,holding,Bought in 2024-04 rank #1
 VST,Vistra Corp.,S&P 500,2024-06-01,2025-10,holding,Bought in 2024-06 rank #2
 FICO,Fair Isaac,S&P 500,2024-10-01,2025-05,holding,Bought in 2024-10 rank #2
 CEG,Constellation Energy,S&P 500,2025-02-01,2026-01,holding,Bought in 2025-02 rank #2
-PLTR,Palantir Technologies,S&P 500,2025-02-01,2026-11,holding,Bought in 2025-02 rank #3
+PLTR,Palantir Technologies,S&P 500,2025-02-01,2027-01,holding,Bought in 2025-02 rank #3
 AXON,Axon Enterprise,S&P 500,2025-06-01,2025-08,holding,Bought in 2025-06 rank #2
 RCL,Royal Caribbean Group,S&P 500,2025-09-01,2026-12,holding,Bought in 2025-09 rank #3
-APP,AppLovin,S&P 500,2025-10-01,2026-12,holding,Bought in 2025-10 rank #1
+APP,AppLovin,S&P 500,2025-10-01,2027-01,holding,Bought in 2025-10 rank #1
 HOOD,Robinhood Markets,S&P 500,2025-12-01,2026-10,holding,Bought in 2025-12 rank #3
-CVNA,Carvana,S&P 500,2026-01-01,2026-11,holding,Bought in 2026-01 rank #1
+CVNA,Carvana,S&P 500,2026-01-01,2027-01,holding,Bought in 2026-01 rank #1
 FIX,Comfort Systems USA,S&P 500,2026-01-01,2026-07,holding,Bought in 2026-01 rank #2
 WDC,Western Digital,S&P 500,2026-01-01,2026-08,holding,Bought in 2026-01 rank #3
 VRT,Vertiv,S&P 500,2026-04-01,2026-07,holding,Bought in 2026-04 rank #1
 LITE,Lumentum,S&P 500,2026-04-01,2026-11,holding,Bought in 2026-04 rank #2
-ECHO,EchoStar,S&P 500,2026-12-01,2026-12,holding,Bought in 2026-12 rank #2
+ECHO,EchoStar,S&P 500,2026-12-01,2027-01,holding,Bought in 2026-12 rank #2
 TPR,"Tapestry, Inc.",S&P 500,2026-12-01,2026-12,holding,Bought in 2026-12 rank #3
