@@ -10,6 +10,11 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
+from monthly_momentum.backtest.crsp_study import (
+    read_published,
+    read_versions_csv,
+    versions_table,
+)
 from monthly_momentum.backtest.data import BacktestDataset, load_backtest_dataset
 from monthly_momentum.backtest.engine import (
     BacktestConfig,
@@ -63,8 +68,10 @@ README_START_MARKER = "<!-- AUTO-GENERATED:START -->"
 README_END_MARKER = "<!-- AUTO-GENERATED:END -->"
 BENCHMARK_RELATIVE_CHART = "assets/performance_vs_benchmark.png"
 NEW_RULE_CHART = "assets/new_rule_vs_market.png"
-# Saved monthly values from the licensed CRSP + Compustat study, which cannot be rebuilt here.
+# Saved results of the licensed CRSP + Compustat study. ``monthly-momentum study`` checks the first
+# against the raw files (except 2026, which came from Yahoo) and writes the second.
 NEW_RULE_DATA = "data/research/quality_momentum_60y.csv"
+RULE_VERSIONS_DATA = "data/research/rule_versions.csv"
 STRATEGY_HOLDINGS_CHART = "assets/strategy_holdings.png"
 STRATEGY_HOLDINGS_DATA = "data/research/strategy_holdings_20y.json"
 NEW_RULE_DECADE_TABLE = [
@@ -495,6 +502,18 @@ def _render_backtest_summary(lines: list[str], hero_stats: dict[str, Any] | None
             "",
         ]
     )
+    if stats.get("versions_table"):
+        lines.extend(
+            [
+                "**The chart shows one of the luckier versions of the new rule.** Choices as small "
+                "as how often to check for sells (the live rule does it every month), or which "
+                "companies count, move the result a lot, so plan on the middle of the range "
+                "([details](docs/research.md#8-how-much-the-result-depends-on-small-choices)):",
+                "",
+                *stats["versions_table"],
+                "",
+            ]
+        )
     if stats.get("has_strategy_holdings_chart"):
         lines.extend(
             [
@@ -538,7 +557,9 @@ def _render_backtest_detail(
             "`$1,220` (tracker). The biggest drag on the new rule's 2006 portfolio was AppLovin, "
             "38% of it at the start of the year, which fell 27%. The live picks use the same "
             "formula and accounting delay, but choose from index lists (S&P 500, MSCI ACWI) "
-            "rather than the 500 largest US companies, so they can still differ."
+            "rather than the 500 largest US companies, so they can still differ. The live rule "
+            "also checks for sells every month, where this test checked every 6 months "
+            "([what that changes](research.md#8-how-much-the-result-depends-on-small-choices))."
         )
         lines.append("")
     lines.extend(
@@ -2395,7 +2416,13 @@ def rebuild_public_reports(
             study["strategies"],
             root_dir / STRATEGY_HOLDINGS_CHART,
         )
+    versions_csv = root_dir / RULE_VERSIONS_DATA
     hero_stats_payload: dict[str, Any] = {
+        "versions_table": (
+            versions_table(read_versions_csv(versions_csv), read_published(new_rule_csv))
+            if versions_csv.exists() and new_rule_csv.exists()
+            else None
+        ),
         "has_strategy_holdings_chart": holdings_json.exists(),
         "common_9y": common_9y_stats,
         "has_new_rule_chart": new_rule_csv.exists(),

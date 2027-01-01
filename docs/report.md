@@ -100,7 +100,7 @@ Retention zone (Top 20%): 1-Yr Q+M rank <= `100` or 3-Yr Q+M rank <= `99`.
 | 2026, to 18 Dec | -7.0% | -38.4% | **3.3%** |
 | Worst drop, 1966–2026 | -61% | -80% | **-50%** |
 
-Prices and accounts come from CRSP and Compustat up to December 2025 (26,957 US stocks, including delisted ones) and from Yahoo Finance for 2026. In 2026, `$100` a month from January (`$1,200`) became `$1,157` (new rule), `$949` (old rule) and `$1,220` (tracker). The biggest drag on the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the year, which fell 27%. The live picks use the same formula and accounting delay, but choose from index lists (S&P 500, MSCI ACWI) rather than the 500 largest US companies, so they can still differ.
+Prices and accounts come from CRSP and Compustat up to December 2025 (26,957 US stocks, including delisted ones) and from Yahoo Finance for 2026. In 2026, `$100` a month from January (`$1,200`) became `$1,157` (new rule), `$949` (old rule) and `$1,220` (tracker). The biggest drag on the new rule's 2006 portfolio was AppLovin, 38% of it at the start of the year, which fell 27%. The live picks use the same formula and accounting delay, but choose from index lists (S&P 500, MSCI ACWI) rather than the 500 largest US companies, so they can still differ. The live rule also checks for sells every month, where this test checked every 6 months ([what that changes](research.md#8-how-much-the-result-depends-on-small-choices)).
 
 ### Old rule, by market
 

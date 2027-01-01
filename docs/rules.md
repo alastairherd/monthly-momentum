@@ -22,6 +22,7 @@ Complete reference for the current strategy rules, the monthly sell check, super
    - **Keep** any holding while **either** its 1-year **or** its 3-year Quality + Momentum rank stays inside the **top 20%** of eligible index stocks (e.g., Top 100 out of 500 in the S&P 500).
    - **Sell** the whole holding when it is outside the top 20% on **both** lists, or no longer in the index. The money joins that day's buys.
    - **Look at it by hand** when a holding is still in the index but has no score, because prices or accounts are missing. Keep it meanwhile.
+   - The 60-year backtest behind the headline figures checked every 6 months and kept a fixed top 100. Checking monthly made about the same on average; see [research.md](research.md#8-how-much-the-result-depends-on-small-choices).
 7. **25% Single-Stock Cap (from Year 2 onward):**
    - From month 24, also trim any holding worth more than **25%** of the portfolio, measured before that month's deposit, back down to 25%. The excess joins that day's buys.
 8. **Takeovers & Setup:**
