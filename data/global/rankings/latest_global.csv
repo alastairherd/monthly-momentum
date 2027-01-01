@@ -1,26 +1,26 @@
 month,rank,ticker,name,index,sector,score,return_12_1m_pct,volatility_12m_pct,gross_margin_pct,gp_to_assets_pct,rank_3y_qm,return_3y_pct,return_3m_pct,return_type,source,selected_for_buy
-2027-01,1,VRSN,VERISIGN,NASDAQ,Information Technology,94.6994,34.6531,7.3233,90.0338,112.4896,28,73.4659,24.1020,total_return,quality_momentum_1y,true
-2027-01,2,GILD,GILEAD SCIENCES INC,NASDAQ,Health Care,93.3281,45.1926,7.6243,88.2005,43.9964,9,121.4272,9.9228,total_return,quality_momentum_1y,true
-2027-01,3,ORNBV.HE,ORION CLASS B,Nasdaq Omx Helsinki Ltd.,Health Care,92.2468,48.0413,7.0142,67.1977,63.1754,8,180.0261,17.8410,total_return,quality_momentum_1y,true
-2027-01,4,INCY,INCYTE CORP,NASDAQ,Health Care,91.1656,22.1727,5.9010,94.5769,69.8828,24,79.5509,-7.0952,total_return,quality_momentum_1y,false
-2027-01,5,DEMANT.CO,DEMANT,Omx Nordic Exchange Copenhagen A/S,Health Care,91.0338,47.5608,9.9445,82.2341,48.3442,171,35.1004,25.8878,total_return,quality_momentum_1y,false
-2027-01,6,MRK,MERCK & CO,NYSE,Health Care,90.9810,37.8436,6.8227,83.7812,39.7959,145,37.9757,-5.4504,total_return,quality_momentum_1y,false
-2027-01,7,AMGN,AMGEN,NASDAQ,Health Care,90.0053,46.2881,6.6782,81.3066,32.9863,70,78.2861,11.5822,total_return,quality_momentum_1y,false
-2027-01,8,ABBV,ABBVIE,NYSE,Health Care,89.9262,31.2146,6.0102,83.5432,38.1420,18,107.3206,11.1587,total_return,quality_momentum_1y,false
-2027-01,9,MO,ALTRIA GROUP,NYSE,Consumer Staples,89.8207,38.9743,6.4884,73.5290,42.2880,12,135.0800,13.7660,total_return,quality_momentum_1y,false
-2027-01,10,IPN.PA,IPSEN SA,Nyse Euronext - Euronext Paris,Health Care,89.4778,35.8046,9.4412,90.0692,51.0104,53,60.4664,14.8117,total_return,quality_momentum_1y,false
-2027-01,11,FTNT,FORTINET INC,NASDAQ,Information Technology,88.2911,81.8663,22.0985,82.6916,54.1206,10,265.0607,19.5290,total_return,quality_momentum_1y,false
-2027-01,12,SN,SHARKNINJA,NYSE,Consumer Discretionary,88.2648,110.6345,10.1514,50.9474,60.9452,15,368.4581,33.0835,total_return,quality_momentum_1y,false
-2027-01,13,JNJ,JOHNSON & JOHNSON,NYSE,Health Care,88.1593,33.6995,5.7395,75.8443,35.8617,38,78.0846,-2.8896,total_return,quality_momentum_1y,false
-2027-01,14,CRWD,CROWDSTRIKE HOLDINGS CLASS A,NASDAQ,Information Technology,87.7901,100.7339,19.6674,80.5179,34.9476,19,322.3249,1.8206,total_return,quality_momentum_1y,false
-2027-01,15,SNDK,SANDISK,NASDAQ,Information Technology,87.5527,202.7382,51.0198,72.2096,64.9620,,,-61.4826,total_return,quality_momentum_1y,false
-2027-01,16,ILMN,ILLUMINA,NASDAQ,Health Care,87.5527,62.3894,13.4620,72.3003,47.2607,156,71.6680,-15.0395,total_return,quality_momentum_1y,false
-2027-01,17,PANW,PALO ALTO NETWORKS,NASDAQ,Information Technology,87.2099,119.3051,18.3783,77.1391,30.1705,32,248.7317,29.4128,total_return,quality_momentum_1y,false
-2027-01,18,FAST,FASTENAL,NASDAQ,Industrials,87.1572,34.5658,4.0374,47.1971,76.5976,99,67.4408,2.6247,total_return,quality_momentum_1y,false
-2027-01,19,NET,CLOUDFLARE INC CLASS A,NYSE,Information Technology,87.0253,68.2729,12.7488,83.2660,29.9052,13,392.9258,18.1784,total_return,quality_momentum_1y,false
-2027-01,20,SOON.SW,SONOVA HOLDING AG,SIX Swiss Exchange,Health Care,86.6034,35.2008,10.0222,80.9396,51.8512,248,18.5123,21.1910,total_return,quality_momentum_1y,false
-2027-01,21,BIIB,BIOGEN,NASDAQ,Health Care,86.5506,48.2414,6.0312,78.3704,26.3296,415,16.9726,34.0048,total_return,quality_momentum_1y,false
-2027-01,22,ABNB,AIRBNB CLASS A,NASDAQ,Consumer Discretionary,86.3924,31.2334,8.6717,82.9589,45.7268,187,30.8212,10.8621,total_return,quality_momentum_1y,false
-2027-01,23,ERF.PA,EUROFINS SCIENTIFIC,Nyse Euronext - Euronext Paris,Health Care,86.2605,31.0382,6.7528,68.1200,45.2428,141,59.1166,17.8848,total_return,quality_momentum_1y,false
-2027-01,24,LLY,ELI LILLY,NYSE,Health Care,86.1287,30.5278,9.4817,86.1075,49.8986,22,132.1913,14.6619,total_return,quality_momentum_1y,false
-2027-01,25,P,EVERPURE INC CLASS A,NYSE,Information Technology,86.0496,58.4092,16.3801,74.4167,58.3144,11,281.4358,4.0067,total_return,quality_momentum_1y,false
+2027-01,1,VRSN,VERISIGN,NASDAQ,Information Technology,94.7466,34.6531,7.3233,90.0338,112.4896,27,73.4659,24.1020,total_return,quality_momentum_1y,true
+2027-01,2,GILD,GILEAD SCIENCES INC,NASDAQ,Health Care,93.4002,45.1926,7.6243,88.2005,43.9964,8,121.4272,9.9228,total_return,quality_momentum_1y,true
+2027-01,3,INCY,INCYTE CORP,NASDAQ,Health Care,91.2091,22.1727,5.9010,94.5769,69.8828,23,79.5509,-7.0952,total_return,quality_momentum_1y,true
+2027-01,4,DEMANT.CO,DEMANT,Omx Nordic Exchange Copenhagen A/S,Health Care,91.1035,47.5608,9.9445,82.2341,48.3442,170,35.1004,25.8878,total_return,quality_momentum_1y,false
+2027-01,5,MRK,MERCK & CO,NYSE,Health Care,91.0507,37.8436,6.8227,83.7812,39.7959,144,37.9757,-5.4504,total_return,quality_momentum_1y,false
+2027-01,6,AMGN,AMGEN,NASDAQ,Health Care,90.0211,46.2881,6.6782,81.3066,32.9863,69,78.2861,11.5822,total_return,quality_momentum_1y,false
+2027-01,7,ABBV,ABBVIE,NYSE,Health Care,89.9947,31.2146,6.0102,83.5432,38.1420,16,107.3206,11.1587,total_return,quality_momentum_1y,false
+2027-01,8,MO,ALTRIA GROUP,NYSE,Consumer Staples,89.8891,38.9743,6.4884,73.5290,42.2880,11,135.0800,13.7660,total_return,quality_momentum_1y,false
+2027-01,9,IPN.PA,IPSEN SA,Nyse Euronext - Euronext Paris,Health Care,89.5459,35.8046,9.4412,90.0692,51.0104,52,60.4664,14.8117,total_return,quality_momentum_1y,false
+2027-01,10,FTNT,FORTINET INC,NASDAQ,Information Technology,88.3580,81.8663,22.0985,82.6916,54.1206,9,265.0607,19.5290,total_return,quality_momentum_1y,false
+2027-01,11,SN,SHARKNINJA,NYSE,Consumer Discretionary,88.3052,110.6345,10.1514,50.9474,60.9452,14,368.4581,33.0835,total_return,quality_momentum_1y,false
+2027-01,12,JNJ,JOHNSON & JOHNSON,NYSE,Health Care,88.2260,33.6995,5.7395,75.8443,35.8617,37,78.0846,-2.8896,total_return,quality_momentum_1y,false
+2027-01,13,CRWD,CROWDSTRIKE HOLDINGS CLASS A,NASDAQ,Information Technology,87.8564,100.7339,19.6674,80.5179,34.9476,18,322.3249,1.8206,total_return,quality_momentum_1y,false
+2027-01,14,ILMN,ILLUMINA,NASDAQ,Health Care,87.6188,62.3894,13.4620,72.3003,47.2607,156,71.6680,-15.0395,total_return,quality_momentum_1y,false
+2027-01,15,SNDK,SANDISK,NASDAQ,Information Technology,87.5924,202.7382,51.0198,72.2096,64.9620,,,-61.4826,total_return,quality_momentum_1y,false
+2027-01,16,PANW,PALO ALTO NETWORKS,NASDAQ,Information Technology,87.2756,119.3051,18.3783,77.1391,30.1705,30,248.7317,29.4128,total_return,quality_momentum_1y,false
+2027-01,17,FAST,FASTENAL,NASDAQ,Industrials,87.1700,34.5658,4.0374,47.1971,76.5976,98,67.4408,2.6247,total_return,quality_momentum_1y,false
+2027-01,18,NET,CLOUDFLARE INC CLASS A,NYSE,Information Technology,87.0908,68.2729,12.7488,83.2660,29.9052,12,392.9258,18.1784,total_return,quality_momentum_1y,false
+2027-01,19,SOON.SW,SONOVA HOLDING AG,SIX Swiss Exchange,Health Care,86.6684,35.2008,10.0222,80.9396,51.8512,247,18.5123,21.1910,total_return,quality_momentum_1y,false
+2027-01,20,BIIB,BIOGEN,NASDAQ,Health Care,86.5628,48.2414,6.0312,78.3704,26.3296,414,16.9726,34.0048,total_return,quality_momentum_1y,false
+2027-01,21,ABNB,AIRBNB CLASS A,NASDAQ,Consumer Discretionary,86.4572,31.2334,8.6717,82.9589,45.7268,186,30.8212,10.8621,total_return,quality_momentum_1y,false
+2027-01,22,ERF.PA,EUROFINS SCIENTIFIC,Nyse Euronext - Euronext Paris,Health Care,86.3252,31.0382,6.7528,68.1200,45.2428,140,59.1166,17.8848,total_return,quality_momentum_1y,false
+2027-01,23,LLY,ELI LILLY,NYSE,Health Care,86.1932,30.5278,9.4817,86.1075,49.8986,21,132.1913,14.6619,total_return,quality_momentum_1y,false
+2027-01,24,P,EVERPURE INC CLASS A,NYSE,Information Technology,86.1140,58.4092,16.3801,74.4167,58.3144,10,281.4358,4.0067,total_return,quality_momentum_1y,false
+2027-01,25,SOBI.ST,SWEDISH ORPHAN BIOVITRUM,Nasdaq Omx Nordic,Health Care,85.7445,35.2679,7.2726,77.8596,32.6037,68,83.7540,10.5696,total_return,quality_momentum_1y,false

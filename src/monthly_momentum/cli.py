@@ -6,6 +6,7 @@ import csv
 import json
 from dataclasses import asdict
 from datetime import UTC, date, datetime
+from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
 
@@ -13,7 +14,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from monthly_momentum.acwi import refresh_acwi_market
+from monthly_momentum.acwi import NOT_ON_TRADING_212, refresh_acwi_market
 from monthly_momentum.backtest.data import load_backtest_dataset
 from monthly_momentum.backtest.engine import BacktestConfig, compare_variants, run_backtest
 from monthly_momentum.fundamentals import refresh_fundamentals_snapshots
@@ -21,7 +22,9 @@ from monthly_momentum.holdings import (
     HOLDINGS_COLUMNS,
     apply_monthly_run_to_holdings,
     evaluate_rule6,
+    merge_holdings,
     read_holdings_csv,
+    read_pie_csv,
     record_manual_exit,
     record_takeover,
     write_holdings_csv,
@@ -39,16 +42,39 @@ from monthly_momentum.models import (
     HoldingStatus,
     RankingResult,
     Rule6ActionType,
+    Rule6Recommendation,
     StrategyVariant,
 )
-from monthly_momentum.normalize import add_months, normalize_month, normalize_ticker
+from monthly_momentum.normalize import (
+    add_months,
+    months_between,
+    normalize_month,
+    normalize_ticker,
+)
 from monthly_momentum.parsers import ColumnOverrides, load_screener_csv
-from monthly_momentum.planner import build_monthly_plan
+from monthly_momentum.planner import (
+    apply_plan_to_holdings,
+    build_monthly_plan,
+    plan_holding_sales,
+)
 from monthly_momentum.quality_momentum import read_pre_ranked_qm_csv
 from monthly_momentum.ranking import rank_securities, read_ranking_csv, write_ranking_csv
 from monthly_momentum.refresh import run_public_refresh
 from monthly_momentum.report import rebuild_public_reports
-from monthly_momentum.tracker import run_live_tracker
+from monthly_momentum.sell_check import (
+    HoldingCheck,
+    Sale,
+    SellCheck,
+    Verdict,
+    read_sell_check_csv,
+)
+from monthly_momentum.tracker import (
+    LIVE_DIR,
+    LIVE_SELL_CHECK,
+    TRACKER_JSON,
+    load_tracker,
+    run_live_tracker,
+)
 from monthly_momentum.us20 import build_us20_dataset
 
 app = typer.Typer(
@@ -58,12 +84,47 @@ app = typer.Typer(
 )
 holdings_app = typer.Typer(
     name="holdings",
-    help="Manage portfolio holdings and check Rule 6 staged exits.",
+    help="Manage portfolio holdings and check what to sell.",
     no_args_is_help=True,
 )
 app.add_typer(holdings_app, name="holdings")
 
 console = Console()
+
+
+class Universe(StrEnum):
+    """The published lists ``run --use-public`` can plan from."""
+
+    UK_ISA = "uk-isa"
+    US = "us"
+    FTSE100 = "ftse100"
+    WORLD = "world"
+
+
+# Label, this month's picks, and the full ranks the sell check needs.
+_RANKINGS = Path("data") / "global" / "rankings"
+UNIVERSE_FILES: dict[Universe, tuple[str, Path, Path]] = {
+    Universe.UK_ISA: (
+        "All World (UK-accessible)",
+        _RANKINGS / "latest_acwi_uk_accessible.csv",
+        LIVE_SELL_CHECK,
+    ),
+    Universe.US: (
+        "S&P 500",
+        Path("data/rankings/latest.csv"),
+        Path("data/rankings/sell_check.csv"),
+    ),
+    Universe.FTSE100: (
+        "FTSE 100",
+        _RANKINGS / "latest_ftse100.csv",
+        _RANKINGS / "sell_check_ftse100.csv",
+    ),
+    Universe.WORLD: (
+        "All World (full)",
+        _RANKINGS / "latest_acwi_all.csv",
+        _RANKINGS / "sell_check_acwi_all.csv",
+    ),
+}
 
 
 def _current_month() -> str:
@@ -82,7 +143,9 @@ def _resolve_top_n(variant: StrategyVariant, top_n: int | None) -> int:
     return variant.top_n
 
 
-def _print_ranking_table(result: RankingResult, limit: int = 10) -> None:
+def _print_ranking_table(
+    result: RankingResult, limit: int = 10, eligible: int | None = None
+) -> None:
     if result.ranked and result.ranked[0].score is not None:
         table = Table(
             title=(
@@ -124,7 +187,7 @@ def _print_ranking_table(result: RankingResult, limit: int = 10) -> None:
                 buy_badge,
             )
         console.print(table)
-        console.print(f"Eligible: [bold]{len(result.ranked)}[/bold]")
+        console.print(f"Eligible: [bold]{eligible or len(result.ranked)}[/bold]")
         return
 
     table = Table(
@@ -155,6 +218,115 @@ def _print_ranking_table(result: RankingResult, limit: int = 10) -> None:
         f"Eligible: [bold]{len(result.ranked)}[/bold] | "
         f"Excluded: [bold]{len(result.excluded)}[/bold]"
     )
+
+
+def _load_sell_check(universe: Universe, month: str) -> SellCheck:
+    """Load a list's sell check, refusing one from another month."""
+    label, _, path = UNIVERSE_FILES[universe]
+    check = read_sell_check_csv(path)
+    if check is None:
+        raise typer.BadParameter(f"{path} is missing. Run `monthly-momentum report` to build it.")
+    if check.month != month:
+        raise typer.BadParameter(
+            f"The saved {label} data is for {check.month}, not {month}. Run `git pull` to get this "
+            f"month's (it updates on the 1st), or pass --month {check.month}."
+        )
+    return check
+
+
+def _load_holdings(holdings_path: Path, pies: list[Path] | None) -> list[Holding]:
+    if pies:
+        return merge_holdings([h for path in pies for h in read_pie_csv(path)])
+    return read_holdings_csv(holdings_path)
+
+
+def _months_invested(holdings: list[Holding], started: str | None, month: str) -> int | None:
+    """Months since the first buy: as given, else from the holdings, else the live tracker."""
+    first = started or min(
+        (h.first_bought_date for h in holdings if h.first_bought_date), default=""
+    )
+    tracker_path = LIVE_DIR / TRACKER_JSON
+    if not first and tracker_path.exists():
+        first = load_tracker(tracker_path).inception.isoformat()
+    return months_between(normalize_month(first), month) if first else None
+
+
+def _sell_check_rows(
+    holdings: list[Holding], checks: list[HoldingCheck], sold: list[Sale]
+) -> list[dict[str, object]]:
+    values = {h.ticker: h.value for h in holdings}
+    sales = {s.ticker: s for s in sold}
+    rows: list[dict[str, object]] = []
+    for c in checks:
+        sale = sales.get(c.ticker)
+        rows.append(
+            {
+                "ticker": c.ticker,
+                "name": c.name,
+                "value": values[c.ticker],
+                "rank_1y": c.rank_1y,
+                "rank_3y": c.rank_3y,
+                "verdict": c.verdict.value,
+                "sell_fraction": sale.fraction if sale else 0.0,
+                "reason": sale.reason if sale else c.reason,
+            }
+        )
+    return rows
+
+
+def _print_sell_check(
+    holdings: list[Holding], checks: list[HoldingCheck], sold: list[Sale], check: SellCheck
+) -> None:
+    table = Table(
+        title=(
+            f"Sell check ({check.month}) · keep while in the top {check.cutoff_1y} (1-year) "
+            f"or top {check.cutoff_3y} (3-year)"
+        )
+    )
+    table.add_column("Ticker", style="bold")
+    table.add_column("Company")
+    table.add_column("Value", justify="right")
+    table.add_column("1-year", justify="right")
+    table.add_column("3-year", justify="right")
+    table.add_column("Action")
+    table.add_column("Why")
+    sales = {s.ticker: s for s in sold}
+    values = {h.ticker: h.value for h in holdings}
+    for c in checks:
+        value = values[c.ticker]
+        if sale := sales.get(c.ticker):
+            part = "all" if sale.fraction >= 1.0 else f"{sale.fraction:.0%}"
+            action, reason = f"[red]SELL {part}[/red]", sale.reason
+        elif c.verdict is Verdict.REVIEW:
+            action, reason = "[yellow]LOOK[/yellow]", c.reason
+        else:
+            action, reason = "Keep", c.reason
+        table.add_row(
+            c.ticker,
+            c.name,
+            f"{value:,.2f}" if value is not None else "—",
+            f"#{c.rank_1y}" if c.rank_1y else "—",
+            f"#{c.rank_3y}" if c.rank_3y else "—",
+            action,
+            reason,
+        )
+    console.print(table)
+
+
+def _print_rule6_actions(recommendations: list[Rule6Recommendation]) -> None:
+    """Show what the old rule's staged exits call for."""
+    actionable = [r for r in recommendations if r.action != Rule6ActionType.HOLD]
+    if not actionable:
+        console.print("[dim]Rule 6 check: no exits triggered.[/dim]")
+        return
+    table = Table(title="Rule 6 Exit / Reset Recommendations")
+    table.add_column("Ticker", style="bold")
+    table.add_column("Months Out", justify="right")
+    table.add_column("Action")
+    table.add_column("Detail")
+    for r in actionable:
+        table.add_row(r.holding.ticker, str(r.months_out_of_top10), r.action.value, r.message)
+    console.print(table)
 
 
 @app.command()
@@ -431,6 +603,16 @@ def track(
     """Update the live forward-tracked portfolio (daily closes) and redraw its chart."""
     today = date.fromisoformat(as_of) if as_of else datetime.now(UTC).date()
     res = run_live_tracker(root, today=today)
+    for sale in res.sold:
+        part = "" if sale.fraction >= 1.0 else f" {sale.fraction:.0%} of"
+        console.print(
+            f"[green]Sold{part} {sale.ticker}[/green] for ${sale.proceeds:,.2f} "
+            f"({sale.return_pct:+.1f}%): {sale.reason}."
+        )
+    if not res.had_sell_check:
+        console.print(
+            "[yellow]No sell check for this window, so nothing was sold on rank.[/yellow]"
+        )
     if res.bought_window:
         console.print(f"[green]Bought window {res.bought_window}[/green] into the live tracker.")
     if res.missing:
@@ -589,13 +771,30 @@ def run(
     ] = False,
     use_public: Annotated[
         bool,
-        typer.Option(
-            "--use-public", help="Use committed data/rankings/latest.csv if no --input given."
-        ),
+        typer.Option("--use-public", help="Use this repo's published list (see --universe)."),
     ] = False,
+    universe: Annotated[
+        Universe, typer.Option("--universe", help="Which published list --use-public plans from.")
+    ] = Universe.UK_ISA,
     holdings_path: Annotated[
         Path, typer.Option("--holdings", help="Holdings tracking CSV.")
     ] = Path("data/private/holdings.csv"),
+    pies: Annotated[
+        list[Path] | None,
+        typer.Option(
+            "--pie", help="Trading 212 pie export to check instead of --holdings. Repeatable."
+        ),
+    ] = None,
+    skip: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--skip", help="Another ticker your broker doesn't offer (Orion is known). Repeatable."
+        ),
+    ] = None,
+    started: Annotated[
+        str | None,
+        typer.Option("--started", help="Month you first bought (YYYY-MM), for the 25% cap."),
+    ] = None,
     month: Annotated[str | None, typer.Option("--month", help="Target YYYY-MM.")] = None,
     source: Annotated[str, typer.Option("--source")] = "auto",
     index: Annotated[str, typer.Option("--index")] = "S&P 500",
@@ -604,8 +803,9 @@ def run(
     contribution: Annotated[
         float, typer.Option("--contribution", help="New monthly investment amount.")
     ] = 500.0,
-    rule6_cash: Annotated[
-        float, typer.Option("--rule6-cash", help="Cash proceeds from Rule 6 sells.")
+    sale_cash: Annotated[
+        float,
+        typer.Option("--sale-cash", "--rule6-cash", help="Cash from sales you've already made."),
     ] = 0.0,
     takeover_cash: Annotated[
         float, typer.Option("--takeover-cash", help="Cash proceeds from Rule 7 takeovers.")
@@ -616,22 +816,31 @@ def run(
     ] = "us",
     fee_pct: Annotated[float | None, typer.Option("--fee-pct")] = None,
     rule6: Annotated[
-        bool, typer.Option("--rule6/--no-rule6", help="Evaluate Rule 6 staged exits.")
+        bool,
+        typer.Option("--rule6/--no-rule6", help="Old rule only: evaluate the staged exits."),
     ] = True,
     apply_changes: Annotated[
-        bool, typer.Option("--apply", help="Persist top-10 & buy updates to --holdings.")
+        bool, typer.Option("--apply", help="Save this month's buys to --holdings.")
     ] = False,
-    apply_rule6: Annotated[
-        bool, typer.Option("--apply-rule6", help="Also apply Rule 6 status transitions.")
+    apply_sells: Annotated[
+        bool,
+        typer.Option("--apply-sells", "--apply-rule6", help="With --apply, also save the sales."),
     ] = False,
     ranking_output: Annotated[
         Path | None, typer.Option("--ranking-output", help="Optional ranking snapshot path.")
     ] = None,
     json_out: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
-    """Execute the full monthly ISA workflow: rank, Rule 6 check, and buy allocation."""
+    """Plan the month: what to sell, then what to buy with the deposit and sale money.
+
+    Uses the current rule for this repo's lists. A screener export without quality scores falls
+    back to the old 3-year rule and its staged exits.
+    """
     eff_top_n = _resolve_top_n(variant, top_n)
     eff_month = normalize_month(month or _current_month())
+    if apply_changes and pies:
+        raise typer.BadParameter("--apply saves to --holdings, so it can't be used with --pie.")
+    sell_check: SellCheck | None = None
 
     if live:
         constituents = fetch_sp500_constituents()
@@ -640,12 +849,16 @@ def run(
     else:
         resolved_input = input_csv
         if resolved_input is None and use_public:
-            resolved_input = Path("data/rankings/latest.csv")
+            label, resolved_input, _ = UNIVERSE_FILES[universe]
+            sell_check = _load_sell_check(universe, eff_month)
+            index = label
         if resolved_input is None:
             raise typer.BadParameter("Provide --input <csv>, --use-public, or --live.")
         pre_ranked = read_pre_ranked_qm_csv(resolved_input, top_n=eff_top_n, month=eff_month)
         if pre_ranked is not None:
             ranking = pre_ranked
+            if sell_check is not None:
+                ranking.index = index
         else:
             metrics = load_screener_csv(resolved_input, source=source, default_index=index)
             ranking = rank_securities(metrics, month=eff_month, top_n=eff_top_n, index=index)
@@ -653,28 +866,36 @@ def run(
     if ranking_output is not None:
         write_ranking_csv(ranking, ranking_output, limit=max(10, eff_top_n))
 
-    holdings = read_holdings_csv(holdings_path) if holdings_path.exists() else []
+    holdings = _load_holdings(holdings_path, pies)
     plan = build_monthly_plan(
         ranking=ranking,
         holdings=holdings,
         contribution=contribution,
-        rule6_cash=rule6_cash,
+        rule6_cash=sale_cash,
         takeover_cash=takeover_cash,
         currency=currency,
         market=market,
         fee_pct=fee_pct,
         rule6_enabled=rule6,
+        sell_check=sell_check,
+        months_invested=_months_invested(holdings, started, eff_month),
+        skip={*(skip or ()), *NOT_ON_TRADING_212},
     )
 
     if apply_changes:
-        updated_holdings, _ = apply_monthly_run_to_holdings(
-            holdings=holdings,
-            ranking=ranking,
-            run_month=eff_month,
-            buy_date=_current_date(),
-            apply_rule6_sells=apply_rule6,
-            rule6_enabled=rule6,
-        )
+        if sell_check is not None:
+            updated_holdings = apply_plan_to_holdings(
+                holdings, plan, _current_date(), apply_sells=apply_sells
+            )
+        else:
+            updated_holdings, _ = apply_monthly_run_to_holdings(
+                holdings=holdings,
+                ranking=ranking,
+                run_month=eff_month,
+                buy_date=_current_date(),
+                apply_rule6_sells=apply_sells,
+                rule6_enabled=rule6,
+            )
         write_holdings_csv(updated_holdings, holdings_path)
 
     if json_out:
@@ -685,6 +906,8 @@ def run(
                     "currency": plan.currency,
                     "total_investable": plan.total_investable,
                     "fee_pct": plan.fee_pct,
+                    "sale_proceeds": plan.sale_proceeds,
+                    "sell_check": _sell_check_rows(holdings, plan.checks, plan.sales),
                     "allocations": [asdict(a) for a in plan.allocations],
                     "rule6": [
                         {
@@ -704,7 +927,19 @@ def run(
         )
         return
 
-    _print_ranking_table(plan.ranking, limit=max(10, eff_top_n))
+    if plan.allocations:  # skipped picks aren't buys
+        buying = {a.ticker for a in plan.allocations}
+        for row in plan.ranking.ranked:
+            row.selected_for_buy = row.ticker in buying
+    # The published lists only carry the top 25, so count from the full ranks.
+    scored = sum(s.rank_1y is not None for s in sell_check.stocks.values()) if sell_check else None
+    _print_ranking_table(plan.ranking, limit=max(10, eff_top_n), eligible=scored)
+    if sell_check is not None and plan.checks:
+        _print_sell_check(holdings, plan.checks, plan.sales, sell_check)
+    elif sell_check is not None:
+        console.print(
+            "[dim]No holdings to check. Pass --pie or --holdings to see what to sell.[/dim]"
+        )
 
     buy_table = Table(
         title=(
@@ -730,24 +965,14 @@ def run(
             "Yes (add)" if a.already_held else "New",
         )
     console.print(buy_table)
+    if plan.sale_proceeds:
+        console.print(
+            f"Includes about {plan.currency} {plan.sale_proceeds:,.2f} from this month's sales. "
+            "Sell first, then buy."
+        )
 
-    actionable = [r for r in plan.rule6_recommendations if r.action != Rule6ActionType.HOLD]
-    if actionable:
-        r6_table = Table(title="Rule 6 Exit / Reset Recommendations")
-        r6_table.add_column("Ticker", style="bold")
-        r6_table.add_column("Months Out", justify="right")
-        r6_table.add_column("Action")
-        r6_table.add_column("Detail")
-        for r in actionable:
-            r6_table.add_row(
-                r.holding.ticker,
-                str(r.months_out_of_top10),
-                r.action.value,
-                r.message,
-            )
-        console.print(r6_table)
-    else:
-        console.print("[dim]Rule 6 check: no exits triggered.[/dim]")
+    if sell_check is None:
+        _print_rule6_actions(plan.rule6_recommendations)
 
     for warn in plan.warnings:
         console.print(f"[yellow]Note:[/yellow] {warn}")
@@ -822,21 +1047,48 @@ def holdings_list(
 @holdings_app.command("check")
 def holdings_check(
     holdings_path: Annotated[Path, typer.Option("--holdings")] = Path("data/private/holdings.csv"),
-    ranking_path: Annotated[
-        Path | None, typer.Option("--ranking", help="Ranking CSV for top-10 lookup.")
+    pies: Annotated[
+        list[Path] | None,
+        typer.Option("--pie", help="Trading 212 pie export to check instead. Repeatable."),
+    ] = None,
+    universe: Annotated[
+        Universe, typer.Option("--universe", help="Which published list to check against.")
+    ] = Universe.UK_ISA,
+    started: Annotated[
+        str | None,
+        typer.Option("--started", help="Month you first bought (YYYY-MM), for the 25% cap."),
     ] = None,
     month: Annotated[str | None, typer.Option("--month")] = None,
-    rule6: Annotated[bool, typer.Option("--rule6/--no-rule6")] = True,
+    old_rule: Annotated[
+        bool, typer.Option("--rule6", help="Use the old rule's staged exits instead.")
+    ] = False,
+    ranking_path: Annotated[
+        Path | None, typer.Option("--ranking", help="With --rule6: ranking CSV for the top 10.")
+    ] = None,
     json_out: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
-    """Evaluate Rule 6 staged exits for active holdings."""
-    holdings = read_holdings_csv(holdings_path)
+    """Check which holdings to sell this month."""
+    holdings = _load_holdings(holdings_path, pies)
     eff_month = normalize_month(month or _current_month())
+    if not old_rule:
+        check = _load_sell_check(universe, eff_month)
+        selling = plan_holding_sales(
+            holdings, check, _months_invested(holdings, started, eff_month)
+        )
+        if json_out:
+            checked = _sell_check_rows(holdings, selling.checks, selling.sales)
+            typer.echo(json.dumps(checked, indent=2))
+            return
+        _print_sell_check(holdings, selling.checks, selling.sales, check)
+        for note in selling.notes:
+            console.print(f"[yellow]Note:[/yellow] {note}")
+        return
+
     top10: set[str] = set()
     if ranking_path is not None:
         rows = read_ranking_csv(ranking_path)
         top10 = {r.ticker for r in rows if r.in_top10}
-    recs = evaluate_rule6(holdings, run_month=eff_month, top10_tickers=top10, enabled=rule6)
+    recs = evaluate_rule6(holdings, run_month=eff_month, top10_tickers=top10)
 
     if json_out:
         typer.echo(

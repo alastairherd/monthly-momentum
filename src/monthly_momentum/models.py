@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 
 from monthly_momentum.normalize import ticker_match_key
+from monthly_momentum.sell_check import HoldingCheck, Sale
 
 
 class StrategyVariant(StrEnum):
@@ -152,6 +153,8 @@ class Holding:
     status: HoldingStatus
     notes: str = ""
     extra: dict[str, str] = field(default_factory=dict)
+    # Current worth, when the source gives one (a Trading 212 pie export does).
+    value: float | None = None
 
 
 @dataclass(slots=True)
@@ -184,7 +187,10 @@ class BuyAllocation:
 
 @dataclass(slots=True)
 class MonthlyPlan:
-    """Complete monthly execution plan combining ranking, Rule 6, and buys."""
+    """Complete monthly execution plan combining ranking, sales, and buys.
+
+    ``checks`` and ``sales`` belong to the current rule, ``rule6_recommendations`` to the old one.
+    """
 
     month: str
     currency: str
@@ -198,3 +204,7 @@ class MonthlyPlan:
     rule6_recommendations: list[Rule6Recommendation]
     allocations: list[BuyAllocation]
     warnings: list[str]
+    checks: list[HoldingCheck] = field(default_factory=list)
+    sales: list[Sale] = field(default_factory=list)
+    # Estimated cash from ``sales`` after fees, for holdings with a known value.
+    sale_proceeds: float = 0.0

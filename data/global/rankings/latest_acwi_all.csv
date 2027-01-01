@@ -1,11 +1,11 @@
 month,rank,ticker,name,index,sector,location,exchange,currency,score,return_12_1m_usd_pct,volatility_12m_pct,gross_margin_pct,gp_to_assets_pct,rank_3y_qm,return_3y_usd_pct,return_3m_usd_pct,uk_accessible,uk_access_note,selected_for_buy
 2027-01,1,ALE.WA,ALLEGRO SA,Warsaw Stock Exchange/Equities/Main Market,Consumer Discretionary,Poland,Warsaw Stock Exchange/Equities/Main Market,PLN,98.1229,92.4343,9.1994,95.2994,55.3699,37,113.0616,37.2431,false,Non-UK ISA exchange (Warsaw Stock Exchange/Equities/Main Market),true
 2027-01,2,4911.T,SHISEIDO,Tokyo Stock Exchange,Consumer Staples,Japan,Tokyo Stock Exchange,JPY,96.7942,84.9129,12.3893,83.9943,64.2915,807,-15.6222,9.7822,false,Non-UK ISA exchange (Tokyo Stock Exchange),true
-2027-01,3,6160.HK,BEONE MEDICINES AG,Hong Kong Exchanges And Clearing Ltd,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,94.9902,44.7074,8.7612,90.1394,58.8159,40,151.8388,23.5831,false,Non-UK ISA exchange (Hong Kong Exchanges And Clearing Ltd),true
+2027-01,3,6160.HK,BEONE MEDICINES AG,Hong Kong Exchanges And Clearing Ltd,Health Care,China,Hong Kong Exchanges And Clearing Ltd,HKD,94.9902,44.7074,8.7612,90.1394,58.8159,41,151.8388,23.5831,false,Non-UK ISA exchange (Hong Kong Exchanges And Clearing Ltd),true
 2027-01,4,VRSN,VERISIGN,NASDAQ,Information Technology,United States,NASDAQ,USD,94.8074,34.6531,7.3233,90.0338,112.4896,56,73.4659,24.1020,true,UK ISA (US),false
 2027-01,5,GILD,GILEAD SCIENCES INC,NASDAQ,Health Care,United States,NASDAQ,USD,94.2711,45.1926,7.6243,88.2005,43.9964,16,121.4272,9.9228,true,UK ISA (US),false
 2027-01,6,6446.TW,PHARMAESSENTIA,Taiwan Stock Exchange,Health Care,Taiwan,Taiwan Stock Exchange,TWD,94.1248,173.0164,25.4630,91.7765,38.3549,18,378.5733,14.5536,false,Non-UK ISA exchange (Taiwan Stock Exchange),false
-2027-01,7,ORNBV.HE,ORION CLASS B,Nasdaq Omx Helsinki Ltd.,Health Care,Finland,Nasdaq Omx Helsinki Ltd.,EUR,93.5397,48.0413,7.0142,67.1977,63.1754,12,180.0261,17.8410,true,UK ISA (Europe),false
+2027-01,7,ORNBV.HE,ORION CLASS B,Nasdaq Omx Helsinki Ltd.,Health Care,Finland,Nasdaq Omx Helsinki Ltd.,EUR,93.5397,48.0413,7.0142,67.1977,63.1754,12,180.0261,17.8410,false,Not on Trading 212 (CFD only),false
 2027-01,8,4578.T,OTSUKA HOLDINGS,Tokyo Stock Exchange,Health Care,Japan,Tokyo Stock Exchange,JPY,93.4910,42.7218,6.2632,76.3883,44.9295,29,110.4549,1.9265,false,Non-UK ISA exchange (Tokyo Stock Exchange),false
 2027-01,9,MRK,MERCK & CO,NYSE,Health Care,United States,NYSE,USD,92.3208,37.8436,6.8227,83.7812,39.7959,272,37.9757,-5.4504,true,UK ISA (US),false
 2027-01,10,DEMANT.CO,DEMANT,Omx Nordic Exchange Copenhagen A/S,Health Care,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,92.0648,47.5608,9.9445,82.2341,48.3442,339,35.1004,25.8878,true,UK ISA (Europe),false
@@ -18,7 +18,7 @@ month,rank,ticker,name,index,sector,location,exchange,currency,score,return_12_1
 2027-01,17,AMGN,AMGEN,NASDAQ,Health Care,United States,NASDAQ,USD,91.3701,46.2881,6.6782,81.3066,32.9863,122,78.2861,11.5822,true,UK ISA (US),false
 2027-01,18,IAG.AX,INSURANCE AUSTRALIA GROUP,Asx - All Markets,Financials,Australia,Asx - All Markets,AUD,91.2969,20.3842,5.4631,98.8347,58.3898,32,78.5527,10.3156,false,Non-UK ISA exchange (Asx - All Markets),false
 2027-01,19,DU.AE,EMIRATES INTEGRATED TELECOMMUNICAT,Dubai Financial Market,Communication,United Arab Emirates,Dubai Financial Market,AED,90.4924,60.1215,6.9517,58.1447,47.7307,14,258.2942,25.8649,false,Non-UK ISA exchange (Dubai Financial Market),false
-2027-01,20,RICHTER.BD,GEDEON RICHTER,Budapest Stock Exchange,Health Care,Hungary,Budapest Stock Exchange,HUF,90.4803,42.7398,8.4086,75.5008,41.3005,41,107.5242,17.7020,false,Non-UK ISA exchange (Budapest Stock Exchange),false
+2027-01,20,RICHTER.BD,GEDEON RICHTER,Budapest Stock Exchange,Health Care,Hungary,Budapest Stock Exchange,HUF,90.4803,42.7398,8.4086,75.5008,41.3005,40,107.5242,17.7020,false,Non-UK ISA exchange (Budapest Stock Exchange),false
 2027-01,21,IPN.PA,IPSEN SA,Nyse Euronext - Euronext Paris,Health Care,France,Nyse Euronext - Euronext Paris,EUR,90.2852,35.8046,9.4412,90.0692,51.0104,109,60.4664,14.8117,true,UK ISA (Europe),false
 2027-01,22,JNJ,JOHNSON & JOHNSON,NYSE,Health Care,United States,NYSE,USD,90.2365,33.6995,5.7395,75.8443,35.8617,68,78.0846,-2.8896,true,UK ISA (US),false
 2027-01,23,SN,SHARKNINJA,NYSE,Consumer Discretionary,United States,NYSE,USD,90.1877,110.6345,10.1514,50.9474,60.9452,25,368.4581,33.0835,true,UK ISA (US),false

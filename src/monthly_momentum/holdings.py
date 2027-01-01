@@ -1,4 +1,4 @@
-"""Holdings persistence and Rule 6 staged-exit tracking."""
+"""Holdings persistence, broker imports, and the old rule's staged-exit tracking."""
 
 from __future__ import annotations
 
@@ -96,6 +96,44 @@ def read_holdings_csv(path: Path) -> list[Holding]:
                 )
             )
     return holdings
+
+
+def read_pie_csv(path: Path) -> list[Holding]:
+    """Read what you hold, and what it is worth, from a Trading 212 pie export."""
+    with path.open("r", encoding="utf-8-sig", newline="") as fh:
+        reader = csv.DictReader(fh)
+        if not {"Slice", "Name", "Value"} <= set(reader.fieldnames or []):
+            raise ValueError(f"{path} is not a Trading 212 pie export (no Slice/Name/Value).")
+        rows = [
+            (normalize_ticker(row["Slice"]), row["Name"].strip(), row["Value"].replace(",", ""))
+            for row in reader
+            if row["Slice"].strip().casefold() != "total"
+        ]
+    return [
+        Holding(
+            ticker=ticker,
+            name=name or ticker,
+            index="",
+            first_bought_date="",
+            last_top10_month="",
+            status=HoldingStatus.HOLDING,
+            value=float(value),
+        )
+        for ticker, name, value in rows
+        if ticker and float(value) > 0.0  # a slice you plan to buy but don't own yet is worth 0
+    ]
+
+
+def merge_holdings(holdings: list[Holding]) -> list[Holding]:
+    """Combine the same share held in several pies."""
+    merged: dict[str, Holding] = {}
+    for h in holdings:
+        key = ticker_match_key(h.ticker)
+        if key in merged:
+            merged[key].value = (merged[key].value or 0.0) + (h.value or 0.0)
+        else:
+            merged[key] = h
+    return list(merged.values())
 
 
 def write_holdings_csv(holdings: list[Holding], path: Path) -> None:
