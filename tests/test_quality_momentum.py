@@ -23,6 +23,7 @@ from monthly_momentum.quality_momentum import (
     write_qm_ranking_csv,
 )
 from monthly_momentum.report import README_END_MARKER, README_START_MARKER, rebuild_public_reports
+from monthly_momentum.sell_check import SellCheck, read_sell_check_csv, write_sell_check_csv
 
 runner = CliRunner()
 
@@ -174,6 +175,9 @@ def test_cli_run_reads_pre_ranked_qm_csv_preserving_short_history(
         top_n=3,
     )
     write_qm_ranking_csv(qm, latest, limit=25)
+    write_sell_check_csv(
+        SellCheck.from_ranking(qm, {t: t for t in prices}), latest.with_name("sell_check.csv")
+    )
 
     parsed = read_pre_ranked_qm_csv(latest, top_n=3, month="2026-07")
     assert parsed is not None
@@ -182,7 +186,7 @@ def test_cli_run_reads_pre_ranked_qm_csv_preserving_short_history(
 
     res = runner.invoke(
         app,
-        ["run", "--use-public", "--month", "2026-07", "--contribution", "600", "--json"],
+        "run --use-public --universe us --month 2026-07 --contribution 600 --json",
     )
     assert res.exit_code == 0, res.stdout
     payload = json.loads(res.stdout)
@@ -419,6 +423,18 @@ def test_rebuild_public_reports_with_fundamentals_switches_recommendations(
         f"# Monthly Momentum\n\n{README_START_MARKER}\nOLD\n{README_END_MARKER}\n",
         encoding="utf-8",
     )
+    buy = {"window": "2025-12", "date": "2025-12-01", "benchmark_amount": 100.0}
+    (data_dir / "live").mkdir()
+    (data_dir / "live" / "tracker.json").write_text(
+        json.dumps(
+            {
+                "inception": "2025-12-01",
+                "names": {"QM1": "QM1 Corp", "GONE": "Gone Corp"},
+                "buys": [{**buy, "amounts": {"QM1": 50.0, "GONE": 50.0}}],
+            }
+        ),
+        encoding="utf-8",
+    )
 
     summary = rebuild_public_reports(root_dir=tmp_path, picks_updated_on=date(2026, 1, 2))
     assert summary.top3_tickers == ["QM1", "QM2", "QM3"]
@@ -436,10 +452,18 @@ def test_rebuild_public_reports_with_fundamentals_switches_recommendations(
     assert "| US S&P 500 | 2026-01 | **QM1**, **QM2**, **QM3** |" in readme_text
     assert "annual accounts for years ending by 2025-06" in readme_text
     assert "50% smooth 1-year momentum" in readme_text
+    assert "- **Sell GONE** (Gone Corp): no longer on the list." in readme_text
+    assert "- Keep QM1." in readme_text
     assert "Rule 6" not in readme_text
 
     report_text = (tmp_path / "docs" / "report.md").read_text(encoding="utf-8")
     assert "12–1m Return" in report_text
+    assert "| **GONE** | Gone Corp | — | — | **Sell**: no longer on the list |" in report_text
+    for name in ("rankings/sell_check.csv", "global/rankings/sell_check_ftse100.csv"):
+        assert (data_dir / name).exists()
+    saved = read_sell_check_csv(global_dir / "rankings" / "sell_check_acwi_uk_accessible.csv")
+    assert saved is not None and saved.month == "2026-01"
+    assert set(saved.stocks) == {"QM1", "QM2", "UK1.L"}
     assert "GP / Assets" in report_text
     assert "Rule 6" not in report_text
 

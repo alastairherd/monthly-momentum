@@ -47,6 +47,7 @@ from monthly_momentum.models import RankedSecurity, RankingResult
 from monthly_momentum.normalize import (
     add_months,
     ftse_to_yahoo,
+    months_between,
     normalize_ticker,
     subtract_calendar_years,
     ticker_match_key,
@@ -63,6 +64,8 @@ from monthly_momentum.quality_momentum import (
 )
 from monthly_momentum.ranking import write_ranking_csv, write_ranking_history_csv
 from monthly_momentum.refresh import merge_monthly_price_rows, write_monthly_prices_csv
+from monthly_momentum.sell_check import SellCheck, plan_sales, write_sell_check_csv
+from monthly_momentum.tracker import LIVE_DIR, LIVE_SELL_CHECK, TRACKER_JSON, load_tracker
 
 FTSE100_WIKI_URL = "https://en.wikipedia.org/wiki/FTSE_100_Index"
 TSX60_WIKI_URL = "https://en.wikipedia.org/wiki/S%26P/TSX_60"
@@ -845,6 +848,10 @@ def _build_acwi_subsection(
         _write_acwi_qm_ranking_csv(
             all_qm, acwi_by_ticker, global_dir / "rankings" / "latest_acwi_all.csv", limit=25
         )
+        write_sell_check_csv(
+            SellCheck.from_ranking(all_qm, {c.ticker: c.name for c in acwi_constituents}),
+            global_dir / "rankings" / "sell_check_acwi_all.csv",
+        )
     else:
         _write_acwi_enriched_ranking_csv(
             all_latest_r, acwi_by_ticker, global_dir / "rankings" / "latest_acwi_all.csv", limit=25
@@ -924,7 +931,12 @@ def _build_acwi_subsection(
     perf_uk_rows = write_variants_performance_csv(
         uk_variants, global_dir / "performance_acwi_uk_accessible.csv"
     )
+    uk_check: SellCheck | None = None
     if uk_qm is not None:
+        uk_check = SellCheck.from_ranking(
+            uk_qm, {c.ticker: c.name for c in acwi_constituents if c.uk_accessible}
+        )
+        write_sell_check_csv(uk_check, root_dir / LIVE_SELL_CHECK)
         _write_acwi_qm_ranking_csv(
             uk_qm,
             acwi_by_ticker,
@@ -1120,12 +1132,44 @@ def _build_acwi_subsection(
         },
         "_variants_uk": uk_variants,
         "_top10_uk": uk_top10,
-        "_qm_uk": uk_qm,
+        "_sell_check_uk": uk_check,
         "_alloc_all": acwi_all_alloc,
         "_alloc_uk": acwi_uk_alloc,
         "_funding_all": acwi_all_funding,
         "_funding_uk": acwi_uk_funding,
     }
+
+
+def _live_sell_check_rows(root_dir: Path, check: SellCheck) -> list[dict[str, Any]]:
+    """What to do with each holding the live portfolio had before this month's trades."""
+    tracker = load_tracker(root_dir / LIVE_DIR / TRACKER_JSON)
+    checks = [
+        check.check(t, tracker.names.get(t, "")) for t in tracker.cost_basis(before=check.month)
+    ]
+    marks_path = root_dir / LIVE_DIR / "summary.json"
+    marks = json.loads(marks_path.read_text(encoding="utf-8")) if marks_path.exists() else {}
+    sales = {
+        sale.ticker: sale
+        for sale in plan_sales(
+            checks,
+            {h["ticker"]: float(h["value"]) for h in marks.get("holdings", [])},
+            months_between(tracker.inception.strftime("%Y-%m"), check.month),
+        )
+    }
+    return [
+        {
+            "ticker": c.ticker,
+            "name": c.name,
+            "rank_1y_qm": c.rank_1y,
+            "rank_3y_qm": c.rank_3y,
+            "cutoff_1y": check.cutoff_1y,
+            "cutoff_3y": check.cutoff_3y,
+            "verdict": c.verdict.value,
+            "sell_pct": round(sales[c.ticker].fraction * 100.0, 1) if c.ticker in sales else 0.0,
+            "reason": sales[c.ticker].reason if c.ticker in sales else c.reason,
+        }
+        for c in checks
+    ]
 
 
 def build_global_reports(
@@ -1193,6 +1237,10 @@ def build_global_reports(
     ftse_meta_lookup = {
         ticker_match_key(c.ticker): (c.name, c.sector, "FTSE 100") for c in ftse_constituents
     }
+    # Investment trusts are funds, which the CRSP study leaves out.
+    ftse_companies = {
+        c.ticker: c.name for c in ftse_constituents if c.sector != "Closed End Investments"
+    }
     ftse_fund_m, ftse_fund = load_annual_accounts(data_dir / ANNUAL_ACCOUNTS_FILE, ftse_latest_sig)
     ftse_qm: QualityMomentumRanking | None = None
     if ftse_fund:
@@ -1202,10 +1250,7 @@ def build_global_reports(
             signal_month=ftse_latest_sig,
             fundamentals=ftse_fund,
             fundamentals_month=ftse_fund_m,
-            # Investment trusts are funds, which the CRSP study leaves out.
-            active_tickers={
-                c.ticker for c in ftse_constituents if c.sector != "Closed End Investments"
-            },
+            active_tickers=set(ftse_companies),
             meta_by_ticker=ftse_meta_lookup,
             index="FTSE 100",
             top_n=3,
@@ -1215,6 +1260,10 @@ def build_global_reports(
 
     if ftse_qm is not None:
         write_qm_ranking_csv(ftse_qm, global_dir / "rankings" / "latest_ftse100.csv", limit=25)
+        write_sell_check_csv(
+            SellCheck.from_ranking(ftse_qm, ftse_companies),
+            global_dir / "rankings" / "sell_check_ftse100.csv",
+        )
     else:
         write_ranking_csv(ftse_latest_r, global_dir / "rankings" / "latest_ftse100.csv", limit=10)
     write_ranking_history_csv(
@@ -1355,31 +1404,11 @@ def build_global_reports(
     if acwi_bundle is not None:
         summary_payload["acwi_all"] = acwi_bundle["acwi_all"]
         summary_payload["acwi_uk_accessible"] = acwi_bundle["acwi_uk_accessible"]
-        uk_qm_ranking: QualityMomentumRanking | None = acwi_bundle.get("_qm_uk")
-        tracker_path = root_dir / "data" / "live" / "tracker.json"
-        if uk_qm_ranking is not None and tracker_path.exists():
-            from monthly_momentum.tracker import load_tracker
-
-            tracker = load_tracker(tracker_path)
-            uk_by_tk = uk_qm_ranking.by_ticker
-            retention_rows: list[dict[str, Any]] = []
-            for tk in tracker.tickers:
-                key = ticker_match_key(tk)
-                qm_row = uk_by_tk.get(key)
-                rk3 = uk_qm_ranking.rank_3y_by_ticker.get(key)
-                retained = uk_qm_ranking.is_retained(tk)
-                retention_rows.append(
-                    {
-                        "ticker": tk,
-                        "name": tracker.names.get(tk) or (qm_row.name if qm_row else tk),
-                        "rank_1y_qm": qm_row.rank if qm_row else None,
-                        "rank_3y_qm": rk3,
-                        "cutoff_1y": uk_qm_ranking.retention_cutoff_1y,
-                        "cutoff_3y": uk_qm_ranking.retention_cutoff_3y,
-                        "status": "Keep" if retained else "Flagged for 6m exit",
-                    }
-                )
-            summary_payload["acwi_uk_accessible"]["live_retention_check"] = retention_rows
+        uk_sell_check: SellCheck | None = acwi_bundle["_sell_check_uk"]
+        if uk_sell_check is not None and (root_dir / LIVE_DIR / TRACKER_JSON).exists():
+            summary_payload["acwi_uk_accessible"]["live_sell_check"] = _live_sell_check_rows(
+                root_dir, uk_sell_check
+            )
         global_variants: dict[str, BacktestResult] = acwi_bundle["_variants_uk"]
         global_std = global_variants["Standard (Top 3)"]
         global_top10_payload: list[dict[str, Any]] = acwi_bundle["_top10_uk"]

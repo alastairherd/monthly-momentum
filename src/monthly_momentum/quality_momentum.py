@@ -289,10 +289,11 @@ def rank_quality_momentum(
         rk3_m = percentile_ranks([r[1] for r in rows_3y])
         rk3_gp = percentile_ranks([r[3] for r in rows_3y])
         rk3_gm = percentile_ranks([r[2] for r in rows_3y])
+        # Scores are rounded so exact ties go to the stronger momentum, not to rounding noise.
         scored_3y = sorted(
             (
                 (
-                    0.50 * rk3_m[i] + 0.25 * rk3_gp[i] + 0.25 * rk3_gm[i],
+                    round(0.50 * rk3_m[i] + 0.25 * rk3_gp[i] + 0.25 * rk3_gm[i], 9),
                     rows_3y[i][1],
                     rows_3y[i][0],
                 )
@@ -314,7 +315,7 @@ def rank_quality_momentum(
         scored_1y = sorted(
             (
                 (
-                    (0.50 * rk1_m[i] + 0.25 * rk1_gp[i] + 0.25 * rk1_gm[i]) * 100.0,
+                    round((0.50 * rk1_m[i] + 0.25 * rk1_gp[i] + 0.25 * rk1_gm[i]) * 100.0, 9),
                     rows_1y[i][0],
                     rows_1y[i][1],
                     rows_1y[i][2],
@@ -435,7 +436,11 @@ def read_pre_ranked_qm_csv(
         if "score" not in headers or "rank" not in headers:
             return None
 
-        raw_rows = list(reader)
+        # The world lists label their return columns as US dollars.
+        raw_rows = [
+            {(col or "").replace("_usd_pct", "_pct"): val for col, val in row.items()}
+            for row in reader
+        ]
 
     parsed_rows: list[tuple[int, QualityMomentumRow]] = []
     file_month: str | None = None

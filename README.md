@@ -12,7 +12,7 @@ Each month I put a slice of my Stocks & Shares ISA into three shares chosen by a
 
 | Universe | Window | Top 3 |
 | :--- | :--- | :--- |
-| All World — UK-accessible | 2027-01 | **VRSN**, **GILD**, **ORNBV.HE** |
+| All World — UK-accessible | 2027-01 | **VRSN**, **GILD**, **INCY** |
 | US S&P 500 | 2027-01 | **VRSN**, **GILD**, **MRK** |
 | UK FTSE 100 | 2027-01 | **PSON.L**, **UU.L**, **SPX.L** |
 | All World — Full ACWI | 2027-01 | **ALE.WA**, **4911.T**, **6160.HK** |
@@ -25,14 +25,21 @@ Buy the first three you can hold as real shares in your ISA. Search by company n
 | :---: | :--- | :--- | :--- | :--- |
 | 1 | VERISIGN | VRSN | United States | **Buy** |
 | 2 | GILEAD SCIENCES INC | GILD | United States | **Buy** |
-| 3 | ORION CLASS B | ORNBV.HE | Finland | **Buy** |
-| 4 | INCYTE CORP | INCY | United States | Backup 1 |
-| 5 | DEMANT | DEMANT.CO | Denmark | Backup 2 |
-| 6 | MERCK & CO | MRK | United States | Backup 3 |
-| 7 | AMGEN | AMGN | United States | Backup 4 |
-| 8 | ABBVIE | ABBV | United States | Backup 5 |
-| 9 | ALTRIA GROUP | MO | United States | Backup 6 |
-| 10 | IPSEN SA | IPN.PA | France | Backup 7 |
+| 3 | INCYTE CORP | INCY | United States | **Buy** |
+| 4 | DEMANT | DEMANT.CO | Denmark | Backup 1 |
+| 5 | MERCK & CO | MRK | United States | Backup 2 |
+| 6 | AMGEN | AMGN | United States | Backup 3 |
+| 7 | ABBVIE | ABBV | United States | Backup 4 |
+| 8 | ALTRIA GROUP | MO | United States | Backup 5 |
+| 9 | IPSEN SA | IPN.PA | France | Backup 6 |
+| 10 | FORTINET INC | FTNT | United States | Backup 7 |
+
+### Sell check (my live portfolio)
+
+- **Sell ECHO** (ECHOSTAR CLASS A): outside the top 20% on both scores.
+- Keep LITE, MU, CVNA, APP, INSM.
+
+Sell first, then split that money and the month's deposit across the three buys.
 
 [Scores and returns](docs/report.md#latest-pick-details) · **Email alerts:** click **Watch → Custom → Releases** at the top of the repo page, or follow [releases.atom](https://github.com/alastairherd/monthly-momentum/releases.atom).
 
@@ -44,7 +51,7 @@ My real portfolio since 25 Nov 2026: `$100` a month across the All World — UK-
 
 ## Backtest
 
-`$100` a month in US shares, 1966 to 18 December 2026, including companies that later failed. **New rule** is the one used here, **old rule** bought the three best 3-year returns and never sold, and the **tracker** holds the 500 largest US companies.
+`$100` a month in US shares, 1966 to 18 December 2026, including companies that later failed. **New rule** is the one used here but with sell checks every 6 months, **old rule** bought the three best 3-year returns and never sold, and the **tracker** holds the 500 largest US companies.
 
 ![New rule vs old rule vs US tracker: $100/month since 1966 and since 2006](assets/new_rule_vs_market.png)
 
@@ -64,10 +71,10 @@ Up to 2025, the new rule beat the tracker in 76% of 3-year, 94% of 10-year and a
 ## Rules
 
 1. **Score** every share in the index out of 100: 50% smooth 1-year momentum (return over the year, skipping the latest month, divided by volatility), 25% gross margin and 25% gross profit to total assets. Each is ranked against the rest of the index.
-2. **Buy** the top 3 in equal amounts on the first trading day of each month, even if already held (unless at the 25% cap). Skip any your broker doesn't offer as a real share and take the next.
+2. **Buy** the top 3 in equal amounts on the first trading day of each month, even if already held. Skip any your broker doesn't offer as a real share and take the next.
 3. **Never sell because the price fell.** Takeover cash goes into the next month's buys.
-4. **Every 6 months**, keep a holding while its 1-year **or** 3-year score is in the top 20%. Sell it only when both are outside.
-5. **After year 2**, trim anything above 25% of the portfolio back to 25% at the same check. Sale money goes into the next top 3.
+4. **Each month before buying**, keep a holding while its 1-year **or** 3-year score is in the top 20%. Sell it when both are outside, and put the money into that month's buys.
+5. **After year 2**, also trim anything above 25% of the portfolio back to 25%, and skip a pick that buying would take above 25%.
 
 More: [exact rules](docs/rules.md) · [research](docs/research.md) · [full report](docs/report.md)
 
@@ -87,6 +94,7 @@ Figures are yearly returns for US shares, 1966–2025, unless stated. The curren
 | Leave debt and liabilities out of the score | Every version made less (13–17%), and the worst falls were deeper. The picks already carry less debt than most. |
 | Live picks must use the tested rule | Until 19 December 2026 they used newer accounts than the backtest, which wrongly put Sandisk and Micron on top. Fixed. |
 | Keep a list of backups | Some picks aren't sold as real shares on every broker, so take the next in line. |
+| Leave out shares Trading 212 doesn't sell | Orion is only a CFD there, so I can't hold it in my ISA. |
 
 Evidence: [what was tested](docs/research.md) · [how the idea started](docs/origin.md)
 
@@ -96,10 +104,10 @@ Requires [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-uv run monthly-momentum run --use-public --contribution 500 --currency GBP   # plan this month's buys
-uv run monthly-momentum refresh --with-global                                # fetch new prices, rebuild
-uv run monthly-momentum fundamentals --with-global                           # fetch new accounts
-uv run monthly-momentum report                                               # rebuild without fetching
+uv run monthly-momentum run --use-public --contribution 100 --pie my-pie.csv   # what to sell, then buy
+uv run monthly-momentum refresh --with-global                                  # fetch new prices, rebuild
+uv run monthly-momentum fundamentals --with-global                             # fetch new accounts
+uv run monthly-momentum report                                                 # rebuild without fetching
 ```
 
-Add `--help` to see the rest. GitHub Actions runs the [monthly refresh](.github/workflows/monthly-refresh.yml) and the [weekday portfolio update](.github/workflows/live-tracker.yml). Data files are described in [data/README.md](data/README.md).
+`--pie` takes a Trading 212 pie export. Add `--help` to see the rest. GitHub Actions runs the [monthly refresh](.github/workflows/monthly-refresh.yml) and the [weekday portfolio update](.github/workflows/live-tracker.yml). Data files are described in [data/README.md](data/README.md).

@@ -1,0 +1,96 @@
+month,ticker,name,rank_1y,rank_3y,cutoff_1y,cutoff_3y
+2027-01,PSON.L,Pearson plc,1,17,19,19
+2027-01,UU.L,United Utilities,2,15,19,19
+2027-01,SPX.L,Spirax Group,3,54,19,19
+2027-01,NXT.L,Next plc,4,2,19,19
+2027-01,DPLM.L,Diploma,5,8,19,19
+2027-01,ITH.L,Ithaca Energy,6,27,19,19
+2027-01,MKS.L,Marks & Spencer,7,26,19,19
+2027-01,BNZL.L,Bunzl,8,79,19,19
+2027-01,CRDA.L,Croda International,9,84,19,19
+2027-01,DGE.L,Diageo,10,74,19,19
+2027-01,SVT.L,Severn Trent,11,30,19,19
+2027-01,IHG.L,IHG Hotels & Resorts,12,20,19,19
+2027-01,IMI.L,IMI,13,7,19,19
+2027-01,SGE.L,Sage Group,14,35,19,19
+2027-01,DCC.L,DCC Energy,15,75,19,19
+2027-01,BA.L,BAE Systems,16,5,19,19
+2027-01,KGF.L,Kingfisher plc,17,29,19,19
+2027-01,BATS.L,British American Tobacco,18,3,19,19
+2027-01,GSK.L,GSK plc,19,14,19,19
+2027-01,CPG.L,Compass Group,20,18,19,19
+2027-01,CTEC.L,Convatec,21,44,19,19
+2027-01,CCEP.L,Coca-Cola Europacific Partners,22,36,19,19
+2027-01,ADM.L,Admiral Group,23,33,19,19
+2027-01,SGRO.L,Segro,24,67,19,19
+2027-01,CCC.L,Computacenter,25,43,19,19
+2027-01,SSE.L,SSE plc,26,48,19,19
+2027-01,BT-A.L,BT Group,27,9,19,19
+2027-01,HSX.L,Hiscox,28,41,19,19
+2027-01,REL.L,RELX,29,42,19,19
+2027-01,AZN.L,AstraZeneca,30,16,19,19
+2027-01,LSEG.L,London Stock Exchange Group,31,62,19,19
+2027-01,SHEL.L,Shell plc,32,60,19,19
+2027-01,NG.L,National Grid plc,33,50,19,19
+2027-01,HWDN.L,Howdens Joinery,34,49,19,19
+2027-01,WTB.L,Whitbread,35,80,19,19
+2027-01,BBY.L,Balfour Beatty,36,32,19,19
+2027-01,SMIN.L,Smiths Group,37,28,19,19
+2027-01,CCH.L,Coca-Cola HBC,38,11,19,19
+2027-01,SN.L,Smith & Nephew,39,31,19,19
+2027-01,JD.L,JD Sports,40,68,19,19
+2027-01,BP.L,BP,41,76,19,19
+2027-01,EZJ.L,EasyJet,42,71,19,19
+2027-01,BGEO.L,Lion Finance Group,43,21,19,19
+2027-01,TSCO.L,Tesco,44,46,19,19
+2027-01,BRBY.L,Burberry Group,45,57,19,19
+2027-01,ITRK.L,Intertek,46,69,19,19
+2027-01,RIO.L,Rio Tinto,47,59,19,19
+2027-01,GAW.L,Games Workshop,48,6,19,19
+2027-01,BLND.L,British Land,49,70,19,19
+2027-01,AAL.L,Anglo American plc,50,39,19,19
+2027-01,RR.L,Rolls-Royce Holdings,51,12,19,19
+2027-01,HLMA.L,Halma plc,52,23,19,19
+2027-01,EDV.L,Endeavour Mining,53,10,19,19
+2027-01,AUTO.L,Autotrader Group,54,61,19,19
+2027-01,ULVR.L,Unilever,55,45,19,19
+2027-01,LAND.L,Land Securities,56,83,19,19
+2027-01,IMB.L,Imperial Brands,57,19,19,19
+2027-01,ABDN.L,Aberdeen Group,58,56,19,19
+2027-01,RTO.L,Rentokil Initial,59,52,19,19
+2027-01,VOD.L,Vodafone Group,60,22,19,19
+2027-01,IAG.L,International Airlines Group,61,13,19,19
+2027-01,EXPN.L,Experian,62,64,19,19
+2027-01,LMP.L,LondonMetric Property,63,66,19,19
+2027-01,LGEN.L,Legal & General,64,86,19,19
+2027-01,RKT.L,Reckitt,65,65,19,19
+2027-01,FRES.L,Fresnillo plc,66,1,19,19
+2027-01,HLN.L,Haleon,67,55,19,19
+2027-01,SDLF.L,Standard Life,68,72,19,19
+2027-01,III.L,3i,69,40,19,19
+2027-01,GLEN.L,Glencore,70,91,19,19
+2027-01,INF.L,Informa,71,53,19,19
+2027-01,ANTO.L,Antofagasta plc,72,25,19,19
+2027-01,AAF.L,Airtel Africa,73,4,19,19
+2027-01,WPP.L,WPP,74,92,19,19
+2027-01,BBOX.L,Tritax Big Box REIT,75,82,19,19
+2027-01,MNG.L,M&G,76,73,19,19
+2027-01,HSBA.L,HSBC,77,47,19,19
+2027-01,SBRY.L,Sainsbury's,78,90,19,19
+2027-01,STAN.L,Standard Chartered,79,34,19,19
+2027-01,ICG.L,ICG,80,78,19,19
+2027-01,AV.L,Aviva,81,63,19,19
+2027-01,ABF.L,Associated British Foods,82,87,19,19
+2027-01,INVP.L,Investec,83,89,19,19
+2027-01,WEIR.L,Weir,84,58,19,19
+2027-01,MRO.L,Melrose Industries,85,77,19,19
+2027-01,LLOY.L,Lloyds Banking Group,86,51,19,19
+2027-01,MTLN.L,Metlen Energy & Metals,87,,19,19
+2027-01,NWG.L,NatWest Group,88,24,19,19
+2027-01,CNA.L,Centrica,89,81,19,19
+2027-01,BAB.L,Babcock International,90,37,19,19
+2027-01,BARC.L,Barclays,91,38,19,19
+2027-01,BTRW.L,Barratt Redrow,92,93,19,19
+2027-01,PRU.L,Prudential plc,93,88,19,19
+2027-01,STJ.L,St. James's Place,94,85,19,19
+2027-01,AMC.L,Airtel Mobile Commerce,,,19,19

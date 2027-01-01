@@ -57,6 +57,7 @@ from monthly_momentum.quality_momentum import (
     write_qm_ranking_csv,
 )
 from monthly_momentum.ranking import read_ranking_csv, write_ranking_csv, write_ranking_history_csv
+from monthly_momentum.sell_check import SellCheck, write_sell_check_csv
 
 README_START_MARKER = "<!-- AUTO-GENERATED:START -->"
 README_END_MARKER = "<!-- AUTO-GENERATED:END -->"
@@ -471,8 +472,9 @@ def _render_backtest_summary(lines: list[str], hero_stats: dict[str, Any] | None
             "## Backtest",
             "",
             "`$100` a month in US shares, 1966 to 18 December 2026, including companies that later "
-            "failed. **New rule** is the one used here, **old rule** bought the three best 3-year "
-            "returns and never sold, and the **tracker** holds the 500 largest US companies.",
+            "failed. **New rule** is the one used here but with sell checks every 6 months, **old "
+            "rule** bought the three best 3-year returns and never sold, and the **tracker** holds "
+            "the 500 largest US companies.",
             "",
         ]
     )
@@ -637,14 +639,14 @@ def _render_how_it_works(lines: list[str]) -> None:
             "over the year, skipping the latest month, divided by volatility), 25% gross margin "
             "and 25% gross profit to total assets. Each is ranked against the rest of the index.",
             "2. **Buy** the top 3 in equal amounts on the first trading day of each month, even if "
-            "already held (unless at the 25% cap). Skip any your broker doesn't offer as a real "
-            "share and take the next.",
+            "already held. Skip any your broker doesn't offer as a real share and take the next.",
             "3. **Never sell because the price fell.** Takeover cash goes into the next month's "
             "buys.",
-            "4. **Every 6 months**, keep a holding while its 1-year **or** 3-year score is in the "
-            "top 20%. Sell it only when both are outside.",
-            "5. **After year 2**, trim anything above 25% of the portfolio back to 25% at the same "
-            "check. Sale money goes into the next top 3.",
+            "4. **Each month before buying**, keep a holding while its 1-year **or** 3-year score "
+            "is in the top 20%. Sell it when both are outside, and put the money into that "
+            "month's buys.",
+            "5. **After year 2**, also trim anything above 25% of the portfolio back to 25%, and "
+            "skip a pick that buying would take above 25%.",
             "",
             "More: [exact rules](docs/rules.md) · [research](docs/research.md) · "
             "[full report](docs/report.md)",
@@ -705,6 +707,27 @@ def _render_rejected_alternatives(lines: list[str]) -> None:
     lines.append("")
 
 
+def _render_sell_summary(lines: list[str], checks: list[dict[str, Any]] | None) -> None:
+    """Say which live holdings to sell this month, and which to keep."""
+    if not checks:
+        return
+    lines.extend(["", "### Sell check (my live portfolio)", ""])
+    sales = [row for row in checks if row["sell_pct"] > 0.0]
+    for row in sales:
+        amount = "" if row["sell_pct"] >= 100.0 else f" {row['sell_pct']:.0f}% of"
+        lines.append(f"- **Sell{amount} {row['ticker']}** ({row['name']}): {row['reason']}.")
+    for row in checks:
+        if row["verdict"] == "review":
+            lines.append(f"- **Look at {row['ticker']}** ({row['name']}): {row['reason']}.")
+    kept = [row["ticker"] for row in checks if row["verdict"] == "keep" and row not in sales]
+    if kept:
+        lines.append(f"- Keep {', '.join(kept)}.")
+    if sales:
+        lines.extend(
+            ["", "Sell first, then split that money and the month's deposit across the three buys."]
+        )
+
+
 def _render_picks_overview(
     lines: list[str],
     summary: dict[str, Any],
@@ -752,6 +775,8 @@ def _render_picks_overview(
                 f"| {pos} | {pick.get('name') or pick['ticker']} | {pick['ticker']} | "
                 f"{pick.get('location') or '—'} | {role} |"
             )
+
+    _render_sell_summary(lines, (markets.get("acwi_uk_accessible") or {}).get("live_sell_check"))
 
     lines.extend(
         [
@@ -913,26 +938,28 @@ def _render_latest_picks_section(
             lines.append("</details>")
             lines.append("")
 
-        if retention_rows := au.get("live_retention_check"):
-            lines.append("#### Live Portfolio — 6-Month Retention Watchlist")
+        if sell_rows := au.get("live_sell_check"):
+            lines.append("#### Live portfolio: this month's sell check")
             lines.append("")
             lines.append(
-                "| Holding | Company | 1-Yr Q+M Rank | 3-Yr Q+M Rank | "
-                "Keep Cutoff (Top 20%) | Status |"
+                f"A holding stays while it ranks in the top {sell_rows[0]['cutoff_1y']} on the "
+                f"1-year score or the top {sell_rows[0]['cutoff_3y']} on the 3-year score (the top "
+                "20% of each)."
             )
-            lines.append("| :--- | :--- | :---: | :---: | :---: | :--- |")
-            for row in retention_rows:
-                status_text = (
-                    "**Keep**"
-                    if row.get("status") == "Keep"
-                    else "Outside Top 20% on both — review at 6m check"
-                )
+            lines.append("")
+            lines.append("| Holding | Company | 1-year rank | 3-year rank | Action |")
+            lines.append("| :--- | :--- | :---: | :---: | :--- |")
+            for row in sell_rows:
+                if row["sell_pct"] >= 100.0:
+                    action = "**Sell**"
+                elif row["sell_pct"] > 0.0:
+                    action = f"**Sell {row['sell_pct']:.0f}%**"
+                else:
+                    action = "Keep" if row["verdict"] == "keep" else "**Look at by hand**"
                 lines.append(
                     f"| **{row['ticker']}** | {row['name']} | "
                     f"{_format_rank(row.get('rank_1y_qm'))} | "
-                    f"{_format_rank(row.get('rank_3y_qm'))} | "
-                    f"Top {row['cutoff_1y']} (1Y) or Top {row['cutoff_3y']} (3Y) | "
-                    f"{status_text} |"
+                    f"{_format_rank(row.get('rank_3y_qm'))} | {action}: {row['reason']} |"
                 )
             lines.append("")
 
@@ -976,7 +1003,7 @@ def _render_latest_picks_section(
             lines.append("<details>")
             lines.append(
                 f"<summary>Full US S&amp;P 500 Top 10 for {latest_window} "
-                "(Top 10 and 6-Month Retention Watchlist)</summary>"
+                "(Top 10 and sell-check cutoffs)</summary>"
             )
             lines.append("")
             lines.append(
@@ -1950,6 +1977,12 @@ def rebuild_public_reports(
 
     if us_qm is not None:
         write_qm_ranking_csv(us_qm, latest_ranking_path, limit=25)
+        write_sell_check_csv(
+            SellCheck.from_ranking(
+                us_qm, {t: us_meta_lookup.get(t, (t, "", ""))[0] for t in active_us_tickers}
+            ),
+            data_dir / "rankings" / "sell_check.csv",
+        )
     else:
         write_ranking_csv(latest_ranking_result, latest_ranking_path, limit=10)
 

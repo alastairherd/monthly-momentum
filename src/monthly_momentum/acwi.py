@@ -158,6 +158,12 @@ UK_ACCESSIBLE_EXCHANGES: frozenset[str] = (
     _US_EXCHANGES | _UK_EXCHANGES | _CA_EXCHANGES | _EU_UK_ACCESSIBLE_EXCHANGES
 )
 
+# Shares on those exchanges that Trading 212 doesn't sell as real shares, and why. This keeps them
+# out of the UK-accessible list, and so out of the picks, the live tracker and ``run``.
+NOT_ON_TRADING_212: dict[str, str] = {
+    "ORNBV.HE": "Not on Trading 212 (CFD only)",
+}
+
 SUBUNIT_CURRENCIES: dict[str, tuple[str, float]] = {
     "GBp": ("GBP", 100.0),
     "GBX": ("GBP", 100.0),
@@ -203,8 +209,10 @@ class AcwiRefreshResult:
     fx_rows_count: int
 
 
-def classify_uk_accessibility(exchange: str, location: str) -> tuple[bool, str]:
+def classify_uk_accessibility(exchange: str, location: str, ticker: str = "") -> tuple[bool, str]:
     """Classify whether a stock on ``exchange`` is typically UK retail ISA accessible."""
+    if ticker in NOT_ON_TRADING_212:
+        return False, NOT_ON_TRADING_212[ticker]
     ex = exchange.strip()
     loc = location.strip()
     if loc.lower() == "russian federation" or ex == "Standard-Classica-Forts":
@@ -324,7 +332,7 @@ def parse_ishares_acwi_csv(csv_text: str) -> tuple[str, list[AcwiConstituent], i
             weight_pct = 0.0
 
         market_curr = (row.get("Market Currency") or row.get("Currency") or "USD").strip().upper()
-        accessible, note = classify_uk_accessibility(exchange, location)
+        accessible, note = classify_uk_accessibility(exchange, location, mapped)
         mcode = market_code_for_acwi_exchange(exchange)
 
         item = AcwiConstituent(
@@ -389,6 +397,8 @@ def load_acwi_constituents_csv(path: Path) -> list[AcwiConstituent]:
             except ValueError:
                 weight = 0.0
             acc_raw = (row.get("uk_accessible") or "").strip().lower()
+            # Checked again here so a new entry counts without downloading the list again.
+            unavailable = NOT_ON_TRADING_212.get(ticker)
             out.append(
                 AcwiConstituent(
                     ticker=ticker,
@@ -401,8 +411,8 @@ def load_acwi_constituents_csv(path: Path) -> list[AcwiConstituent]:
                     quote_currency=(row.get("quote_currency") or "USD").strip().upper(),
                     weight_pct=weight,
                     market=(row.get("market") or "intl").strip().lower(),
-                    uk_accessible=acc_raw in {"true", "1", "yes"},
-                    uk_access_note=(row.get("uk_access_note") or "").strip(),
+                    uk_accessible=unavailable is None and acc_raw in {"true", "1", "yes"},
+                    uk_access_note=unavailable or (row.get("uk_access_note") or "").strip(),
                     index=(row.get("index") or "MSCI ACWI").strip(),
                 )
             )

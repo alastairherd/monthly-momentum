@@ -1655,7 +1655,7 @@ ORDS.QA,ORDS,OOREDOO,Communication,Qatar,Qatar Exchange,QAR,QAR,0.0100,intl,fals
 ORG.AX,ORG,ORIGIN ENERGY,Utilities,Australia,Asx - All Markets,AUD,AUD,0.0100,intl,false,Non-UK ISA exchange (Asx - All Markets),MSCI ACWI
 ORK.OL,ORK,ORKLA,Consumer Staples,Norway,Oslo Bors Asa,NOK,NOK,0.0100,eu,true,UK ISA (Europe),MSCI ACWI
 ORLY,ORLY,OREILLY AUTOMOTIVE INC,Consumer Discretionary,United States,NASDAQ,USD,USD,0.0800,us,true,UK ISA (US),MSCI ACWI
-ORNBV.HE,ORNBV,ORION CLASS B,Health Care,Finland,Nasdaq Omx Helsinki Ltd.,EUR,EUR,0.0100,eu,true,UK ISA (Europe),MSCI ACWI
+ORNBV.HE,ORNBV,ORION CLASS B,Health Care,Finland,Nasdaq Omx Helsinki Ltd.,EUR,EUR,0.0100,eu,false,Not on Trading 212 (CFD only),MSCI ACWI
 ORSTED.CO,ORSTED,ORSTED A/S,Utilities,Denmark,Omx Nordic Exchange Copenhagen A/S,DKK,DKK,0.0100,eu,true,UK ISA (Europe),MSCI ACWI
 OTIS,OTIS,OTIS WORLDWIDE,Industrials,United States,NYSE,USD,USD,0.0300,us,true,UK ISA (US),MSCI ACWI
 OTP.BD,OTP,OTP BANK,Financials,Hungary,Budapest Stock Exchange,HUF,HUF,0.0300,intl,false,Non-UK ISA exchange (Budapest Stock Exchange),MSCI ACWI

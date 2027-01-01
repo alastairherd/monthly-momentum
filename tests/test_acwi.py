@@ -12,6 +12,7 @@ import pytest
 from monthly_momentum.acwi import (
     AcwiConstituent,
     classify_uk_accessibility,
+    load_acwi_constituents_csv,
     map_acwi_ticker,
     parse_ishares_acwi_csv,
     sanitize_monthly_bars,
@@ -140,6 +141,24 @@ def test_map_acwi_ticker_edge_cases_and_accessibility() -> None:
     ok_ru, note_ru = classify_uk_accessibility("London Stock Exchange", "Russian Federation")
     assert ok_ru is False
     assert "Russia" in note_ru
+
+
+def test_orion_is_left_out_because_trading_212_only_has_a_cfd(tmp_path: Path) -> None:
+    helsinki = "Nasdaq Omx Helsinki Ltd."
+    assert classify_uk_accessibility(helsinki, "Finland", "NOKIA.HE")[0] is True
+    assert classify_uk_accessibility(helsinki, "Finland", "ORNBV.HE")[0] is False
+
+    # A list saved before a share was known to be unavailable is corrected when it is read.
+    saved = tmp_path / "constituents.csv"
+    saved.write_text(
+        "ticker,name,exchange,uk_accessible,uk_access_note\n"
+        f"NOKIA.HE,NOKIA,{helsinki},true,UK ISA (Europe)\n"
+        f"ORNBV.HE,ORION CLASS B,{helsinki},true,UK ISA (Europe)\n",
+        encoding="utf-8",
+    )
+    nokia, orion = load_acwi_constituents_csv(saved)
+    assert (nokia.uk_accessible, nokia.uk_access_note) == (True, "UK ISA (Europe)")
+    assert (orion.uk_accessible, orion.uk_access_note) == (False, "Not on Trading 212 (CFD only)")
 
 
 def test_sanitize_monthly_bars_and_fx_conversion() -> None:

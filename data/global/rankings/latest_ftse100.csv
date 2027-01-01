@@ -7,7 +7,7 @@ month,rank,ticker,name,index,sector,score,return_12_1m_pct,volatility_12m_pct,gr
 2027-01,6,ITH.L,Ithaca Energy,FTSE 100,Non-Renewable Energy,76.8817,45.7083,12.2877,70.4633,24.5791,27,73.6735,-9.1108,total_return,quality_momentum_1y,false
 2027-01,7,MKS.L,Marks & Spencer,FTSE 100,"Personal Care, Drug and Grocery Stores",76.0753,30.5905,6.9912,32.1404,54.8879,26,54.5997,9.1522,total_return,quality_momentum_1y,false
 2027-01,8,BNZL.L,Bunzl,FTSE 100,General Industrials,75.8065,41.5637,5.2269,28.8526,39.8696,79,-7.3218,13.0934,total_return,quality_momentum_1y,false
-2027-01,9,CRDA.L,Croda International,FTSE 100,Chemicals,75.5376,43.8720,5.8991,49.8411,24.8314,83,-18.4514,23.4323,total_return,quality_momentum_1y,false
+2027-01,9,CRDA.L,Croda International,FTSE 100,Chemicals,75.5376,43.8720,5.8991,49.8411,24.8314,84,-18.4514,23.4323,total_return,quality_momentum_1y,false
 2027-01,10,DGE.L,Diageo,FTSE 100,Beverages,75.0000,19.6141,6.6665,72.0918,30.2295,74,-33.0405,17.6416,total_return,quality_momentum_1y,false
 2027-01,11,SVT.L,Severn Trent,FTSE 100,"Gas, Water and Multi-utilities",73.6559,17.7238,5.6304,96.9975,15.6280,30,23.6990,2.9070,total_return,quality_momentum_1y,false
 2027-01,12,IHG.L,IHG Hotels & Resorts,FTSE 100,Travel and Leisure,70.6989,25.7140,5.7350,32.7809,31.8241,20,87.1822,7.0257,total_return,quality_momentum_1y,false
@@ -21,6 +21,6 @@ month,rank,ticker,name,index,sector,score,return_12_1m_pct,volatility_12m_pct,gr
 2027-01,20,CPG.L,Compass Group,FTSE 100,Consumer Services,65.5914,13.5159,6.9538,33.4122,57.6193,18,41.1837,23.8806,total_return,quality_momentum_1y,false
 2027-01,21,CTEC.L,Convatec,FTSE 100,Medical Equipment and Services,65.3226,12.5262,8.3485,65.3957,42.1846,44,20.8770,35.9447,total_return,quality_momentum_1y,false
 2027-01,22,CCEP.L,Coca-Cola Europacific Partners,FTSE 100,Beverages,65.0538,29.7443,9.5452,37.6106,26.3156,36,53.3291,18.6077,total_return,quality_momentum_1y,false
-2027-01,23,ADM.L,Admiral Group,FTSE 100,Non-life Insurance,64.2473,24.3000,7.0536,35.5996,20.0559,32,56.5044,15.9845,total_return,quality_momentum_1y,false
+2027-01,23,ADM.L,Admiral Group,FTSE 100,Non-life Insurance,64.2473,24.3000,7.0536,35.5996,20.0559,33,56.5044,15.9845,total_return,quality_momentum_1y,false
 2027-01,24,SGRO.L,Segro,FTSE 100,Real Estate Investment Trusts,63.4409,27.7604,10.2393,79.0634,3.1571,67,9.4919,4.3039,total_return,quality_momentum_1y,false
 2027-01,25,CCC.L,Computacenter,FTSE 100,Software and Computer Services,62.6344,48.8979,13.2417,13.3969,30.3083,43,88.5274,-2.6827,total_return,quality_momentum_1y,false

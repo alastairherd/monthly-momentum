@@ -1685,6 +1685,18 @@ def _squarify(values: Sequence[float], x: float, y: float, w: float, h: float) -
     return [rects[i] for i in range(len(values))]
 
 
+def _sold_so_far(tracker: Any, limit: int = 6) -> str:
+    """Name the latest shares sold in full, with what each one made or lost."""
+    sold = [s for s in tracker.sells if s.fraction >= 1.0]
+    if not sold:
+        return ""
+    recent = ", ".join(
+        f"{s.ticker} {round(s.return_pct, 1) + 0.0:+.1f}%" for s in reversed(sold[-limit:])
+    )
+    earlier = f", and {len(sold) - limit} earlier" if len(sold) > limit else ""
+    return f"Sold so far: {recent}{earlier}"
+
+
 def generate_live_tracker_chart(tracker: Any, series: Any, output_path: Path) -> Path:
     """Render the live tracker: treemap of what the portfolio holds + race vs the benchmark.
 
@@ -1731,7 +1743,8 @@ def generate_live_tracker_chart(tracker: Any, series: Any, output_path: Path) ->
 
     # ---- Left: treemap of current holdings (area = value today) ----
     notes = [n for n in getattr(tracker, "notes", []) if n.get("text")]
-    lift = 0.035 * len(notes)
+    sold_line = _sold_so_far(tracker)
+    lift = 0.035 * (len(notes) + bool(sold_line))
     ax_t = fig.add_axes((0.05, 0.10 + lift, 0.44, 0.70 - lift))
     ax_t.set_xlim(0, 1)
     ax_t.set_ylim(0, 1)
@@ -1789,11 +1802,14 @@ def generate_live_tracker_chart(tracker: Any, series: Any, output_path: Path) ->
                 fontsize=9.5,
                 alpha=0.9,
             )
+        # Narrow boxes only have room for the figures.
+        of_total = " of portfolio" if rw > 0.38 else ""
+        paid_in = f" on {sym}{h.invested:,.2f} in" if rw > 0.26 else ""
         ax_t.text(
             lx,
             ry + 0.03,
-            f"{sym}{h.value:,.2f} · {weight:.0f}% of portfolio\n"
-            f"{round(h.return_pct, 1) + 0.0:+.1f}% on {sym}{h.invested:,.2f} in",
+            f"{sym}{h.value:,.2f} · {weight:.0f}%{of_total}\n"
+            f"{round(h.return_pct, 1) + 0.0:+.1f}%{paid_in}",
             ha="left",
             va="bottom",
             color=ink,
@@ -1934,6 +1950,16 @@ def generate_live_tracker_chart(tracker: Any, series: Any, output_path: Path) ->
             0.05,
             0.05 + 0.035 * (len(notes) - 1 - k),
             f"{marker}  {note_day:%-d %b %Y}: {note['text']}",
+            ha="left",
+            va="bottom",
+            fontsize=8.6,
+            color=INK_SUB,
+        )
+    if sold_line:
+        fig.text(
+            0.05,
+            0.05 + 0.035 * len(notes),
+            sold_line,
             ha="left",
             va="bottom",
             fontsize=8.6,

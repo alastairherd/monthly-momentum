@@ -1,19 +1,20 @@
 """Live tracker: the real $100/month All World — UK-accessible portfolio since inception.
 
 Unlike the backtests, this follows the strategy forward from the day the repository
-started (``inception``). Each month's Top 3 is bought once with equal thirds of
-``monthly_amount`` at the first daily close on/after the buy date, and the same cash
-is put into the ACWI ETF as the benchmark. Values are marked at daily
-dividend-adjusted closes; once the record is older than ``DAILY_MONTHS`` months,
-the chart keeps daily detail for the opening stretch and month-end points after it.
+started (``inception``). Once a month, at the first close on/after the buy date, it sells
+whatever fails the sell check (``sell_check.py``), then splits ``monthly_amount`` plus the
+sale money equally across that month's Top 3. The benchmark puts ``monthly_amount`` into the
+ACWI ETF. Values are marked in US dollars at daily dividend-adjusted closes; once the record
+is older than ``DAILY_MONTHS`` months, the chart keeps daily detail for the opening stretch
+and month-end points after it.
 
 State lives in ``data/live``:
 
-* ``tracker.json`` — inception date, settings, and the ledger of monthly buys
-  (amount per ticker and buy date; units are derived from the current adjusted series
-  so dividends are always handled consistently).
-* ``daily_closes.csv`` — daily adjusted closes since inception for every ticker held
-  plus the benchmark.
+* ``tracker.json`` — inception date, settings, and the ledger of monthly buys and sales.
+  Buys store an amount and sales store the fraction sold, because units are derived from the
+  current adjusted series so dividends are always handled consistently.
+* ``daily_closes.csv`` — daily adjusted closes in US dollars since inception for every ticker
+  held plus the benchmark.
 """
 
 from __future__ import annotations
@@ -26,11 +27,23 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
+from monthly_momentum.acwi import NOT_ON_TRADING_212
+from monthly_momentum.normalize import months_between
+from monthly_momentum.sell_check import (
+    CAP_FROM_MONTH,
+    SellCheck,
+    choose_buys,
+    plan_sales,
+    read_sell_check_csv,
+)
+
 LIVE_DIR = Path("data") / "live"
 TRACKER_JSON = "tracker.json"
 DAILY_CLOSES_CSV = "daily_closes.csv"
 LIVE_CHART_ASSET = Path("assets") / "live_tracker.png"
+LIVE_SELL_CHECK = Path("data") / "global" / "rankings" / "sell_check_acwi_uk_accessible.csv"
 DAILY_MONTHS = 6
+PICKS_PER_MONTH = 3
 
 PriceFetcher = Callable[[Sequence[str], date, date], list[dict[str, str]]]
 
@@ -46,8 +59,29 @@ class LiveBuy:
 
 
 @dataclass(slots=True)
+class LiveSell:
+    """One sale, made at the same close as that month's buys.
+
+    ``fraction`` of the units held is what leaves the portfolio. ``proceeds`` and ``cost`` (what
+    had been paid for that part) are kept as a record of the result.
+    """
+
+    window: str
+    date: date
+    ticker: str
+    fraction: float
+    proceeds: float
+    cost: float
+    reason: str
+
+    @property
+    def return_pct(self) -> float:
+        return (self.proceeds / self.cost - 1.0) * 100.0 if self.cost > 0 else 0.0
+
+
+@dataclass(slots=True)
 class LiveTracker:
-    """Tracker settings and the buy ledger."""
+    """Tracker settings and the ledger of buys and sales."""
 
     inception: date
     universe: str = "All World — UK-accessible"
@@ -55,13 +89,17 @@ class LiveTracker:
     benchmark: str = "ACWI"
     benchmark_label: str = "ACWI ETF"
     names: dict[str, str] = field(default_factory=dict)
+    # Quote currency of every holding not priced in US dollars.
+    currencies: dict[str, str] = field(default_factory=dict)
     buys: list[LiveBuy] = field(default_factory=list)
+    sells: list[LiveSell] = field(default_factory=list)
     pending: dict[str, Any] | None = None
     # Dated context shown on the chart, e.g. why the start date matters.
     notes: list[dict[str, str]] = field(default_factory=list)
 
     @property
     def tickers(self) -> list[str]:
+        """Everything ever bought, plus the queued picks."""
         seen: dict[str, None] = {}
         for buy in self.buys:
             for ticker in buy.amounts:
@@ -70,6 +108,30 @@ class LiveTracker:
             for ticker in self.pending.get("tickers", []):
                 seen.setdefault(ticker, None)
         return list(seen)
+
+    def trades(self, before: str | None = None) -> list[LiveSell | LiveBuy]:
+        """Every trade in order (optionally only those before a window).
+
+        Sales come ahead of the buys they helped pay for.
+        """
+        trades: list[LiveSell | LiveBuy] = [*self.sells, *self.buys]
+        return sorted(
+            (t for t in trades if before is None or t.window < before),
+            key=lambda t: (t.date, isinstance(t, LiveBuy)),
+        )
+
+    def cost_basis(self, before: str | None = None) -> dict[str, float]:
+        """What was paid for the shares still held, by ticker."""
+        cost: dict[str, float] = {}
+        for trade in self.trades(before):
+            if isinstance(trade, LiveBuy):
+                for ticker, amount in trade.amounts.items():
+                    cost[ticker] = cost.get(ticker, 0.0) + amount
+            elif trade.fraction >= 1.0:
+                cost.pop(trade.ticker, None)
+            else:
+                cost[trade.ticker] *= 1.0 - trade.fraction
+        return cost
 
 
 @dataclass(slots=True)
@@ -116,6 +178,7 @@ def load_tracker(path: Path) -> LiveTracker:
         benchmark=raw.get("benchmark", "ACWI"),
         benchmark_label=raw.get("benchmark_label", "ACWI ETF"),
         names=dict(raw.get("names", {})),
+        currencies=dict(raw.get("currencies", {})),
         buys=[
             LiveBuy(
                 window=b["window"],
@@ -124,6 +187,18 @@ def load_tracker(path: Path) -> LiveTracker:
                 benchmark_amount=float(b["benchmark_amount"]),
             )
             for b in raw.get("buys", [])
+        ],
+        sells=[
+            LiveSell(
+                window=s["window"],
+                date=date.fromisoformat(s["date"]),
+                ticker=s["ticker"],
+                fraction=float(s["fraction"]),
+                proceeds=float(s["proceeds"]),
+                cost=float(s["cost"]),
+                reason=s["reason"],
+            )
+            for s in raw.get("sells", [])
         ],
         pending=raw.get("pending"),
         notes=list(raw.get("notes", [])),
@@ -138,6 +213,7 @@ def save_tracker(tracker: LiveTracker, path: Path) -> None:
         "benchmark": tracker.benchmark,
         "benchmark_label": tracker.benchmark_label,
         "names": tracker.names,
+        "currencies": tracker.currencies,
         "buys": [
             {
                 "window": b.window,
@@ -146,6 +222,18 @@ def save_tracker(tracker: LiveTracker, path: Path) -> None:
                 "benchmark_amount": b.benchmark_amount,
             }
             for b in tracker.buys
+        ],
+        "sells": [
+            {
+                "window": s.window,
+                "date": s.date.isoformat(),
+                "ticker": s.ticker,
+                "fraction": s.fraction,
+                "proceeds": s.proceeds,
+                "cost": s.cost,
+                "reason": s.reason,
+            }
+            for s in tracker.sells
         ],
         "pending": tracker.pending,
         "notes": tracker.notes,
@@ -184,60 +272,136 @@ def write_daily_closes(closes: Mapping[str, Mapping[date, float]], path: Path) -
 # --------------------------------------------------------------------------- ledger logic
 
 
-def _first_close_on_or_after(series: Mapping[date, float], day: date) -> date | None:
-    candidates = [d for d in series if d >= day]
-    return min(candidates) if candidates else None
+@dataclass(frozen=True, slots=True)
+class Pick:
+    """One ranked candidate for the month's buys."""
+
+    ticker: str
+    name: str = ""
+    currency: str = "USD"
 
 
-def queue_window_picks(
-    tracker: LiveTracker, window: str, tickers: Sequence[str], names: Mapping[str, str]
-) -> bool:
-    """Queue a new window's picks for buying. Returns True when something was queued."""
+def queue_window_picks(tracker: LiveTracker, window: str, ranked: Sequence[Pick]) -> bool:
+    """Queue a window's picks, best first. Returns True when something was queued or changed.
+
+    Names after the first three are backups, used if the 25% cap rules a pick out. Until the
+    month's trades are made, a later run replaces the queue if the picks changed.
+    """
     inception_window = tracker.inception.strftime("%Y-%m")
     if window < inception_window or any(b.window == window for b in tracker.buys):
         return False
-    if tracker.pending and tracker.pending.get("window") == window:
-        return False
-    picks = [t for t in tickers if t][:3]
-    if not picks:
+    usable = [p for p in ranked if p.ticker and p.ticker not in NOT_ON_TRADING_212]
+    if not usable:
         return False
     start = (
         tracker.inception
         if window == inception_window
         else date(int(window[:4]), int(window[5:7]), 1)
     )
-    tracker.pending = {"window": window, "tickers": picks, "on_or_after": start.isoformat()}
-    for ticker in picks:
-        if ticker in names and names[ticker]:
-            tracker.names[ticker] = names[ticker]
+    queued: dict[str, Any] = {
+        "window": window,
+        "tickers": [p.ticker for p in usable[:PICKS_PER_MONTH]],
+        "backups": [p.ticker for p in usable[PICKS_PER_MONTH:]],
+        "on_or_after": start.isoformat(),
+        "names": {p.ticker: p.name for p in usable if p.name},
+        "currencies": {p.ticker: p.currency for p in usable if p.currency != "USD"},
+    }
+    if queued == tracker.pending:
+        return False
+    tracker.pending = queued
     return True
 
 
-def settle_pending(tracker: LiveTracker, closes: Mapping[str, Mapping[date, float]]) -> bool:
-    """Turn a queued buy into a ledger entry once every pick and the benchmark has a close."""
+def _month_number(tracker: LiveTracker, window: str) -> int:
+    """Months since the first window, which is month 0."""
+    return months_between(tracker.inception.strftime("%Y-%m"), window)
+
+
+def _close_on(series: Mapping[date, float], day: date) -> float:
+    """The latest close up to ``day``, for a holding whose exchange was shut or that stopped."""
+    return series[max(d for d in series if d <= day)]
+
+
+def _apply_trade(
+    units: dict[str, float],
+    trade: LiveSell | LiveBuy,
+    closes: Mapping[str, Mapping[date, float]],
+) -> None:
+    if isinstance(trade, LiveSell):
+        units[trade.ticker] *= 1.0 - trade.fraction
+        if trade.fraction >= 1.0:
+            del units[trade.ticker]
+        return
+    for ticker, amount in trade.amounts.items():
+        px = closes.get(ticker, {}).get(trade.date)
+        if px is None or px <= 0:
+            raise ValueError(f"No {trade.date} close for {ticker} to price its buy.")
+        units[ticker] = units.get(ticker, 0.0) + amount / px
+
+
+def settle_pending(
+    tracker: LiveTracker,
+    closes: Mapping[str, Mapping[date, float]],
+    check: SellCheck | None = None,
+) -> bool:
+    """Make the queued month's trades at the first close where every pick has traded.
+
+    Sells what fails ``check`` or sits above the cap, then splits the monthly amount plus the
+    sale money equally across the picks. Without a ``check`` nothing is sold for its rank.
+    """
     pending = tracker.pending
     if not pending:
         return False
+    window = str(pending["window"])
+    month_no = _month_number(tracker, window)
+    candidates = [*pending["tickers"], *pending.get("backups", [])]
+    cost = tracker.cost_basis()
+    checks = [check.check(t, tracker.names.get(t, "")) for t in cost] if check else []
+    units: dict[str, float] = {}
+    for trade in tracker.trades():
+        _apply_trade(units, trade, closes)
+
     on_or_after = date.fromisoformat(pending["on_or_after"])
-    needed = [*pending["tickers"], tracker.benchmark]
-    first_dates = [_first_close_on_or_after(closes.get(t, {}), on_or_after) for t in needed]
-    if any(d is None for d in first_dates):
-        return False
-    # Buy on the first session every leg has traded.
-    buy_date = max(d for d in first_dates if d is not None)
-    if any(buy_date not in closes.get(t, {}) for t in needed):
-        return False
-    share = tracker.monthly_amount / len(pending["tickers"])
-    tracker.buys.append(
-        LiveBuy(
-            window=pending["window"],
-            date=buy_date,
-            amounts={t: round(share, 6) for t in pending["tickers"]},
-            benchmark_amount=tracker.monthly_amount,
+    for day in sorted(d for d in closes.get(tracker.benchmark, {}) if d >= on_or_after):
+        values = {t: n * _close_on(closes[t], day) for t, n in units.items()}
+        sales = plan_sales(checks, values, month_no)
+        proceeds = {s.ticker: values[s.ticker] * s.fraction for s in sales}
+        cash = tracker.monthly_amount + sum(proceeds.values())
+        picks = choose_buys(
+            candidates,
+            {t: v - proceeds.get(t, 0.0) for t, v in values.items()},
+            cash,
+            top_n=len(pending["tickers"]),
+            months_invested=month_no,
         )
-    )
-    tracker.pending = None
-    return True
+        if not picks or any(day not in closes.get(t, {}) for t in picks):
+            continue
+        tracker.sells.extend(
+            LiveSell(
+                window=window,
+                date=day,
+                ticker=s.ticker,
+                fraction=round(s.fraction, 8),
+                proceeds=round(proceeds[s.ticker], 4),
+                cost=round(cost[s.ticker] * s.fraction, 4),
+                reason=s.reason,
+            )
+            for s in sales
+        )
+        tracker.buys.append(
+            LiveBuy(
+                window=window,
+                date=day,
+                amounts={t: round(cash / len(picks), 6) for t in picks},
+                benchmark_amount=tracker.monthly_amount,
+            )
+        )
+        for field_name in ("names", "currencies"):
+            known = pending.get(field_name, {})
+            getattr(tracker, field_name).update({t: known[t] for t in picks if t in known})
+        tracker.pending = None
+        return True
+    return False
 
 
 # --------------------------------------------------------------------------- series
@@ -273,14 +437,8 @@ def build_live_series(
     first_buy = min(b.date for b in tracker.buys)
     all_dates = sorted(d for d in bench if d >= first_buy)
 
-    units: list[tuple[date, str, float]] = []
     bench_units: list[tuple[date, float]] = []
     for buy in tracker.buys:
-        for ticker, amount in buy.amounts.items():
-            px = closes.get(ticker, {}).get(buy.date)
-            if px is None or px <= 0:
-                raise ValueError(f"No {buy.date} close for {ticker} to price its buy.")
-            units.append((buy.date, ticker, amount / px))
         bpx = bench.get(buy.date)
         if bpx is None or bpx <= 0:
             raise ValueError(f"No {buy.date} close for {tracker.benchmark}.")
@@ -288,12 +446,14 @@ def build_live_series(
 
     points: list[LivePoint] = []
     last_px: dict[str, float] = {}
+    units: dict[str, float] = {}
+    upcoming = tracker.trades()
     for d in all_dates:
+        while upcoming and upcoming[0].date <= d:
+            _apply_trade(units, upcoming.pop(0), closes)
         holdings: dict[str, float] = {}
         complete = True
-        for buy_date, ticker, u in units:
-            if buy_date > d:
-                continue
+        for ticker, u in units.items():
             px = closes.get(ticker, {}).get(d)
             if px is None:
                 # Different exchange holiday: carry the last close forward.
@@ -302,7 +462,7 @@ def build_live_series(
                 complete = False
                 break
             last_px[ticker] = px
-            holdings[ticker] = holdings.get(ticker, 0.0) + u * px
+            holdings[ticker] = u * px
         if not complete:
             continue
         bench_val = sum(u * bench[d] for bd, u in bench_units if bd <= d)
@@ -329,10 +489,7 @@ def build_live_series(
         points = early + [p for p in late if p.date in keep]
         daily_through = early[-1].date if early else None
 
-    invested: dict[str, float] = {}
-    for buy in tracker.buys:
-        for ticker, amount in buy.amounts.items():
-            invested[ticker] = invested.get(ticker, 0.0) + amount
+    invested = tracker.cost_basis()
     latest = points[-1]
     holdings_now = sorted(
         (
@@ -352,18 +509,33 @@ def build_live_series(
 # --------------------------------------------------------------------------- refresh
 
 
-def _latest_uk_picks(root_dir: Path) -> tuple[str, list[str], dict[str, str]] | None:
+def _latest_uk_picks(root_dir: Path) -> tuple[str, list[Pick]] | None:
     summary_path = root_dir / "data" / "global" / "summary.json"
     if not summary_path.exists():
         return None
     section = json.loads(summary_path.read_text(encoding="utf-8")).get("acwi_uk_accessible", {})
     window = section.get("latest_window")
-    top3 = section.get("top3") or []
-    if not window or not top3:
+    ranked = section.get("top10") or section.get("top3") or []
+    if not window or not ranked:
         return None
-    tickers = [str(p.get("ticker", "")) for p in top3]
-    names = {str(p.get("ticker", "")): str(p.get("name", "")) for p in top3}
-    return str(window), tickers, names
+    return str(window), [
+        Pick(
+            ticker=str(p.get("ticker", "")),
+            name=str(p.get("name", "")),
+            currency=str(p.get("currency") or "USD"),
+        )
+        for p in ranked
+    ]
+
+
+def _fx_pair(currency: str) -> str:
+    return f"USD{currency}=X"
+
+
+def _in_dollars(series: Mapping[date, float], rates: Mapping[date, float]) -> dict[date, float]:
+    """Convert closes with the latest rate up to each day (rates are units per US dollar)."""
+    first_rate = min(rates, default=date.max)
+    return {d: px / _close_on(rates, d) for d, px in series.items() if d >= first_rate}
 
 
 def _default_fetcher(tickers: Sequence[str], start: date, end: date) -> list[dict[str, str]]:
@@ -379,6 +551,9 @@ class TrackResult:
     chart_path: Path | None
     bought_window: str | None
     missing: list[str]
+    sold: list[LiveSell] = field(default_factory=list)
+    # False when this month's trades were made without a sell check to go with them.
+    had_sell_check: bool = True
 
 
 def run_live_tracker(
@@ -388,7 +563,7 @@ def run_live_tracker(
     fetcher: PriceFetcher | None = None,
     render: bool = True,
 ) -> TrackResult:
-    """Queue any new picks, fetch daily closes since inception, settle buys, and redraw."""
+    """Queue any new picks, fetch daily closes, make the month's trades, and redraw."""
     today = today or date.today()
     fetch = fetcher or _default_fetcher
     live_dir = root_dir / LIVE_DIR
@@ -400,12 +575,22 @@ def run_live_tracker(
 
     picks = _latest_uk_picks(root_dir)
     if picks is not None:
-        window, tickers, names = picks
-        queue_window_picks(tracker, window, tickers, names)
+        queue_window_picks(tracker, *picks)
+    pending = tracker.pending or {}
 
     closes = load_daily_closes(closes_path)
-    wanted = [*tracker.tickers, tracker.benchmark]
-    rows = fetch(wanted, tracker.inception - timedelta(days=5), today + timedelta(days=1))
+    # Shares sold earlier keep the closes already saved.
+    wanted = list(dict.fromkeys([*tracker.cost_basis(), *pending.get("tickers", [])]))
+    if pending and _month_number(tracker, pending["window"]) >= CAP_FROM_MONTH:
+        wanted += [t for t in pending.get("backups", []) if t not in wanted]
+    wanted.append(tracker.benchmark)
+    currencies = {**pending.get("currencies", {}), **tracker.currencies}
+    currencies = {t: currencies[t] for t in wanted if t in currencies}
+    rows = fetch(
+        [*wanted, *sorted({_fx_pair(c) for c in currencies.values()})],
+        tracker.inception - timedelta(days=5),
+        today + timedelta(days=1),
+    )
     fetched: dict[str, dict[date, float]] = {}
     for row in rows:
         try:
@@ -413,18 +598,25 @@ def run_live_tracker(
             fetched.setdefault(row["ticker"], {})[d] = float(row["adj_close"])
         except (KeyError, ValueError):
             continue
+    for ticker, currency in currencies.items():
+        fetched[ticker] = _in_dollars(fetched.get(ticker, {}), fetched.get(_fx_pair(currency), {}))
     missing = [t for t in wanted if not fetched.get(t)]
-    for ticker, fetched_series in fetched.items():
+    for ticker in wanted:
         # A fresh full fetch replaces the ticker's history (adjusted closes shift on
         # dividends); a failed fetch keeps what was committed.
-        closes[ticker] = {d: px for d, px in fetched_series.items() if d >= tracker.inception}
+        if fetched.get(ticker):
+            closes[ticker] = {d: px for d, px in fetched[ticker].items() if d >= tracker.inception}
 
-    bought_window = tracker.pending.get("window") if tracker.pending else None
-    if not settle_pending(tracker, closes):
-        bought_window = None
+    check = read_sell_check_csv(root_dir / LIVE_SELL_CHECK)
+    if check is not None and check.month != pending.get("window"):
+        check = None
+    settled = settle_pending(tracker, closes, check)
+    bought_window = str(pending["window"]) if settled else None
 
     save_tracker(tracker, tracker_path)
-    write_daily_closes(closes, closes_path)
+    # A share that was queued but never bought leaves the file again.
+    used = {*tracker.tickers, tracker.benchmark}
+    write_daily_closes({t: px for t, px in closes.items() if t in used}, closes_path)
 
     series: LiveSeries | None = None
     chart_path: Path | None = None
@@ -441,6 +633,8 @@ def run_live_tracker(
         chart_path=chart_path,
         bought_window=bought_window,
         missing=missing,
+        sold=[s for s in tracker.sells if s.window == bought_window],
+        had_sell_check=check is not None or not settled,
     )
 
 
@@ -464,6 +658,20 @@ def write_live_summary(tracker: LiveTracker, series: LiveSeries, path: Path) -> 
                 "return_pct": round(h.return_pct, 2) + 0.0,
             }
             for h in series.holdings
+        ],
+        "sold": [
+            {
+                "window": s.window,
+                "date": s.date.isoformat(),
+                "ticker": s.ticker,
+                "name": tracker.names.get(s.ticker, s.ticker),
+                "share_sold_pct": round(s.fraction * 100.0, 1),
+                "cost": round(s.cost, 2),
+                "proceeds": round(s.proceeds, 2),
+                "return_pct": round(s.return_pct, 2) + 0.0,
+                "reason": s.reason,
+            }
+            for s in tracker.sells
         ],
     }
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
