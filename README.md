@@ -2,7 +2,7 @@
 
 Each month I put a slice of my Stocks & Shares ISA into three shares chosen by a fixed rule: profitable companies whose price has climbed steadily over the past year. This repo picks the shares, tests the rule on past data and tracks my real portfolio against a world index fund. It updates itself on the 1st of each month.
 
-**How far to trust it:** the rule was chosen after testing many others on the same history, so expect worse results than the backtest. Most of the profit comes from a few big winners, and the worst fall was 61%. That's why it sits next to an index tracker rather than replacing it. Not financial advice.
+**How far to trust it:** the rule was chosen after testing many others on the same history, so expect worse results than the backtest. Most of the profit comes from a few big winners, and with the live settings the worst fall was 66%. That's why it sits next to an index tracker rather than replacing it. Not financial advice.
 
 <!-- AUTO-GENERATED:START -->
 
@@ -64,6 +64,14 @@ My real portfolio since 25 Nov 2026: `$100` a month across the All World — UK-
 
 Up to 2025, the new rule beat the tracker in 76% of 3-year, 94% of 10-year and all 20-year periods. In 2026 it lost money while the tracker rose.
 
+**The chart shows one of the luckier versions of the new rule.** Choices as small as how often to check for sells (the live rule does it every month), or which companies count, move the result a lot, so plan on the middle of the range ([details](docs/research.md#8-how-much-the-result-depends-on-small-choices)):
+
+| Per year, to December 2025 | Charted | Live rule | All 252 versions | US tracker |
+| :--- | ---: | ---: | ---: | ---: |
+| Since 1966 | 17.2% | 15.5% | 12.5% to 18.6%, middle 16.2% | 11.2% |
+| Since 2006 | 24.4% | 16.5% | 14.1% to 26.0%, middle 18.5% | 13.4% |
+| Worst fall since 1966 | -61% | -66% | -72% to -54%, middle -62% | -50% |
+
 ![What the new rule, old rule and US tracker held since 2006, and which stocks made the profit](assets/strategy_holdings.png)
 
 [Results by decade, and the old rule's UK and world tests](docs/report.md#backtests)
@@ -82,7 +90,7 @@ More: [exact rules](docs/rules.md) · [research](docs/research.md) · [full repo
 
 ## Decisions so far
 
-Figures are yearly returns for US shares, 1966–2025, unless stated. The current rule made 17.2%.
+Figures are yearly returns for US shares, 1966–2025, unless stated. Compare them with 17.2% for the charted version of the rule.
 
 | Decision | Why |
 | :--- | :--- |
@@ -91,6 +99,8 @@ Figures are yearly returns for US shares, 1966–2025, unless stated. The curren
 | Buy three shares, not one | One share made slightly more under the old rule, but could end up as over half the portfolio. |
 | No "still climbing" filter | Skipping shares that had recently dropped made 16.8–17.2%, so no gain. |
 | Wait 6 months before using accounts | It stops the backtest using figures before they were published. Using them sooner made 17.0–17.2%, so there's nothing to gain live either. |
+| Check for sells every month, not every 6 | With 6-monthly checks the starting month alone moved the result between 14.5% and 17.4%. Monthly checks made about the same on average (15.9% against 15.8%) without that luck. |
+| Show a range, not one number | 252 reasonable versions of the rule made 12.5–18.6%. The charted one beat 86% of them. |
 | Leave debt and liabilities out of the score | Every version made less (13–17%), and the worst falls were deeper. The picks already carry less debt than most. |
 | Live picks must use the tested rule | Until 19 December 2026 they used newer accounts than the backtest, which wrongly put Sandisk and Micron on top. Fixed. |
 | Keep a list of backups | Some picks aren't sold as real shares on every broker, so take the next in line. |
@@ -108,6 +118,7 @@ uv run monthly-momentum run --use-public --contribution 100 --pie my-pie.csv   #
 uv run monthly-momentum refresh --with-global                                  # fetch new prices, rebuild
 uv run monthly-momentum fundamentals --with-global                             # fetch new accounts
 uv run monthly-momentum report                                                 # rebuild without fetching
+uv run monthly-momentum study                                                  # re-run the 60-year backtest
 ```
 
-`--pie` takes a Trading 212 pie export. Add `--help` to see the rest. GitHub Actions runs the [monthly refresh](.github/workflows/monthly-refresh.yml) and the [weekday portfolio update](.github/workflows/live-tracker.yml). Data files are described in [data/README.md](data/README.md).
+`--pie` takes a Trading 212 pie export, and `study` needs the licensed CRSP and Compustat files, which aren't in this repo. Add `--help` to see the rest. GitHub Actions runs the [monthly refresh](.github/workflows/monthly-refresh.yml) and the [weekday portfolio update](.github/workflows/live-tracker.yml). Data files are described in [data/README.md](data/README.md).

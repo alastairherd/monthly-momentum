@@ -15,6 +15,14 @@ from rich.console import Console
 from rich.table import Table
 
 from monthly_momentum.acwi import NOT_ON_TRADING_212, refresh_acwi_market
+from monthly_momentum.backtest.crsp_study import (
+    build_panel,
+    compare_with_published,
+    read_published,
+    run_versions,
+    versions_table,
+    write_versions_csv,
+)
 from monthly_momentum.backtest.data import load_backtest_dataset
 from monthly_momentum.backtest.engine import BacktestConfig, compare_variants, run_backtest
 from monthly_momentum.fundamentals import refresh_fundamentals_snapshots
@@ -60,7 +68,7 @@ from monthly_momentum.planner import (
 from monthly_momentum.quality_momentum import read_pre_ranked_qm_csv
 from monthly_momentum.ranking import rank_securities, read_ranking_csv, write_ranking_csv
 from monthly_momentum.refresh import run_public_refresh
-from monthly_momentum.report import rebuild_public_reports
+from monthly_momentum.report import NEW_RULE_DATA, RULE_VERSIONS_DATA, rebuild_public_reports
 from monthly_momentum.sell_check import (
     HoldingCheck,
     Sale,
@@ -1401,6 +1409,48 @@ def backtest(
     console.print(table)
     for w in res.warnings:
         console.print(f"[yellow]Warning:[/yellow] {w}")
+
+
+@app.command()
+def study(
+    archive: Annotated[
+        Path, typer.Option("--archive", help="Tar of the raw CRSP and Compustat files.")
+    ] = Path("CRSP/data_2026-11-16.tar"),
+    versions: Annotated[
+        bool,
+        typer.Option("--versions/--no-versions", help="Also run and save every version."),
+    ] = True,
+) -> None:
+    """Rebuild the 60-year US backtest from the licensed CRSP and Compustat files.
+
+    Checks it against the saved results, then shows how far the answer moves when small choices
+    in the rule change. Takes about a minute and 2 GB of memory.
+    """
+    if not archive.exists():
+        raise typer.BadParameter(
+            f"{archive} not found. These files are licensed, so they aren't in the repo."
+        )
+    published = read_published(Path(NEW_RULE_DATA))
+    panel = build_panel(archive)
+    table = Table(title="Rebuilt against the saved results, to December 2025")
+    table.add_column("Strategy", style="bold")
+    for heading in ("Since", "Rebuilt", "Saved", "Worst fall", "Same from the start for"):
+        table.add_column(heading, justify="right")
+    for row in compare_with_published(panel, published):
+        table.add_row(
+            row.strategy.replace("_", " "),
+            str(row.start // 100),
+            f"{row.rebuilt:.2%}",
+            f"{row.published:.2%}",
+            f"{row.worst_fall:.0%}",
+            f"{row.months_matched} of {row.months} months",
+        )
+    console.print(table)
+    if versions:
+        rows = list(run_versions(panel))
+        write_versions_csv(rows, Path(RULE_VERSIONS_DATA))
+        typer.echo("\n".join(["", *versions_table(rows, published)]))
+        typer.echo(f"\nSaved {len(rows)} versions to {RULE_VERSIONS_DATA}")
 
 
 @app.command()

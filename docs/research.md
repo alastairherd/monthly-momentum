@@ -130,3 +130,35 @@ The current picks already had liabilities of 47% of assets on average, against 5
 ### "Still climbing" filter
 
 Skipping shares that had recently fallen made 16.8–17.2% a year across every version tried, against 17.2% without it.
+
+## 8. How Much the Result Depends on Small Choices
+
+The 17.2% in section 7 comes from one way of writing the rule down. `monthly-momentum study` rebuilds it from the raw data, then runs 252 versions that would have been just as reasonable. They share the same score and the same three picks a month, and differ only in:
+
+- **Companies:** US-incorporated, the same without property trusts, or everything US-listed.
+- **How many:** the largest 450, 500 or 550.
+- **Sell check:** every month, or every 6 months starting in any of six months.
+- **What to keep:** the top 20% of scored companies, or a fixed top 90, 100 or 110.
+- **A pick that would pass the 25% cap:** skip it, or buy it and trim later.
+
+| 252 versions, to December 2025 | Lowest | Middle | Highest | Charted version | Live rule, same companies | US tracker |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Per year since 1966 | 12.5% | 16.2% | 18.6% | 17.2% | 15.5% | 11.2% |
+| Per year since 2006 | 14.1% | 18.5% | 26.0% | 24.4% | 16.5% | 13.4% |
+| Worst fall since 1966 | -72% | -62% | -54% | -61% | -66% | -50% |
+| Worst fall since 2006 | -46% | -38% | -34% | -42% | -35% | -50% |
+
+Every version beat the tracker, so the idea holds up. The size of the lead doesn't: the charted version beat 86% of the others since 1966 and 91% since 2006. The true range is wider still, because the score itself was chosen after testing many others on this history.
+
+### Checking for sells monthly or every 6 months
+
+Averages over the nine company lists, with everything else as in the live rule:
+
+| Sell check | Since 1966 | Since 2006 | Worst fall since 1966 | Worst fall since 2006 |
+| :--- | ---: | ---: | ---: | ---: |
+| Every month (live) | 15.9% | 18.8% | -66% | -37% |
+| Every 6 months, average of the six starting months | 15.8% | 19.2% | -62% | -39% |
+
+Monthly checks don't raise returns. They remove the luck of when you started: on the charted version's companies, moving the first check by a month or more gave anything from 14.5% to 17.4% since 1966, and from 16.6% to 24.4% since 2006.
+
+Each row of [rule_versions.csv](../data/research/rule_versions.csv) is one version. The code is in [crsp_study.py](../src/monthly_momentum/backtest/crsp_study.py), and runs the same sell and buy steps as the live tracker.
