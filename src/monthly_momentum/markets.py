@@ -64,7 +64,12 @@ from monthly_momentum.quality_momentum import (
 )
 from monthly_momentum.ranking import write_ranking_csv, write_ranking_history_csv
 from monthly_momentum.refresh import merge_monthly_price_rows, write_monthly_prices_csv
-from monthly_momentum.sell_check import SellCheck, plan_sales, write_sell_check_csv
+from monthly_momentum.sell_check import (
+    SellCheck,
+    is_sell_month,
+    plan_sales,
+    write_sell_check_csv,
+)
 from monthly_momentum.tracker import LIVE_DIR, LIVE_SELL_CHECK, TRACKER_JSON, load_tracker
 
 FTSE100_WIKI_URL = "https://en.wikipedia.org/wiki/FTSE_100_Index"
@@ -1144,16 +1149,18 @@ def _live_sell_check_rows(root_dir: Path, check: SellCheck) -> list[dict[str, An
     """What to do with each holding the live portfolio had before this month's trades."""
     tracker = load_tracker(root_dir / LIVE_DIR / TRACKER_JSON)
     checks = [
-        check.check(t, tracker.names.get(t, "")) for t in tracker.cost_basis(before=check.month)
+        check.check(t, tracker.names.get(t, ""), bought)
+        for t, bought in tracker.first_bought(before=check.month).items()
     ]
     marks_path = root_dir / LIVE_DIR / "summary.json"
     marks = json.loads(marks_path.read_text(encoding="utf-8")) if marks_path.exists() else {}
+    month_no = months_between(tracker.inception.strftime("%Y-%m"), check.month)
     sales = {
         sale.ticker: sale
         for sale in plan_sales(
             checks,
             {h["ticker"]: float(h["value"]) for h in marks.get("holdings", [])},
-            months_between(tracker.inception.strftime("%Y-%m"), check.month),
+            month_no if is_sell_month(check.month) else None,
         )
     }
     return [

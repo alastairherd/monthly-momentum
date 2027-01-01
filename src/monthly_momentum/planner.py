@@ -15,7 +15,7 @@ from monthly_momentum.models import (
     RankingResult,
     Rule6ActionType,
 )
-from monthly_momentum.normalize import ticker_match_key
+from monthly_momentum.normalize import normalize_month, ticker_match_key
 from monthly_momentum.sell_check import (
     CAP_FROM_MONTH,
     HoldingCheck,
@@ -23,6 +23,7 @@ from monthly_momentum.sell_check import (
     SellCheck,
     Verdict,
     choose_buys,
+    is_sell_month,
     plan_sales,
 )
 
@@ -64,19 +65,35 @@ def plan_holding_sales(
 ) -> SalesPlan:
     """Work out what to sell. The 25% cap needs every holding's value and the time invested."""
     active = [h for h in holdings if h.status in ACTIVE_STATUSES]
-    checks = [sell_check.check(h.ticker, h.name) for h in active]
+    checks = [
+        sell_check.check(
+            h.ticker,
+            h.name,
+            normalize_month(h.first_bought_date) if h.first_bought_date else None,
+        )
+        for h in active
+    ]
     values = {h.ticker: h.value for h in active if h.value is not None}
     all_valued = len(values) == len(active)
-    sales = plan_sales(checks, values, months_invested if all_valued else None)
+    capped = all_valued and is_sell_month(sell_check.month)
+    sales = plan_sales(checks, values, months_invested if capped else None)
 
     notes: list[str] = []
-    if gone := [c.ticker for c in checks if c.listed_as is None]:
+    to_sell = [c for c in checks if c.verdict is not Verdict.HOLD]
+    if gone := [c.ticker for c in to_sell if c.listed_as is None]:
         notes.append(
             f"{', '.join(gone)}: not on this list. Check it hasn't just changed ticker before "
             "you sell."
         )
-    if review := [c.ticker for c in checks if c.verdict is Verdict.REVIEW]:
-        notes.append(f"{', '.join(review)}: no score this month, so look at it by hand.")
+    review = [c for c in checks if c.verdict is Verdict.REVIEW]
+    unscored = [c.ticker for c in review if c.listed_as and c.rank_1y is None and c.rank_3y is None]
+    if unscored:
+        notes.append(f"{', '.join(unscored)}: no score this month, so look at it by hand.")
+    if undated := [c.ticker for c in review if c.ticker not in unscored]:
+        notes.append(
+            f"{', '.join(undated)}: fails the check, but the plan doesn't know when you bought "
+            "it. If you've had it for 6 months, sell it and add the money with --sale-cash."
+        )
     if sales and not all_valued:
         notes.append(
             "The plan doesn't know what your holdings are worth. Pass your Trading 212 export with "

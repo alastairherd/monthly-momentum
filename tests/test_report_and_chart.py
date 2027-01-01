@@ -18,6 +18,7 @@ from monthly_momentum.report import (
     README_START_MARKER,
     _load_new_rule_panels,
     _render_picks_overview,
+    _render_sell_summary,
     rebuild_public_reports,
 )
 
@@ -239,6 +240,18 @@ def test_picks_overview_lists_backups_after_top3() -> None:
     lines = []
     _render_picks_overview(lines, summary, None)
     assert not any("Backup" in line for line in lines)
+
+
+def test_sell_summary_says_when_there_is_nothing_to_sell() -> None:
+    good = {"ticker": "GOOD", "name": "Good Corp", "verdict": "keep", "reason": "", "sell_pct": 0.0}
+    wait = "outside the top 20% on both scores, but can't be sold before July 2027"
+    new = {**good, "ticker": "NEW", "name": "New Corp", "verdict": "hold", "reason": wait}
+    lines: list[str] = []
+    _render_sell_summary(lines, [good, new])
+    text = "\n".join(lines)
+    assert "**Nothing to sell this month.** I only sell in January and July" in text
+    assert f"- **Hold NEW** (New Corp): {wait}." in text
+    assert "- Keep GOOD." in text and "Sell first" not in text
 
 
 def test_new_rule_chart_from_saved_study(tmp_path: Path) -> None:

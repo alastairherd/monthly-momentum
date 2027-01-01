@@ -2,7 +2,7 @@
 
 Each month I put a slice of my Stocks & Shares ISA into three shares chosen by a fixed rule: profitable companies whose price has climbed steadily over the past year. This repo picks the shares, tests the rule on past data and tracks my real portfolio against a world index fund. It updates itself on the 1st of each month.
 
-**How far to trust it:** the rule was chosen after testing many others on the same history, so expect worse results than the backtest. Most of the profit comes from a few big winners, and with the live settings the worst fall was 66%. That's why it sits next to an index tracker rather than replacing it. Not financial advice.
+**How far to trust it:** the rule was chosen after testing many others on the same history, so expect worse results than the backtest. Most of the profit comes from a few big winners, and the worst fall was 60%. That's why it sits next to an index tracker rather than replacing it. Not financial advice.
 
 <!-- AUTO-GENERATED:START -->
 
@@ -36,10 +36,10 @@ Buy the first three you can hold as real shares in your ISA. Search by company n
 
 ### Sell check (my live portfolio)
 
-- **Sell ECHO** (ECHOSTAR CLASS A): outside the top 20% on both scores.
-- Keep LITE, MU, CVNA, APP, INSM.
+**Nothing to sell this month.** I only sell in January and July, and never in a share's first 6 months.
 
-Sell first, then split that money and the month's deposit across the three buys.
+- **Hold ECHO** (ECHOSTAR CLASS A): outside the top 20% on both scores, but can't be sold before July 2027.
+- Keep LITE, MU, CVNA, APP, INSM.
 
 [Scores and returns](docs/report.md#latest-pick-details) · **Email alerts:** click **Watch → Custom → Releases** at the top of the repo page, or follow [releases.atom](https://github.com/alastairherd/monthly-momentum/releases.atom).
 
@@ -51,7 +51,7 @@ My real portfolio since 25 Nov 2026: `$100` a month across the All World — UK-
 
 ## Backtest
 
-`$100` a month in US shares, 1966 to 18 December 2026, including companies that later failed. **New rule** is the one used here but with sell checks every 6 months, **old rule** bought the three best 3-year returns and never sold, and the **tracker** holds the 500 largest US companies.
+`$100` a month in US shares, 1966 to 18 December 2026, including companies that later failed. **New rule** is nearly the one used here ([what differs](docs/report.md#new-rule-us-shares-since-1966)), **old rule** bought the three best 3-year returns and never sold, and the **tracker** holds the 500 largest US companies.
 
 ![New rule vs old rule vs US tracker: $100/month since 1966 and since 2006](assets/new_rule_vs_market.png)
 
@@ -64,13 +64,13 @@ My real portfolio since 25 Nov 2026: `$100` a month across the All World — UK-
 
 Up to 2025, the new rule beat the tracker in 76% of 3-year, 94% of 10-year and all 20-year periods. In 2026 it lost money while the tracker rose.
 
-**The chart shows one of the luckier versions of the new rule.** Choices as small as how often to check for sells (the live rule does it every month), or which companies count, move the result a lot, so plan on the middle of the range ([details](docs/research.md#8-how-much-the-result-depends-on-small-choices)):
+**Plan on the middle of the range, not on the chart.** January and July happened to be good months to sell in, so both the charted version and the live rule are near the top of it. Selling in other months, or counting different companies, often made much less ([details](docs/research.md#8-how-much-the-result-depends-on-small-choices)):
 
-| Per year, to December 2025 | Charted | Live rule | All 252 versions | US tracker |
+| Per year, to December 2025 | Charted | Live rule | All 504 versions | US tracker |
 | :--- | ---: | ---: | ---: | ---: |
-| Since 1966 | 17.2% | 15.5% | 12.5% to 18.6%, middle 16.2% | 11.2% |
-| Since 2006 | 24.4% | 16.5% | 14.1% to 26.0%, middle 18.5% | 13.4% |
-| Worst fall since 1966 | -61% | -66% | -72% to -54%, middle -62% | -50% |
+| Since 1966 | 17.2% | 17.8% | 12.5% to 18.6%, middle 16.1% | 11.2% |
+| Since 2006 | 24.4% | 25.1% | 14.0% to 26.0%, middle 18.5% | 13.4% |
+| Worst fall since 1966 | -61% | -60% | -72% to -54%, middle -62% | -50% |
 
 ![What the new rule, old rule and US tracker held since 2006, and which stocks made the profit](assets/strategy_holdings.png)
 
@@ -81,8 +81,8 @@ Up to 2025, the new rule beat the tracker in 76% of 3-year, 94% of 10-year and a
 1. **Score** every share in the index out of 100: 50% smooth 1-year momentum (return over the year, skipping the latest month, divided by volatility), 25% gross margin and 25% gross profit to total assets. Each is ranked against the rest of the index.
 2. **Buy** the top 3 in equal amounts on the first trading day of each month, even if already held. Skip any your broker doesn't offer as a real share and take the next.
 3. **Never sell because the price fell.** Takeover cash goes into the next month's buys.
-4. **Each month before buying**, keep a holding while its 1-year **or** 3-year score is in the top 20%. Sell it when both are outside, and put the money into that month's buys.
-5. **After year 2**, also trim anything above 25% of the portfolio back to 25%, and skip a pick that buying would take above 25%.
+4. **Sell only in January and July**, before buying, and never in a share's first 6 months. Sell a share when its 1-year **and** 3-year scores are both outside the top 20%, and put the money into that month's buys.
+5. **After year 2**, also trim anything above 25% of the portfolio back to 25% in January and July. In any month, skip a pick that buying would take above 25%.
 
 More: [exact rules](docs/rules.md) · [research](docs/research.md) · [full report](docs/report.md)
 
@@ -99,8 +99,10 @@ Figures are yearly returns for US shares, 1966–2025, unless stated. Compare th
 | Buy three shares, not one | One share made slightly more under the old rule, but could end up as over half the portfolio. |
 | No "still climbing" filter | Skipping shares that had recently dropped made 16.8–17.2%, so no gain. |
 | Wait 6 months before using accounts | It stops the backtest using figures before they were published. Using them sooner made 17.0–17.2%, so there's nothing to gain live either. |
-| Check for sells every month, not every 6 | With 6-monthly checks the starting month alone moved the result between 14.5% and 17.4%. Monthly checks made about the same on average (15.9% against 15.8%) without that luck. |
-| Show a range, not one number | 252 reasonable versions of the rule made 12.5–18.6%. The charted one beat 86% of them. |
+| Sell shares that fall out of the top 20% | Never selling made 12.9% on average, against 15.8%. |
+| Only sell in January and July | Two dates a year are easier to stick to, and selling twice a year made the same on average as checking every month (15.8% against 15.9%). Which two months is luck: the six possible pairs made 13.7–17.0%. |
+| Hold every share for 6 months first | It made no difference on average, and it stops a share being sold weeks after I bought it. |
+| Show a range, not one number | 504 reasonable versions of the rule made 12.5–18.6%. The charted one beat 86% of them and the live one 97%, so expect less. |
 | Leave debt and liabilities out of the score | Every version made less (13–17%), and the worst falls were deeper. The picks already carry less debt than most. |
 | Live picks must use the tested rule | Until 19 December 2026 they used newer accounts than the backtest, which wrongly put Sandisk and Micron on top. Fixed. |
 | Keep a list of backups | Some picks aren't sold as real shares on every broker, so take the next in line. |

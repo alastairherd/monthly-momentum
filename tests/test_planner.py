@@ -65,16 +65,16 @@ def _ranking(*tickers: str) -> RankingResult:
     return rank_securities(metrics, month="2027-01", top_n=3)
 
 
-def _held(ticker: str, name: str, value: float | None) -> Holding:
-    return Holding(ticker, name, "", "", "", HoldingStatus.HOLDING, value=value)
+def _held(ticker: str, name: str, value: float | None, first_bought: str = "2026-05-01") -> Holding:
+    return Holding(ticker, name, "", first_bought, "", HoldingStatus.HOLDING, value=value)
 
 
-def _check(**ranks: int) -> SellCheck:
+def _check(month: str = "2027-01", **ranks: int) -> SellCheck:
     stocks = {
         t.replace("_", "."): ListedStock(t.replace("_", "."), f"{t.split('_')[0]} Corp", r, r)
         for t, r in ranks.items()
     }
-    return SellCheck("2027-01", cutoff_1y=10, cutoff_3y=10, stocks=stocks)
+    return SellCheck(month, cutoff_1y=10, cutoff_3y=10, stocks=stocks)
 
 
 def test_sale_money_joins_the_months_buys() -> None:
@@ -110,6 +110,15 @@ def test_cap_uses_the_brokers_values_and_tickers() -> None:
     assert capped.sale_proceeds == pytest.approx(300.0 - 0.25 * 700.0)  # no stamp duty on sales
     assert [a.ticker for a in capped.allocations] == ["A", "B", "C"]
 
+    # Between January and July nothing is trimmed, but it still doesn't buy more of it.
+    check.month = "2027-02"
+    between = build_monthly_plan(
+        ranking, holdings, contribution=100.0, sell_check=check, months_invested=25
+    )
+    assert between.sales == []
+    assert [a.ticker for a in between.allocations] == ["A", "B", "C"]
+
+    check.month = "2027-01"
     early = build_monthly_plan(
         ranking, holdings, contribution=100.0, sell_check=check, months_invested=23
     )
@@ -122,15 +131,31 @@ def test_plan_says_when_it_cannot_tell() -> None:
     check = _check(A=1, B=2, C=3, OUT=99)
     check.stocks["GAP"] = ListedStock("GAP", "GAP Corp", None, None)
     holdings = [_held(t, f"{t} Corp", None) for t in ("OUT", "GAP", "GONE")]
+    holdings.append(_held("MOVED", "MOVED Corp", None, first_bought=""))
     plan = build_monthly_plan(
         _ranking("A", "B", "C"), holdings, contribution=90.0, sell_check=check
     )
-    assert [s.ticker for s in plan.sales] == ["OUT", "GONE"]  # GAP is held for a look
+    assert [s.ticker for s in plan.sales] == ["OUT", "GONE"]  # the others are held for a look
     assert plan.total_investable == 90.0
     text = " ".join(plan.warnings)
-    assert "GONE: not on this list" in text
+    assert "GONE, MOVED: not on this list" in text
     assert "GAP: no score this month" in text
+    assert "MOVED: fails the check, but the plan doesn't know when you bought it" in text
     assert "--sale-cash" in text and "--started" in text
+
+
+def test_a_share_too_new_to_sell_is_held_without_fuss() -> None:
+    plan = build_monthly_plan(
+        _ranking("A", "B", "C"),
+        holdings=[_held("GONE", "GONE Corp", 40.0, first_bought="2026-12-01")],
+        contribution=90.0,
+        sell_check=_check(A=1, B=2, C=3),
+        months_invested=1,
+    )
+    assert plan.sales == [] and plan.warnings == []
+    assert plan.total_investable == 90.0
+    (held,) = plan.checks
+    assert held.reason == "no longer on the list, but can't be sold before July 2027"
 
 
 def test_saving_a_plan_records_buys_and_optionally_sales() -> None:

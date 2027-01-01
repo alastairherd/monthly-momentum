@@ -1663,9 +1663,9 @@
         "rank_3y_qm": 352,
         "cutoff_1y": 190,
         "cutoff_3y": 187,
-        "verdict": "sell",
-        "sell_pct": 100.0,
-        "reason": "outside the top 20% on both scores"
+        "verdict": "hold",
+        "sell_pct": 0.0,
+        "reason": "outside the top 20% on both scores, but can't be sold before July 2027"
       },
       {
         "ticker": "INSM",

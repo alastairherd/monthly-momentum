@@ -479,9 +479,10 @@ def _render_backtest_summary(lines: list[str], hero_stats: dict[str, Any] | None
             "## Backtest",
             "",
             "`$100` a month in US shares, 1966 to 18 December 2026, including companies that later "
-            "failed. **New rule** is the one used here but with sell checks every 6 months, **old "
-            "rule** bought the three best 3-year returns and never sold, and the **tracker** holds "
-            "the 500 largest US companies.",
+            "failed. **New rule** is nearly the one used here ([what differs]"
+            "(docs/report.md#new-rule-us-shares-since-1966)), **old rule** bought the three best "
+            "3-year returns and never sold, and the **tracker** holds the 500 largest US "
+            "companies.",
             "",
         ]
     )
@@ -505,9 +506,10 @@ def _render_backtest_summary(lines: list[str], hero_stats: dict[str, Any] | None
     if stats.get("versions_table"):
         lines.extend(
             [
-                "**The chart shows one of the luckier versions of the new rule.** Choices as small "
-                "as how often to check for sells (the live rule does it every month), or which "
-                "companies count, move the result a lot, so plan on the middle of the range "
+                "**Plan on the middle of the range, not on the chart.** January and July happened "
+                "to be good months to sell in, so both the charted version and the live rule are "
+                "near the top of it. Selling in other months, or counting different companies, "
+                "often made much less "
                 "([details](docs/research.md#8-how-much-the-result-depends-on-small-choices)):",
                 "",
                 *stats["versions_table"],
@@ -557,9 +559,12 @@ def _render_backtest_detail(
             "`$1,220` (tracker). The biggest drag on the new rule's 2006 portfolio was AppLovin, "
             "38% of it at the start of the year, which fell 27%. The live picks use the same "
             "formula and accounting delay, but choose from index lists (S&P 500, MSCI ACWI) "
-            "rather than the 500 largest US companies, so they can still differ. The live rule "
-            "also checks for sells every month, where this test checked every 6 months "
-            "([what that changes](research.md#8-how-much-the-result-depends-on-small-choices))."
+            "rather than the 500 largest US companies, so they can still differ. Both sell only in "
+            "January and July, but the live rule holds new shares for 6 months first, keeps the "
+            "top 20% on each score instead of a fixed top 100, and skips a pick that would go "
+            "above 25% instead of buying it and trimming later "
+            "([what choices like these change]"
+            "(research.md#8-how-much-the-result-depends-on-small-choices))."
         )
         lines.append("")
     lines.extend(
@@ -663,11 +668,11 @@ def _render_how_it_works(lines: list[str]) -> None:
             "already held. Skip any your broker doesn't offer as a real share and take the next.",
             "3. **Never sell because the price fell.** Takeover cash goes into the next month's "
             "buys.",
-            "4. **Each month before buying**, keep a holding while its 1-year **or** 3-year score "
-            "is in the top 20%. Sell it when both are outside, and put the money into that "
-            "month's buys.",
-            "5. **After year 2**, also trim anything above 25% of the portfolio back to 25%, and "
-            "skip a pick that buying would take above 25%.",
+            "4. **Sell only in January and July**, before buying, and never in a share's first 6 "
+            "months. Sell a share when its 1-year **and** 3-year scores are both outside the top "
+            "20%, and put the money into that month's buys.",
+            "5. **After year 2**, also trim anything above 25% of the portfolio back to 25% in "
+            "January and July. In any month, skip a pick that buying would take above 25%.",
             "",
             "More: [exact rules](docs/rules.md) · [research](docs/research.md) · "
             "[full report](docs/report.md)",
@@ -734,12 +739,23 @@ def _render_sell_summary(lines: list[str], checks: list[dict[str, Any]] | None) 
         return
     lines.extend(["", "### Sell check (my live portfolio)", ""])
     sales = [row for row in checks if row["sell_pct"] > 0.0]
+    if not sales:
+        lines.extend(
+            [
+                "**Nothing to sell this month.** I only sell in January and July, and never in a "
+                "share's first 6 months.",
+                "",
+            ]
+        )
     for row in sales:
         amount = "" if row["sell_pct"] >= 100.0 else f" {row['sell_pct']:.0f}% of"
         lines.append(f"- **Sell{amount} {row['ticker']}** ({row['name']}): {row['reason']}.")
-    for row in checks:
-        if row["verdict"] == "review":
-            lines.append(f"- **Look at {row['ticker']}** ({row['name']}): {row['reason']}.")
+    for verdict, action in (("review", "Look at"), ("hold", "Hold")):
+        lines.extend(
+            f"- **{action} {row['ticker']}** ({row['name']}): {row['reason']}."
+            for row in checks
+            if row["verdict"] == verdict
+        )
     kept = [row["ticker"] for row in checks if row["verdict"] == "keep" and row not in sales]
     if kept:
         lines.append(f"- Keep {', '.join(kept)}.")
@@ -976,7 +992,9 @@ def _render_latest_picks_section(
                 elif row["sell_pct"] > 0.0:
                     action = f"**Sell {row['sell_pct']:.0f}%**"
                 else:
-                    action = "Keep" if row["verdict"] == "keep" else "**Look at by hand**"
+                    action = {"keep": "Keep", "hold": "Hold"}.get(
+                        row["verdict"], "**Look at by hand**"
+                    )
                 lines.append(
                     f"| **{row['ticker']}** | {row['name']} | "
                     f"{_format_rank(row.get('rank_1y_qm'))} | "

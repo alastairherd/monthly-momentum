@@ -133,32 +133,43 @@ Skipping shares that had recently fallen made 16.8–17.2% a year across every v
 
 ## 8. How Much the Result Depends on Small Choices
 
-The 17.2% in section 7 comes from one way of writing the rule down. `monthly-momentum study` rebuilds it from the raw data, then runs 252 versions that would have been just as reasonable. They share the same score and the same three picks a month, and differ only in:
+The 17.2% in section 7 comes from one way of writing the rule down. `monthly-momentum study` rebuilds it from the raw data, then runs 504 versions that would have been just as reasonable. They share the same score and the same three picks a month, and differ only in:
 
 - **Companies:** US-incorporated, the same without property trusts, or everything US-listed.
 - **How many:** the largest 450, 500 or 550.
-- **Sell check:** every month, or every 6 months starting in any of six months.
+- **When to sell:** every month, or twice a year in any of the six possible pairs of months.
+- **New shares:** sell at any time, or hold for 6 months first.
 - **What to keep:** the top 20% of scored companies, or a fixed top 90, 100 or 110.
 - **A pick that would pass the 25% cap:** skip it, or buy it and trim later.
 
-| 252 versions, to December 2025 | Lowest | Middle | Highest | Charted version | Live rule, same companies | US tracker |
+| 504 versions, to December 2025 | Lowest | Middle | Highest | Charted version | Live rule, same companies | US tracker |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Per year since 1966 | 12.5% | 16.2% | 18.6% | 17.2% | 15.5% | 11.2% |
-| Per year since 2006 | 14.1% | 18.5% | 26.0% | 24.4% | 16.5% | 13.4% |
-| Worst fall since 1966 | -72% | -62% | -54% | -61% | -66% | -50% |
-| Worst fall since 2006 | -46% | -38% | -34% | -42% | -35% | -50% |
+| Per year since 1966 | 12.5% | 16.1% | 18.6% | 17.2% | 17.8% | 11.2% |
+| Per year since 2006 | 14.0% | 18.5% | 26.0% | 24.4% | 25.1% | 13.4% |
+| Worst fall since 1966 | -72% | -62% | -54% | -61% | -60% | -50% |
+| Worst fall since 2006 | -46% | -38% | -33% | -42% | -42% | -50% |
 
-Every version beat the tracker, so the idea holds up. The size of the lead doesn't: the charted version beat 86% of the others since 1966 and 91% since 2006. The true range is wider still, because the score itself was chosen after testing many others on this history.
+Every version beat the tracker, so the idea holds up. The size of the lead doesn't: since 1966 the charted version beat 86% of the others and the live rule 97%, so expect less than either. The true range is wider still, because the score itself was chosen after testing many others on this history.
 
-### Checking for sells monthly or every 6 months
+### When to sell
 
 Averages over the nine company lists, with everything else as in the live rule:
 
-| Sell check | Since 1966 | Since 2006 | Worst fall since 1966 | Worst fall since 2006 |
+| Sell in | Since 1966 | Since 2006 | Worst fall since 1966 | Worst fall since 2006 |
 | :--- | ---: | ---: | ---: | ---: |
-| Every month (live) | 15.9% | 18.8% | -66% | -37% |
-| Every 6 months, average of the six starting months | 15.8% | 19.2% | -62% | -39% |
+| **January and July (live)** | 16.3% | 22.6% | -61% | -41% |
+| February and August | 17.0% | 23.0% | -61% | -44% |
+| March and September | 16.6% | 19.6% | -60% | -36% |
+| April and October | 14.7% | 16.5% | -66% | -37% |
+| May and November | 16.7% | 18.2% | -61% | -38% |
+| June and December | 13.7% | 15.6% | -63% | -38% |
+| Average of those six | 15.8% | 19.3% | -62% | -39% |
+| Every month, without the 6-month hold | 15.9% | 18.8% | -66% | -37% |
+| Never, and with no 25% cap | 12.9% | 14.7% | -56% | -38% |
 
-Monthly checks don't raise returns. They remove the luck of when you started: on the charted version's companies, moving the first check by a month or more gave anything from 14.5% to 17.4% since 1966, and from 16.6% to 24.4% since 2006.
+- **Twice a year is enough.** On average it made the same as checking every month, so the rule uses two fixed dates, which are easier to stick to.
+- **Which two months is luck.** I know of no reason for January and July to beat April and October, so plan on the average of the six.
+- **The 6-month hold costs nothing.** Without it the average of the six is 15.8% and 19.2%. It stops a share being sold weeks after it was bought.
+- **Never selling made less.** The worst fall since 1966 was smaller, but so was the return, by about 3 points a year.
 
 Each row of [rule_versions.csv](../data/research/rule_versions.csv) is one version. The code is in [crsp_study.py](../src/monthly_momentum/backtest/crsp_study.py), and runs the same sell and buy steps as the live tracker.
