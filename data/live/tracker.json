@@ -12,6 +12,7 @@
     "ECHO": "ECHOSTAR CLASS A",
     "INSM": "INSMED"
   },
+  "currencies": {},
   "buys": [
     {
       "window": "2026-11",
@@ -34,7 +35,41 @@
       "benchmark_amount": 100.0
     }
   ],
-  "pending": null,
+  "sells": [],
+  "pending": {
+    "window": "2027-01",
+    "tickers": [
+      "VRSN",
+      "GILD",
+      "INCY"
+    ],
+    "backups": [
+      "DEMANT.CO",
+      "MRK",
+      "AMGN",
+      "ABBV",
+      "MO",
+      "IPN.PA",
+      "FTNT"
+    ],
+    "on_or_after": "2027-01-01",
+    "names": {
+      "VRSN": "VERISIGN",
+      "GILD": "GILEAD SCIENCES INC",
+      "INCY": "INCYTE CORP",
+      "DEMANT.CO": "DEMANT",
+      "MRK": "MERCK & CO",
+      "AMGN": "AMGEN",
+      "ABBV": "ABBVIE",
+      "MO": "ALTRIA GROUP",
+      "IPN.PA": "IPSEN SA",
+      "FTNT": "FORTINET INC"
+    },
+    "currencies": {
+      "DEMANT.CO": "DKK",
+      "IPN.PA": "EUR"
+    }
+  },
   "notes": [
     {
       "date": "2026-11-25",
